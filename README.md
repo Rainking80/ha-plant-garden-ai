@@ -1,10 +1,18 @@
 # Autogarden – the AI gardener for Home Assistant
 
+[![Release](https://img.shields.io/github/v/release/Rainking80/ha-plant-garden-ai)](https://github.com/Rainking80/ha-plant-garden-ai/releases)
+[![Validate](https://github.com/Rainking80/ha-plant-garden-ai/actions/workflows/validate.yml/badge.svg)](https://github.com/Rainking80/ha-plant-garden-ai/actions/workflows/validate.yml)
+[![License: MIT](https://img.shields.io/github/license/Rainking80/ha-plant-garden-ai)](LICENSE)
+
+[![Open your Home Assistant instance and open this repository in the Marketplace.](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=Rainking80&repository=ha-plant-garden-ai&category=integration)
+
 **AI first.** Photograph your plants and the AI names them, fills in their care,
 watches their health and plans what to plant where. Smart algorithms do the daily
 thinking – soil water for every plant, sun and shade, watering advice, weather
 warnings – and Home Assistant automates the rest. Garden care and planning
 become fun.
+
+![A tour of Autogarden: the garden plan, hours of sun for every place, the plant list, a plant's page, water and weather, and the AI costs](https://raw.githubusercontent.com/Rainking80/ha-plant-garden-ai/main/docs/images/demo.gif)
 
 **What the AI does for you**
 - **Dream garden**: upload a photo of your garden, tell the AI what you wish for
@@ -76,6 +84,8 @@ sensors and offers recommendations as entities for your own automations.
   temperature, …) with a 24 h history.
 - View mode for looking (nothing moves by accident), edit mode for changing;
   mouse, pen and touch.
+
+![The sun and shade layer for June: hours of direct sun for every place, computed from the shadows of the house, the sheds, hedges and trees](https://raw.githubusercontent.com/Rainking80/ha-plant-garden-ai/main/docs/images/sun.png)
 
 **Plants and photos**
 - Name, botanical name, variety, family, category, location, light, water need,
@@ -171,23 +181,31 @@ sensors and offers recommendations as entities for your own automations.
 
 The interface is available in English and German.
 
-| Plants | A plant's page | Water & weather |
-|---|---|---|
-| [![The plant list with photos, botanical names, age and status filters](https://raw.githubusercontent.com/Rainking80/ha-plant-garden-ai/main/docs/images/plants.png)](https://raw.githubusercontent.com/Rainking80/ha-plant-garden-ai/main/docs/images/plants.png) | [![A plant's page with its photo, details, growth and soil water](https://raw.githubusercontent.com/Rainking80/ha-plant-garden-ai/main/docs/images/plant.png)](https://raw.githubusercontent.com/Rainking80/ha-plant-garden-ai/main/docs/images/plant.png) | [![Rain and evaporation of the last two weeks with the forecast, and the soil water of every plant](https://raw.githubusercontent.com/Rainking80/ha-plant-garden-ai/main/docs/images/water.png)](https://raw.githubusercontent.com/Rainking80/ha-plant-garden-ai/main/docs/images/water.png) |
+| Plants | A plant's page | Water & weather | AI costs |
+|---|---|---|---|
+| [![The plant list with photos, botanical names, age and status filters](https://raw.githubusercontent.com/Rainking80/ha-plant-garden-ai/main/docs/images/plants.png)](https://raw.githubusercontent.com/Rainking80/ha-plant-garden-ai/main/docs/images/plants.png) | [![A plant's page with its photo, details, growth and soil water](https://raw.githubusercontent.com/Rainking80/ha-plant-garden-ai/main/docs/images/plant.png)](https://raw.githubusercontent.com/Rainking80/ha-plant-garden-ai/main/docs/images/plant.png) | [![Rain and evaporation of the last two weeks with the forecast, and the soil water of every plant](https://raw.githubusercontent.com/Rainking80/ha-plant-garden-ai/main/docs/images/water.png)](https://raw.githubusercontent.com/Rainking80/ha-plant-garden-ai/main/docs/images/water.png) | [![The Tech page: AI requests, tokens and costs per day and model, with a log of every request](https://raw.githubusercontent.com/Rainking80/ha-plant-garden-ai/main/docs/images/tech.png)](https://raw.githubusercontent.com/Rainking80/ha-plant-garden-ai/main/docs/images/tech.png) |
 
 ## Requirements
 
 - Home Assistant **2026.9.0** or newer
-- [HACS](https://hacs.xyz) for the recommended installation
+- For the recommended installation: the Marketplace (built into Home Assistant
+  2026.11 and newer) or [HACS](https://hacs.xyz) on older versions
 
 ## Installation
 
-### With HACS (recommended)
+### With the Marketplace or HACS (recommended)
 
-1. In HACS, open the menu (⋮) → **Custom repositories**.
-2. Add `https://github.com/Rainking80/ha-plant-garden-ai` with the type
-   **Integration**.
-3. Search for **Autogarden**, choose **Download** and restart Home Assistant.
+[![Open your Home Assistant instance and open this repository in the Marketplace.](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=Rainking80&repository=ha-plant-garden-ai&category=integration)
+
+The button opens this repository in your Home Assistant; choose **Download** and
+restart Home Assistant. Or by hand:
+
+- **Home Assistant 2026.11 and newer:** **Settings → Marketplace → Add from
+  link**, enter `https://github.com/Rainking80/ha-plant-garden-ai`.
+- **Older versions with HACS:** HACS → menu (⋮) → **Custom repositories**, add
+  the same address with the type **Integration**.
+
+Then search for **Autogarden**, choose **Download** and restart Home Assistant.
 
 ### Manually
 
@@ -320,6 +338,7 @@ actions:
   please attach the diagnostics (integration menu → *Download diagnostics*), which
   contain no keys, coordinates or entity ids.
 
+<!-- ha-marketplace:exclude-start -->
 ## Development
 
 Home Assistant does not run natively on Windows; use Linux, WSL2 or the
@@ -338,7 +357,9 @@ cd frontend && npm run dev      # rebuild the panel on every change
 
 Alternatively `docker compose up` starts Home Assistant with the integration
 mounted. Architecture: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md); design
-decisions: [docs/DECISIONS.md](docs/DECISIONS.md).
+decisions: [docs/DECISIONS.md](docs/DECISIONS.md). Contributions are welcome – see
+[CONTRIBUTING.md](CONTRIBUTING.md).
+<!-- ha-marketplace:exclude-end -->
 
 ## Deutsch
 
@@ -384,7 +405,8 @@ Gemini, OpenRouter oder ein lokales Modell); jeder Aufruf geschieht auf Wunsch
 oder per Option, mit Übersicht über Tokens und Kosten.
 
 Die Oberfläche gibt es auf Deutsch und Englisch. Installation wie oben
-beschrieben (HACS als benutzerdefiniertes Repository oder manuell), mindestens
+beschrieben (Marketplace ab Home Assistant 2026.11, davor HACS als
+benutzerdefiniertes Repository, oder manuell), mindestens
 Home Assistant 2026.9.0. Ausführliche Anleitung:
 [docs/USER_GUIDE.de.md](docs/USER_GUIDE.de.md).
 

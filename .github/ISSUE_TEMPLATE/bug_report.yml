@@ -1,0 +1,76 @@
+name: Bug report
+description: Something does not work as described
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for taking the time. English or German are both fine.
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: What did you do, what did you expect and what happened instead?
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Open the Garden plan tab
+        2. ...
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Autogarden version
+      description: Settings → Devices & services → Autogarden, or the Tech tab.
+      placeholder: 0.6.0
+    validations:
+      required: true
+  - type: input
+    id: ha_version
+    attributes:
+      label: Home Assistant version
+      placeholder: 2026.11.1
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - Garden plan
+        - Plants and photos
+        - Irrigation
+        - Water and weather
+        - Tasks and problems
+        - AI (assistant, identification, diagnosis, dream garden)
+        - Entities, actions, automations
+        - Installation or update
+        - Other
+    validations:
+      required: true
+  - type: input
+    id: browser
+    attributes:
+      label: Browser or app
+      description: Only for problems in the panel.
+      placeholder: Chrome 142 on Windows, Home Assistant app on Android
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs
+      description: >-
+        Lines with `plant_garden` from Settings → System → Logs. Please remove
+        addresses, coordinates and keys before posting.
+      render: text
+  - type: textarea
+    id: diagnostics
+    attributes:
+      label: Diagnostics
+      description: >-
+        Integration menu (⋮) → Download diagnostics, then drag the file here. It
+        contains no keys, coordinates or entity ids.
