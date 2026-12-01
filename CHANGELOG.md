@@ -6,6 +6,15 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+## [0.6.1] - 2026-12-01
+
+### Changed
+
+- README: a tour of the panel as an animation, new pictures in the current
+  design (among them sun and shade and the AI costs), and the installation
+  through the Marketplace of Home Assistant 2026.11 with a one-click button.
+- Templates for bug reports and feature requests, and a guide for contributors.
+
 ## [0.6.0] - 2026-11-18
 
 ### Added
