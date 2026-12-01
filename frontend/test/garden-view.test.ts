@@ -780,11 +780,14 @@ describe("pg-garden-view: sun and shade", () => {
     expect(deepText(view)).toContain("15 h");
     expect(localStorage.getItem("plant-garden.layer.v1")).toBe('"sun"');
 
-    // another month is another map
-    await chooseLayer(view, "12", 1);
+    // another month is another map (in December the other month is June)
+    const other = month === 12 ? 6 : 12;
+    await chooseLayer(view, String(other), 1);
     await vi.waitFor(() => expect(calls(backend, "plant_garden/sun/map")).toHaveLength(2));
-    expect(calls(backend, "plant_garden/sun/map")[1]?.month).toBe(12);
-    await vi.waitFor(() => expect(deepText(view)).toContain("im Dezember"));
+    expect(calls(backend, "plant_garden/sun/map")[1]?.month).toBe(other);
+    await vi.waitFor(() =>
+      expect(deepText(view)).toContain(other === 12 ? "im Dezember" : "im Juni"),
+    );
 
     // back on the plan the map is gone
     await chooseLayer(view, "plan");
