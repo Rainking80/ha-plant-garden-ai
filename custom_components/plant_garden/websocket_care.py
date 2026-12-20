@@ -349,7 +349,13 @@ async def ws_problems_delete(
     await care.async_delete_problem(msg["problem_id"])
 
 
-@care_command({**_type("problems/diagnose"), probatio.Required("problem_id"): str})
+@care_command(
+    {
+        **_type("problems/diagnose"),
+        probatio.Required("problem_id"): str,
+        probatio.Optional("language"): probatio.Any(None, str),
+    }
+)
 async def ws_problems_diagnose(
     hass: HomeAssistant,
     connection: websocket_api.ActiveConnection,
@@ -358,7 +364,7 @@ async def ws_problems_diagnose(
     assistant: Assistant,
 ) -> dict[str, Any]:
     """AI diagnosis from the problem's photos and the garden data (costs money)."""
-    await assistant.async_diagnose(msg["problem_id"])
+    await assistant.async_diagnose(msg["problem_id"], msg.get("language"))
     return await _problem_result(care, msg["problem_id"])
 
 
@@ -416,7 +422,13 @@ async def ws_tips_get(
     return assistant.tips(msg.get("plant_id"))
 
 
-@care_command({**_type("assistant/tips/create"), probatio.Optional("plant_id"): str})
+@care_command(
+    {
+        **_type("assistant/tips/create"),
+        probatio.Optional("plant_id"): str,
+        probatio.Optional("language"): probatio.Any(None, str),
+    }
+)
 async def ws_tips_create(
     hass: HomeAssistant,
     connection: websocket_api.ActiveConnection,
@@ -425,10 +437,10 @@ async def ws_tips_create(
     assistant: Assistant,
 ) -> dict[str, Any]:
     """New tips from the AI (costs money)."""
-    return await assistant.async_tips(msg.get("plant_id"))
+    return await assistant.async_tips(msg.get("plant_id"), language=msg.get("language"))
 
 
-@care_command(_type("assistant/sketch"))
+@care_command({**_type("assistant/sketch"), probatio.Optional("language"): probatio.Any(None, str)})
 async def ws_sketch_plan(
     hass: HomeAssistant,
     connection: websocket_api.ActiveConnection,
@@ -437,7 +449,7 @@ async def ws_sketch_plan(
     assistant: Assistant,
 ) -> dict[str, Any]:
     """Areas the AI sees in the plan's background picture (costs money; nothing is saved)."""
-    return await assistant.async_sketch_plan()
+    return await assistant.async_sketch_plan(msg.get("language"))
 
 
 @care_command(
@@ -446,6 +458,7 @@ async def ws_sketch_plan(
         probatio.Required("x"): COORD,
         probatio.Required("y"): COORD,
         probatio.Optional("wish"): probatio.Any(None, probatio.All(str, probatio.Length(max=300))),
+        probatio.Optional("language"): probatio.Any(None, str),
     }
 )
 async def ws_plan_place(
@@ -456,7 +469,9 @@ async def ws_plan_place(
     assistant: Assistant,
 ) -> dict[str, Any]:
     """Plants the AI proposes for a place on the plan (costs money)."""
-    return await assistant.async_plan_place(msg["x"], msg["y"], msg.get("wish"))
+    return await assistant.async_plan_place(
+        msg["x"], msg["y"], msg.get("wish"), msg.get("language")
+    )
 
 
 @care_command(
@@ -464,6 +479,7 @@ async def ws_plan_place(
         **_type("assistant/plan/accept"),
         probatio.Required("plan_id"): str,
         probatio.Required("suggestion_id"): str,
+        probatio.Optional("language"): probatio.Any(None, str),
     }
 )
 async def ws_plan_accept(
@@ -474,7 +490,9 @@ async def ws_plan_accept(
     assistant: Assistant,
 ) -> dict[str, Any]:
     """Take a proposed plant over: placed on the plan, with a task to plant it."""
-    return await assistant.async_accept_plan(msg["plan_id"], msg["suggestion_id"])
+    return await assistant.async_accept_plan(
+        msg["plan_id"], msg["suggestion_id"], msg.get("language")
+    )
 
 
 @care_command(
@@ -527,6 +545,7 @@ async def ws_chat_clear(
         **_type("assistant/chat"),
         probatio.Optional("plant_id"): str,
         probatio.Required("text"): probatio.All(str, probatio.Length(min=1, max=4000)),
+        probatio.Optional("language"): probatio.Any(None, str),
     }
 )
 @websocket_api.async_response
@@ -550,7 +569,10 @@ async def ws_chat(
 
     try:
         answer = await assistant.async_chat(
-            msg.get("plant_id"), msg["text"], lambda text: send({"delta": text})
+            msg.get("plant_id"),
+            msg["text"],
+            lambda text: send({"delta": text}),
+            language=msg.get("language"),
         )
     except NotFoundError as err:
         send({"error": f"Not found: {err}", "code": websocket_api.ERR_NOT_FOUND})
@@ -577,7 +599,13 @@ async def ws_compare_get(
     return await assistant.async_comparison(msg["plant_id"])
 
 
-@care_command({**_type("assistant/compare"), probatio.Required("photo_id"): str})
+@care_command(
+    {
+        **_type("assistant/compare"),
+        probatio.Required("photo_id"): str,
+        probatio.Optional("language"): probatio.Any(None, str),
+    }
+)
 async def ws_compare_run(
     hass: HomeAssistant,
     connection: websocket_api.ActiveConnection,
@@ -586,4 +614,4 @@ async def ws_compare_run(
     assistant: Assistant,
 ) -> dict[str, Any]:
     """Compare a photo with an earlier one of its plant (costs money)."""
-    return await assistant.async_compare(msg["photo_id"])
+    return await assistant.async_compare(msg["photo_id"], msg.get("language"))

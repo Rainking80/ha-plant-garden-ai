@@ -13,7 +13,7 @@ user takes plants of a concept over.
 """
 
 from __future__ import annotations
-from ..languages import resolve_ai_language
+from ..languages import resolve_request_language
 from ..localized_text import plant_task_title
 from ..languages import localized_system
 
@@ -120,8 +120,9 @@ class DreamGarden:
         """Write what is pending (a reload must not lose a fresh design)."""
         await self._store.async_save({"designs": self._designs})
 
-    def _language(self) -> str:
-        return resolve_ai_language(self.hass.config.language)
+    def _language(self, override: str | None = None) -> str:
+        """The caller's UI language if given, else the system language."""
+        return resolve_request_language(override, self.hass.config.language)
 
     # ------------------------------------------------------------ designs and files
     def designs(self) -> list[dict[str, Any]]:
@@ -188,10 +189,12 @@ class DreamGarden:
         return await self.hass.async_add_executor_job(path.read_bytes)
 
     # ------------------------------------------------------------ step 1: look
-    async def async_look(self, design_id: str) -> dict[str, Any]:
+    async def async_look(
+        self, design_id: str, language: str | None = None
+    ) -> dict[str, Any]:
         """The AI describes the photo and asks what should change."""
         design = self.get(design_id)
-        language = self._language()
+        language = self._language(language)
         photo = await self._async_read(design_id, PHOTO)
         request = AIRequest(
             feature=Feature.DREAM,
@@ -256,10 +259,12 @@ class DreamGarden:
             site["irrigation_available"] = any(s.kind is ShapeKind.ZONE for s in shapes)
         return site
 
-    async def async_concept(self, design_id: str, brief: dict[str, Any]) -> dict[str, Any]:
+    async def async_concept(
+        self, design_id: str, brief: dict[str, Any], language: str | None = None
+    ) -> dict[str, Any]:
         """Wishes, style and site data become steps and a plant list."""
         design = self.get(design_id)
-        language = self._language()
+        language = self._language(language)
         clean_brief = {
             "wish": str(brief.get("wish") or "").strip()[:TEXT_LIMIT],
             "style": brief.get("style") if brief.get("style") in DREAM_STYLES else None,
@@ -308,6 +313,7 @@ class DreamGarden:
         plant_ids: list[str] | None = None,
         instruction: str | None = None,
         base: str | None = None,
+        language: str | None = None,
     ) -> dict[str, Any]:
         """Create a picture of the concept (costs money: the panel asks first).
 

@@ -139,6 +139,16 @@ def template_language(language: str | None) -> str:
     return "de" if resolve_ai_language(language) == "de" else "en"
 
 
+def resolve_request_language(value: str | None, fallback: str | None) -> str:
+    """The language a user-facing call asks for, else the system language.
+
+    Interactive calls carry the panel's UI language (the per-user HA language);
+    background jobs have no user context and pass nothing, so the system
+    language decides there.
+    """
+    return resolve_ai_language(value or fallback)
+
+
 def language_instruction(language: str | None) -> str:
     """Explicit output-language instruction for languages without own prompts."""
     code = resolve_ai_language(language)

@@ -257,12 +257,12 @@ var rt = globalThis, it = (e) => e, at = rt.trustedTypes, ot = at ? at.createPol
 	_$litType$: e,
 	strings: t,
 	values: n
-}), S = xt(1), C = xt(2), w = Symbol.for("lit-noChange"), T = Symbol.for("lit-nothing"), St = /* @__PURE__ */ new WeakMap(), Ct = b.createTreeWalker(b, 129);
-function wt(e, t) {
+}), S = xt(1), C = xt(2), w = Symbol.for("lit-noChange"), T = Symbol.for("lit-nothing"), St = /* @__PURE__ */ new WeakMap(), E = b.createTreeWalker(b, 129);
+function Ct(e, t) {
 	if (!ft(e) || !e.hasOwnProperty("raw")) throw Error("invalid template strings array");
 	return ot === void 0 ? t : ot.createHTML(t);
 }
-var Tt = (e, t) => {
+var wt = (e, t) => {
 	let n = e.length - 1, r = [], i, a = t === 2 ? "<svg>" : t === 3 ? "<math>" : "", o = ht;
 	for (let t = 0; t < n; t++) {
 		let n = e[t], s, c, l = -1, u = 0;
@@ -270,17 +270,17 @@ var Tt = (e, t) => {
 		let d = o === x && e[t + 1].startsWith("/>") ? " " : "";
 		a += o === ht ? n + lt : l >= 0 ? (r.push(s), n.slice(0, l) + st + n.slice(l) + y + d) : n + y + (l === -2 ? t : d);
 	}
-	return [wt(e, a + (e[n] || "<?>") + (t === 2 ? "</svg>" : t === 3 ? "</math>" : "")), r];
-}, Et = class e {
+	return [Ct(e, a + (e[n] || "<?>") + (t === 2 ? "</svg>" : t === 3 ? "</math>" : "")), r];
+}, Tt = class e {
 	constructor({ strings: t, _$litType$: n }, r) {
 		let i;
 		this.parts = [];
-		let a = 0, o = 0, s = t.length - 1, c = this.parts, [l, u] = Tt(t, n);
-		if (this.el = e.createElement(l, r), Ct.currentNode = this.el.content, n === 2 || n === 3) {
+		let a = 0, o = 0, s = t.length - 1, c = this.parts, [l, u] = wt(t, n);
+		if (this.el = e.createElement(l, r), E.currentNode = this.el.content, n === 2 || n === 3) {
 			let e = this.el.content.firstChild;
 			e.replaceWith(...e.childNodes);
 		}
-		for (; (i = Ct.nextNode()) !== null && c.length < s;) {
+		for (; (i = E.nextNode()) !== null && c.length < s;) {
 			if (i.nodeType === 1) {
 				if (i.hasAttributes()) for (let e of i.getAttributeNames()) if (e.endsWith(st)) {
 					let t = u[o++], n = i.getAttribute(e).split(y), r = /([.?@])?(.*)/.exec(t);
@@ -289,7 +289,7 @@ var Tt = (e, t) => {
 						index: a,
 						name: r[2],
 						strings: n,
-						ctor: r[1] === "." ? jt : r[1] === "?" ? Mt : r[1] === "@" ? Nt : At
+						ctor: r[1] === "." ? At : r[1] === "?" ? jt : r[1] === "@" ? Mt : kt
 					}), i.removeAttribute(e);
 				} else e.startsWith(y) && (c.push({
 					type: 6,
@@ -299,7 +299,7 @@ var Tt = (e, t) => {
 					let e = i.textContent.split(y), t = e.length - 1;
 					if (t > 0) {
 						i.textContent = at ? at.emptyScript : "";
-						for (let n = 0; n < t; n++) i.append(e[n], ut()), Ct.nextNode(), c.push({
+						for (let n = 0; n < t; n++) i.append(e[n], ut()), E.nextNode(), c.push({
 							type: 2,
 							index: ++a
 						});
@@ -327,12 +327,12 @@ var Tt = (e, t) => {
 		return n.innerHTML = e, n;
 	}
 };
-function Dt(e, t, n = e, r) {
+function Et(e, t, n = e, r) {
 	if (t === w) return t;
 	let i = r === void 0 ? n._$Cl : n._$Co?.[r], a = dt(t) ? void 0 : t._$litDirective$;
-	return i?.constructor !== a && (i?._$AO?.(!1), a === void 0 ? i = void 0 : (i = new a(e), i._$AT(e, n, r)), r === void 0 ? n._$Cl = i : (n._$Co ??= [])[r] = i), i !== void 0 && (t = Dt(e, i._$AS(e, t.values), i, r)), t;
+	return i?.constructor !== a && (i?._$AO?.(!1), a === void 0 ? i = void 0 : (i = new a(e), i._$AT(e, n, r)), r === void 0 ? n._$Cl = i : (n._$Co ??= [])[r] = i), i !== void 0 && (t = Et(e, i._$AS(e, t.values), i, r)), t;
 }
-var Ot = class {
+var Dt = class {
 	constructor(e, t) {
 		this._$AV = [], this._$AN = void 0, this._$AD = e, this._$AM = t;
 	}
@@ -344,22 +344,22 @@ var Ot = class {
 	}
 	u(e) {
 		let { el: { content: t }, parts: n } = this._$AD, r = (e?.creationScope ?? b).importNode(t, !0);
-		Ct.currentNode = r;
-		let i = Ct.nextNode(), a = 0, o = 0, s = n[0];
+		E.currentNode = r;
+		let i = E.nextNode(), a = 0, o = 0, s = n[0];
 		for (; s !== void 0;) {
 			if (a === s.index) {
 				let t;
-				s.type === 2 ? t = new kt(i, i.nextSibling, this, e) : s.type === 1 ? t = new s.ctor(i, s.name, s.strings, this, e) : s.type === 6 && (t = new Pt(i, this, e)), this._$AV.push(t), s = n[++o];
+				s.type === 2 ? t = new Ot(i, i.nextSibling, this, e) : s.type === 1 ? t = new s.ctor(i, s.name, s.strings, this, e) : s.type === 6 && (t = new Nt(i, this, e)), this._$AV.push(t), s = n[++o];
 			}
-			a !== s?.index && (i = Ct.nextNode(), a++);
+			a !== s?.index && (i = E.nextNode(), a++);
 		}
-		return Ct.currentNode = b, r;
+		return E.currentNode = b, r;
 	}
 	p(e) {
 		let t = 0;
 		for (let n of this._$AV) n !== void 0 && (n.strings === void 0 ? n._$AI(e[t]) : (n._$AI(e, n, t), t += n.strings.length - 2)), t++;
 	}
-}, kt = class e {
+}, Ot = class e {
 	get _$AU() {
 		return this._$AM?._$AU ?? this._$Cv;
 	}
@@ -377,7 +377,7 @@ var Ot = class {
 		return this._$AB;
 	}
 	_$AI(e, t = this) {
-		e = Dt(this, e, t), dt(e) ? e === T || e == null || e === "" ? (this._$AH !== T && this._$AR(), this._$AH = T) : e !== this._$AH && e !== w && this._(e) : e._$litType$ === void 0 ? e.nodeType === void 0 ? pt(e) ? this.k(e) : this._(e) : this.T(e) : this.$(e);
+		e = Et(this, e, t), dt(e) ? e === T || e == null || e === "" ? (this._$AH !== T && this._$AR(), this._$AH = T) : e !== this._$AH && e !== w && this._(e) : e._$litType$ === void 0 ? e.nodeType === void 0 ? pt(e) ? this.k(e) : this._(e) : this.T(e) : this.$(e);
 	}
 	O(e) {
 		return this._$AA.parentNode.insertBefore(e, this._$AB);
@@ -389,16 +389,16 @@ var Ot = class {
 		this._$AH !== T && dt(this._$AH) ? this._$AA.nextSibling.data = e : this.T(b.createTextNode(e)), this._$AH = e;
 	}
 	$(e) {
-		let { values: t, _$litType$: n } = e, r = typeof n == "number" ? this._$AC(e) : (n.el === void 0 && (n.el = Et.createElement(wt(n.h, n.h[0]), this.options)), n);
+		let { values: t, _$litType$: n } = e, r = typeof n == "number" ? this._$AC(e) : (n.el === void 0 && (n.el = Tt.createElement(Ct(n.h, n.h[0]), this.options)), n);
 		if (this._$AH?._$AD === r) this._$AH.p(t);
 		else {
-			let e = new Ot(r, this), n = e.u(this.options);
+			let e = new Dt(r, this), n = e.u(this.options);
 			e.p(t), this.T(n), this._$AH = e;
 		}
 	}
 	_$AC(e) {
 		let t = St.get(e.strings);
-		return t === void 0 && St.set(e.strings, t = new Et(e)), t;
+		return t === void 0 && St.set(e.strings, t = new Tt(e)), t;
 	}
 	k(t) {
 		ft(this._$AH) || (this._$AH = [], this._$AR());
@@ -415,7 +415,7 @@ var Ot = class {
 	setConnected(e) {
 		this._$AM === void 0 && (this._$Cv = e, this._$AP?.(e));
 	}
-}, At = class {
+}, kt = class {
 	get tagName() {
 		return this.element.tagName;
 	}
@@ -427,43 +427,43 @@ var Ot = class {
 	}
 	_$AI(e, t = this, n, r) {
 		let i = this.strings, a = !1;
-		if (i === void 0) e = Dt(this, e, t, 0), a = !dt(e) || e !== this._$AH && e !== w, a && (this._$AH = e);
+		if (i === void 0) e = Et(this, e, t, 0), a = !dt(e) || e !== this._$AH && e !== w, a && (this._$AH = e);
 		else {
 			let r = e, o, s;
-			for (e = i[0], o = 0; o < i.length - 1; o++) s = Dt(this, r[n + o], t, o), s === w && (s = this._$AH[o]), a ||= !dt(s) || s !== this._$AH[o], s === T ? e = T : e !== T && (e += (s ?? "") + i[o + 1]), this._$AH[o] = s;
+			for (e = i[0], o = 0; o < i.length - 1; o++) s = Et(this, r[n + o], t, o), s === w && (s = this._$AH[o]), a ||= !dt(s) || s !== this._$AH[o], s === T ? e = T : e !== T && (e += (s ?? "") + i[o + 1]), this._$AH[o] = s;
 		}
 		a && !r && this.j(e);
 	}
 	j(e) {
 		e === T ? this.element.removeAttribute(this.name) : this.element.setAttribute(this.name, e ?? "");
 	}
-}, jt = class extends At {
+}, At = class extends kt {
 	constructor() {
 		super(...arguments), this.type = 3;
 	}
 	j(e) {
 		this.element[this.name] = e === T ? void 0 : e;
 	}
-}, Mt = class extends At {
+}, jt = class extends kt {
 	constructor() {
 		super(...arguments), this.type = 4;
 	}
 	j(e) {
 		this.element.toggleAttribute(this.name, !!e && e !== T);
 	}
-}, Nt = class extends At {
+}, Mt = class extends kt {
 	constructor(e, t, n, r, i) {
 		super(e, t, n, r, i), this.type = 5;
 	}
 	_$AI(e, t = this) {
-		if ((e = Dt(this, e, t, 0) ?? T) === w) return;
+		if ((e = Et(this, e, t, 0) ?? T) === w) return;
 		let n = this._$AH, r = e === T && n !== T || e.capture !== n.capture || e.once !== n.once || e.passive !== n.passive, i = e !== T && (n === T || r);
 		r && this.element.removeEventListener(this.name, this, n), i && this.element.addEventListener(this.name, this, e), this._$AH = e;
 	}
 	handleEvent(e) {
 		typeof this._$AH == "function" ? this._$AH.call(this.options?.host ?? this.element, e) : this._$AH.handleEvent(e);
 	}
-}, Pt = class {
+}, Nt = class {
 	constructor(e, t, n) {
 		this.element = e, this.type = 6, this._$AN = void 0, this._$AM = t, this.options = n;
 	}
@@ -471,33 +471,33 @@ var Ot = class {
 		return this._$AM._$AU;
 	}
 	_$AI(e) {
-		Dt(this, e);
+		Et(this, e);
 	}
-}, Ft = {
+}, Pt = {
 	M: st,
 	P: y,
 	A: ct,
 	C: 1,
-	L: Tt,
-	R: Ot,
+	L: wt,
+	R: Dt,
 	D: pt,
-	V: Dt,
-	I: kt,
-	H: At,
-	N: Mt,
-	U: Nt,
-	B: jt,
-	F: Pt
-}, It = rt.litHtmlPolyfillSupport;
-It?.(Et, kt), (rt.litHtmlVersions ??= []).push("3.3.3");
-var Lt = (e, t, n) => {
+	V: Et,
+	I: Ot,
+	H: kt,
+	N: jt,
+	U: Mt,
+	B: At,
+	F: Nt
+}, Ft = rt.litHtmlPolyfillSupport;
+Ft?.(Tt, Ot), (rt.litHtmlVersions ??= []).push("3.3.3");
+var It = (e, t, n) => {
 	let r = n?.renderBefore ?? t, i = r._$litPart$;
 	if (i === void 0) {
 		let e = n?.renderBefore ?? null;
-		r._$litPart$ = i = new kt(t.insertBefore(ut(), e), e, void 0, n ?? {});
+		r._$litPart$ = i = new Ot(t.insertBefore(ut(), e), e, void 0, n ?? {});
 	}
 	return i._$AI(e), i;
-}, Rt = globalThis, zt = class extends nt {
+}, Lt = globalThis, Rt = class extends nt {
 	constructor() {
 		super(...arguments), this.renderOptions = { host: this }, this._$Do = void 0;
 	}
@@ -507,7 +507,7 @@ var Lt = (e, t, n) => {
 	}
 	update(e) {
 		let t = this.render();
-		this.hasUpdated || (this.renderOptions.isConnected = this.isConnected), super.update(e), this._$Do = Lt(t, this.renderRoot, this.renderOptions);
+		this.hasUpdated || (this.renderOptions.isConnected = this.isConnected), super.update(e), this._$Do = It(t, this.renderRoot, this.renderOptions);
 	}
 	connectedCallback() {
 		super.connectedCallback(), this._$Do?.setConnected(!0);
@@ -519,105 +519,105 @@ var Lt = (e, t, n) => {
 		return w;
 	}
 };
-zt._$litElement$ = !0, zt.finalized = !0, Rt.litElementHydrateSupport?.({ LitElement: zt });
-var Bt = Rt.litElementPolyfillSupport;
-Bt?.({ LitElement: zt }), (Rt.litElementVersions ??= []).push("4.2.2");
+Rt._$litElement$ = !0, Rt.finalized = !0, Lt.litElementHydrateSupport?.({ LitElement: Rt });
+var zt = Lt.litElementPolyfillSupport;
+zt?.({ LitElement: Rt }), (Lt.litElementVersions ??= []).push("4.2.2");
 // src/api/client.ts
-var E = "plant_garden", Vt = "/api/plant_garden/photos", Ht = "/api/plant_garden/backgrounds";
-function Ut(e) {
-	return e.callWS({ type: `${E}/info` });
+var D = "plant_garden", Bt = "/api/plant_garden/photos", Vt = "/api/plant_garden/backgrounds";
+function Ht(e) {
+	return e.callWS({ type: `${D}/info` });
 }
-function D(e) {
+function O(e) {
 	return e instanceof Error ? e.message : typeof e == "object" && e && "message" in e ? String(e.message) : String(e);
 }
-async function Wt(e) {
-	return (await e.callWS({ type: `${E}/plants/list` })).plants;
+async function Ut(e) {
+	return (await e.callWS({ type: `${D}/plants/list` })).plants;
 }
-function Gt(e, t) {
+function Wt(e, t) {
 	return e.callWS({
-		type: `${E}/plants/get`,
+		type: `${D}/plants/get`,
 		plant_id: t
 	});
 }
-function Kt(e, t) {
+function Gt(e, t) {
 	return e.callWS({
-		type: `${E}/plants/create`,
+		type: `${D}/plants/create`,
 		...t
 	});
 }
-function qt(e, t, n) {
+function Kt(e, t, n) {
 	return e.callWS({
-		type: `${E}/plants/update`,
+		type: `${D}/plants/update`,
 		plant_id: t,
 		...n
 	});
 }
-async function Jt(e, t) {
+async function qt(e, t) {
 	await e.callWS({
-		type: `${E}/plants/delete`,
+		type: `${D}/plants/delete`,
 		plant_id: t
 	});
 }
-function Yt(e, t, n) {
+function Jt(e, t, n) {
 	return e.callWS({
-		type: `${E}/plants/set_cover`,
+		type: `${D}/plants/set_cover`,
 		plant_id: t,
 		photo_id: n
 	});
 }
-async function Xt(e, t) {
+async function Yt(e, t) {
 	await e.callWS({
-		type: `${E}/plants/move`,
+		type: `${D}/plants/move`,
 		moves: t
 	});
 }
-function Zt(e) {
-	return e.callWS({ type: `${E}/sun/summary` });
+function Xt(e) {
+	return e.callWS({ type: `${D}/sun/summary` });
 }
-function Qt(e, t) {
+function Zt(e, t) {
 	return e.callWS({
-		type: `${E}/sun/map`,
+		type: `${D}/sun/map`,
 		month: t
 	});
 }
-function $t(e) {
-	return e.callWS({ type: `${E}/layout/get` });
+function Qt(e) {
+	return e.callWS({ type: `${D}/layout/get` });
 }
-function en(e, t) {
+function $t(e, t) {
 	return e.callWS({
-		type: `${E}/layout/shapes/save`,
+		type: `${D}/layout/shapes/save`,
 		shape: t
 	});
 }
-async function tn(e, t) {
+async function en(e, t) {
 	await e.callWS({
-		type: `${E}/layout/shapes/delete`,
+		type: `${D}/layout/shapes/delete`,
 		shape_id: t
 	});
 }
-function nn(e, t) {
+function tn(e, t) {
 	let n = { type: "none" };
 	if (t?.type === "image") {
 		let { url: e, ...r } = t;
 		n = r;
 	} else t && (n = t);
 	return e.callWS({
-		type: `${E}/layout/set_background`,
+		type: `${D}/layout/set_background`,
 		background: n
 	});
 }
-function rn(e, t, n, r) {
+function nn(e, t, n, r) {
 	return e.callWS({
-		type: `${E}/layout/set_origin`,
+		type: `${D}/layout/set_origin`,
 		latitude: t,
 		longitude: n,
 		move_content: r
 	});
 }
-async function an(e, t) {
+async function rn(e, t) {
 	let n = new FormData();
 	n.append("file", t, "background.jpg");
-	let r = await e.fetchWithAuth(Ht, {
+	let r = await e.fetchWithAuth(Vt, {
 		method: "POST",
 		body: n
 	});
@@ -627,29 +627,29 @@ async function an(e, t) {
 			let n = await r.json();
 			e = n.code ?? null, t = n.message ?? t;
 		} catch {}
-		throw new dn(t, e, r.status);
+		throw new un(t, e, r.status);
 	}
 	return await r.json();
 }
-function on(e, t) {
+function an(e, t) {
 	return e.callWS({
-		type: `${E}/layout/markers/save`,
+		type: `${D}/layout/markers/save`,
 		marker: t
 	});
 }
-async function sn(e, t) {
+async function on(e, t) {
 	await e.callWS({
-		type: `${E}/layout/markers/delete`,
+		type: `${D}/layout/markers/delete`,
 		marker_id: t
 	});
 }
-async function cn(e, t) {
+async function sn(e, t) {
 	return (await e.callWS({
 		type: "todo/item/list",
 		entity_id: t
 	})).items;
 }
-async function ln(e, t, n = 24) {
+async function cn(e, t, n = 24) {
 	let r = (/* @__PURE__ */ new Date(Date.now() - n * 3600 * 1e3)).toISOString();
 	return ((await e.callWS({
 		type: "history/history_during_period",
@@ -662,37 +662,37 @@ async function ln(e, t, n = 24) {
 		return e.s.trim() !== "" && Number.isFinite(t) ? [[e.lu * 1e3, t]] : [];
 	});
 }
-function un(e, t) {
-	return e.connection.subscribeMessage(t, { type: `${E}/subscribe` });
+function ln(e, t) {
+	return e.connection.subscribeMessage(t, { type: `${D}/subscribe` });
 }
-var dn = class extends Error {
+var un = class extends Error {
 	constructor(e, t, n) {
 		super(e), this.code = t, this.status = n;
 	}
 };
-function fn(e, t) {
+function dn(e, t) {
 	return e.callWS({
-		type: `${E}/camera/preview`,
+		type: `${D}/camera/preview`,
 		plant_id: t
 	});
 }
-function pn(e, t, n) {
+function fn(e, t, n) {
 	return e.callWS({
-		type: `${E}/camera/crop`,
+		type: `${D}/camera/crop`,
 		plant_id: t,
 		crop: n
 	});
 }
-function mn(e, t) {
+function pn(e, t) {
 	return e.callWS({
-		type: `${E}/photos/snapshot`,
+		type: `${D}/photos/snapshot`,
 		plant_id: t
 	});
 }
-async function hn(e, t) {
+async function mn(e, t) {
 	let n = new FormData();
 	n.append("plant_id", t.plantId), t.takenAt && n.append("taken_at", t.takenAt), t.tags?.length && n.append("tags", t.tags.join(",")), t.note && n.append("note", t.note), n.append("file", t.file, t.filename);
-	let r = await e.fetchWithAuth(Vt, {
+	let r = await e.fetchWithAuth(Bt, {
 		method: "POST",
 		body: n
 	});
@@ -702,248 +702,250 @@ async function hn(e, t) {
 			let n = await r.json();
 			e = n.code ?? null, t = n.message ?? t;
 		} catch {}
-		throw new dn(t, e, r.status);
+		throw new un(t, e, r.status);
 	}
 	return await r.json();
 }
-function gn(e, t, n) {
+function hn(e, t, n) {
 	return e.callWS({
-		type: `${E}/photos/update`,
+		type: `${D}/photos/update`,
 		photo_id: t,
 		...n
 	});
 }
-function _n(e, t, n, r) {
+function gn(e, t, n, r) {
 	return e.callWS({
-		type: `${E}/photos/edit`,
+		type: `${D}/photos/edit`,
 		photo_id: t,
 		crop: n,
 		rotate: r
 	});
 }
-async function vn(e, t) {
+async function _n(e, t) {
 	await e.callWS({
-		type: `${E}/photos/delete`,
+		type: `${D}/photos/delete`,
 		photo_id: t
 	});
 }
-function yn(e, t, n) {
+function vn(e, t, n) {
 	return e.callWS({
-		type: `${E}/measurements/add`,
+		type: `${D}/measurements/add`,
 		plant_id: t,
 		...n
 	});
 }
-async function bn(e, t) {
+async function yn(e, t) {
 	await e.callWS({
-		type: `${E}/measurements/delete`,
+		type: `${D}/measurements/delete`,
 		measurement_id: t
 	});
 }
-function xn(e) {
-	return e.callWS({ type: `${E}/irrigation/summary` });
+function bn(e) {
+	return e.callWS({ type: `${D}/irrigation/summary` });
 }
-async function Sn(e, t = {}) {
+async function xn(e, t = {}) {
 	return (await e.callWS({
-		type: `${E}/irrigation/events`,
+		type: `${D}/irrigation/events`,
 		...t
 	})).events;
 }
-function Cn(e, t, n = "") {
+function Sn(e, t, n = "") {
 	return e.callWS({
-		type: `${E}/irrigation/log`,
+		type: `${D}/irrigation/log`,
 		plants: t,
 		note: n
 	});
 }
-async function wn(e, t) {
+async function Cn(e, t) {
 	await e.callWS({
-		type: `${E}/irrigation/delete`,
+		type: `${D}/irrigation/delete`,
 		event_id: t
 	});
 }
+function wn(e) {
+	return e.callWS({ type: `${D}/water/summary` });
+}
 function Tn(e) {
-	return e.callWS({ type: `${E}/water/summary` });
+	return e.callWS({ type: `${D}/water/refresh` });
 }
 function En(e) {
-	return e.callWS({ type: `${E}/water/refresh` });
+	return e.callWS({ type: `${D}/ai/status` });
 }
-function Dn(e) {
-	return e.callWS({ type: `${E}/ai/status` });
-}
-function On(e, t, n, r = !1) {
+function Dn(e, t, n, r = !1) {
 	return e.callWS({
-		type: `${E}/ai/identify`,
+		type: `${D}/ai/identify`,
 		plant_id: t,
 		photos: n,
-		...r ? { adopt: !0 } : {}
+		...r ? { adopt: !0 } : {},
+		language: k(e)
 	});
 }
-function kn(e, t) {
+function On(e, t) {
 	return e.callWS({
-		type: `${E}/ai/identification`,
+		type: `${D}/ai/identification`,
 		plant_id: t
 	});
 }
-function An(e, t, n, r) {
+function kn(e, t, n, r) {
 	return e.callWS({
-		type: `${E}/ai/decide`,
+		type: `${D}/ai/decide`,
 		plant_id: t,
 		key: n,
 		accept: r
 	});
 }
-function jn(e, t) {
+function An(e, t) {
 	return e.callWS({
-		type: `${E}/ai/estimate`,
+		type: `${D}/ai/estimate`,
 		photos: t
 	});
 }
-function Mn(e) {
-	return e.callWS({ type: `${E}/ai/usage/summary` });
+function jn(e) {
+	return e.callWS({ type: `${D}/ai/usage/summary` });
 }
-async function Nn(e, t = {}) {
+async function Mn(e, t = {}) {
 	return (await e.callWS({
-		type: `${E}/ai/usage/log`,
+		type: `${D}/ai/usage/log`,
 		...t
 	})).rows;
 }
-function Pn(e) {
-	return e.callWS({ type: `${E}/ai/pricing/get` });
+function Nn(e) {
+	return e.callWS({ type: `${D}/ai/pricing/get` });
 }
-function Fn(e, t, n, r) {
+function Pn(e, t, n, r) {
 	return e.callWS({
-		type: `${E}/ai/pricing/set`,
+		type: `${D}/ai/pricing/set`,
 		kind: t,
 		model: n,
 		prices: r
 	});
 }
-function In(e, t) {
+function Fn(e, t) {
 	return e.callWS({
-		type: `${E}/ai/test`,
+		type: `${D}/ai/test`,
 		provider_id: t
 	});
 }
+function In(e) {
+	return e.callWS({ type: `${D}/tech/info` });
+}
 function Ln(e) {
-	return e.callWS({ type: `${E}/tech/info` });
+	return e.callWS({ type: `${D}/care/summary` });
 }
-function Rn(e) {
-	return e.callWS({ type: `${E}/care/summary` });
-}
-async function zn(e, t) {
+async function Rn(e, t) {
 	return (await e.callWS({
-		type: `${E}/tasks/list`,
+		type: `${D}/tasks/list`,
 		...t ? { plant_id: t } : {}
 	})).tasks;
 }
-function Bn(e, t) {
+function zn(e, t) {
 	return e.callWS({
-		type: `${E}/tasks/create`,
+		type: `${D}/tasks/create`,
 		...t
 	});
 }
-function Vn(e, t, n) {
+function Bn(e, t, n) {
 	return e.callWS({
-		type: `${E}/tasks/update`,
+		type: `${D}/tasks/update`,
 		task_id: t,
 		...n
 	});
 }
+function Vn(e, t) {
+	return e.callWS({
+		type: `${D}/tasks/complete`,
+		task_id: t
+	});
+}
 function Hn(e, t) {
 	return e.callWS({
-		type: `${E}/tasks/complete`,
+		type: `${D}/tasks/reopen`,
 		task_id: t
 	});
 }
-function Un(e, t) {
-	return e.callWS({
-		type: `${E}/tasks/reopen`,
-		task_id: t
-	});
-}
-async function Wn(e, t) {
+async function Un(e, t) {
 	await e.callWS({
-		type: `${E}/tasks/delete`,
+		type: `${D}/tasks/delete`,
 		task_id: t
 	});
 }
-async function Gn(e, t = {}) {
+async function Wn(e, t = {}) {
 	return (await e.callWS({
-		type: `${E}/problems/list`,
+		type: `${D}/problems/list`,
 		...t.plantId ? { plant_id: t.plantId } : {},
 		active_only: t.activeOnly ?? !1
 	})).problems;
 }
-function Kn(e, t) {
+function Gn(e, t) {
 	return e.callWS({
-		type: `${E}/problems/get`,
+		type: `${D}/problems/get`,
 		problem_id: t
 	});
 }
-function qn(e, t) {
+function Kn(e, t) {
 	return e.callWS({
-		type: `${E}/problems/create`,
+		type: `${D}/problems/create`,
 		...t
 	});
 }
-function Jn(e, t, n) {
+function qn(e, t, n) {
 	return e.callWS({
-		type: `${E}/problems/update`,
+		type: `${D}/problems/update`,
 		problem_id: t,
 		...n
 	});
 }
-function Yn(e, t, n, r) {
+function Jn(e, t, n, r) {
 	return e.callWS({
-		type: `${E}/problems/log`,
+		type: `${D}/problems/log`,
 		problem_id: t,
 		kind: n,
 		text: r
 	});
 }
-async function Xn(e, t) {
+async function Yn(e, t) {
 	await e.callWS({
-		type: `${E}/problems/delete`,
+		type: `${D}/problems/delete`,
 		problem_id: t
 	});
 }
-function Zn(e, t) {
+function Xn(e, t) {
 	return e.callWS({
-		type: `${E}/problems/diagnose`,
-		problem_id: t
+		type: `${D}/problems/diagnose`,
+		problem_id: t,
+		language: k(e)
 	});
 }
-async function Qn(e, t) {
+async function Zn(e, t) {
 	return (await e.callWS({
-		type: `${E}/questions/list`,
+		type: `${D}/questions/list`,
 		...t ? { plant_id: t } : {}
 	})).questions;
 }
-function $n(e, t, n) {
+function Qn(e, t, n) {
 	return e.callWS({
-		type: `${E}/questions/answer`,
+		type: `${D}/questions/answer`,
 		question_id: t,
 		...n
 	});
 }
-var er = (e) => e ? { plant_id: e } : {};
-function tr(e, t) {
+var $n = (e) => e ? { plant_id: e } : {};
+function er(e, t) {
 	return e.callWS({
-		type: `${E}/assistant/tips`,
-		...er(t)
+		type: `${D}/assistant/tips`,
+		...$n(t)
 	});
 }
-function nr(e) {
-	return e.callWS({ type: `${E}/agent/state` });
+function tr(e) {
+	return e.callWS({ type: `${D}/agent/state` });
 }
-function rr(e, t) {
+function nr(e, t) {
 	return e.callWS({
-		type: `${E}/agent/chat`,
+		type: `${D}/agent/chat`,
 		chat_id: t
 	});
 }
-async function ir(e, t, n, r) {
+async function rr(e, t, n, r) {
 	let i;
 	try {
 		return await new Promise((a, o) => {
@@ -953,11 +955,12 @@ async function ir(e, t, n, r) {
 					chat: e.chat
 				}) : "error" in e ? o(Object.assign(Error(e.error), { code: e.code })) : r(e);
 			}, {
-				type: `${E}/agent/ask`,
+				type: `${D}/agent/ask`,
 				text: t,
 				...n.chatId ? { chat_id: n.chatId } : {},
 				...n.view ? { view: n.view } : {},
-				...n.plantId ? { plant_id: n.plantId } : {}
+				...n.plantId ? { plant_id: n.plantId } : {},
+				language: k(e)
 			}).then((e) => {
 				i = e;
 			}, o);
@@ -966,26 +969,26 @@ async function ir(e, t, n, r) {
 		i?.().catch(() => void 0);
 	}
 }
-function ar(e, t) {
+function ir(e, t) {
 	return e.callWS({
-		type: `${E}/agent/undo`,
+		type: `${D}/agent/undo`,
 		action_id: t
 	});
 }
-async function or(e, t) {
+async function ar(e, t) {
 	await e.callWS({
-		type: `${E}/agent/delete`,
+		type: `${D}/agent/delete`,
 		chat_id: t
 	});
 }
-var sr = "/api/plant_garden/dreams";
-function cr(e) {
-	return e.callWS({ type: `${E}/dream/list` });
+var or = "/api/plant_garden/dreams";
+function sr(e) {
+	return e.callWS({ type: `${D}/dream/list` });
 }
-async function lr(e, t, n) {
+async function cr(e, t, n) {
 	let r = new FormData();
 	r.append("file", t, n);
-	let i = await e.fetchWithAuth(sr, {
+	let i = await e.fetchWithAuth(or, {
 		method: "POST",
 		body: r
 	});
@@ -995,104 +998,114 @@ async function lr(e, t, n) {
 			let n = await i.json();
 			e = n.code ?? null, t = n.message ?? t;
 		} catch {}
-		throw new dn(t, e, i.status);
+		throw new un(t, e, i.status);
 	}
 	return await i.json();
 }
-function ur(e, t) {
+function lr(e, t) {
 	return e.callWS({
-		type: `${E}/dream/look`,
-		design_id: t
+		type: `${D}/dream/look`,
+		design_id: t,
+		language: k(e)
+	});
+}
+function ur(e, t, n) {
+	return e.callWS({
+		type: `${D}/dream/concept`,
+		design_id: t,
+		...n,
+		language: k(e)
 	});
 }
 function dr(e, t, n) {
 	return e.callWS({
-		type: `${E}/dream/concept`,
+		type: `${D}/dream/picture`,
 		design_id: t,
-		...n
+		...n,
+		language: k(e)
 	});
 }
 function fr(e, t, n) {
 	return e.callWS({
-		type: `${E}/dream/picture`,
-		design_id: t,
-		...n
-	});
-}
-function pr(e, t, n) {
-	return e.callWS({
-		type: `${E}/dream/picture/delete`,
+		type: `${D}/dream/picture/delete`,
 		design_id: t,
 		picture_id: n
 	});
 }
-function mr(e, t, n) {
+function pr(e, t, n) {
 	return e.callWS({
-		type: `${E}/dream/plant`,
+		type: `${D}/dream/plant`,
 		design_id: t,
 		plants: n
 	});
 }
-async function hr(e, t) {
+async function mr(e, t) {
 	await e.callWS({
-		type: `${E}/dream/delete`,
+		type: `${D}/dream/delete`,
 		design_id: t
 	});
 }
-function gr(e) {
-	return e.callWS({ type: `${E}/assistant/sketch` });
+function hr(e) {
+	return e.callWS({
+		type: `${D}/assistant/sketch`,
+		language: k(e)
+	});
+}
+function gr(e, t, n) {
+	return e.callWS({
+		type: `${D}/assistant/plan`,
+		x: t.x,
+		y: t.y,
+		...n ? { wish: n } : {},
+		language: k(e)
+	});
 }
 function _r(e, t, n) {
 	return e.callWS({
-		type: `${E}/assistant/plan`,
-		x: t.x,
-		y: t.y,
-		...n ? { wish: n } : {}
-	});
-}
-function vr(e, t, n) {
-	return e.callWS({
-		type: `${E}/assistant/plan/accept`,
+		type: `${D}/assistant/plan/accept`,
 		plan_id: t,
-		suggestion_id: n
+		suggestion_id: n,
+		language: k(e)
 	});
 }
-function yr(e, t) {
+function vr(e, t) {
 	return e.callWS({
-		type: `${E}/assistant/tips/create`,
-		...er(t)
+		type: `${D}/assistant/tips/create`,
+		...$n(t),
+		language: k(e)
 	});
 }
-function br(e, t, n, r) {
+function yr(e, t, n, r) {
 	return e.callWS({
-		type: `${E}/assistant/tips/decide`,
-		...er(t),
+		type: `${D}/assistant/tips/decide`,
+		...$n(t),
 		tip_id: n,
 		accept: r
 	});
 }
-async function xr(e, t) {
+async function br(e, t) {
 	return (await e.callWS({
-		type: `${E}/assistant/chat/history`,
-		...er(t)
+		type: `${D}/assistant/chat/history`,
+		...$n(t)
 	})).messages;
 }
-async function Sr(e, t) {
+async function xr(e, t) {
 	await e.callWS({
-		type: `${E}/assistant/chat/clear`,
-		...er(t)
+		type: `${D}/assistant/chat/clear`,
+		...$n(t)
 	});
 }
-async function Cr(e, t, n, r) {
+async function Sr(e, t, n, r) {
 	let i;
 	try {
 		return await new Promise((a, o) => {
 			e.connection.subscribeMessage((e) => {
 				"delta" in e ? r(e.delta) : "done" in e ? a(e.message) : o(Object.assign(Error(e.error), { code: e.code }));
 			}, {
-				type: `${E}/assistant/chat`,
-				...er(t),
-				text: n
+				type: `${D}/assistant/chat`,
+				...$n(t),
+				text: n,
+				language: k(e)
 			}).then((e) => {
 				i = e;
 			}, o);
@@ -1101,8 +1114,8 @@ async function Cr(e, t, n, r) {
 		i?.().catch(() => void 0);
 	}
 }
-var wr = "/api/plant_garden/export", Tr = "/api/plant_garden/import";
-async function Er(e) {
+var Cr = "/api/plant_garden/export", wr = "/api/plant_garden/import";
+async function Tr(e) {
 	try {
 		let t = await e.json();
 		return Error(t.message ?? e.statusText);
@@ -1110,63 +1123,68 @@ async function Er(e) {
 		return Error(e.statusText || `HTTP ${e.status}`);
 	}
 }
-async function Dr(e) {
-	let t = await e.fetchWithAuth(wr);
-	if (!t.ok) throw await Er(t);
+async function Er(e) {
+	let t = await e.fetchWithAuth(Cr);
+	if (!t.ok) throw await Tr(t);
 	return t.blob();
 }
-async function Or(e, t) {
+async function Dr(e, t) {
 	let n = new FormData();
 	n.append("file", t, "garden.json");
-	let r = await e.fetchWithAuth(Tr, {
+	let r = await e.fetchWithAuth(wr, {
 		method: "POST",
 		body: n
 	});
-	if (!r.ok) throw await Er(r);
+	if (!r.ok) throw await Tr(r);
 	return await r.json();
 }
-function kr(e) {
-	return e.callWS({ type: `${E}/research/summary` });
+function Or(e) {
+	return e.callWS({ type: `${D}/research/summary` });
 }
-function Ar(e, t) {
+function k(e) {
+	return e.locale?.language ?? e.language;
+}
+function kr(e, t) {
 	return e.callWS({
-		type: `${E}/research/run`,
-		plant_id: t
+		type: `${D}/research/run`,
+		plant_id: t,
+		language: k(e)
 	});
 }
-async function jr(e, t) {
+async function Ar(e, t) {
 	await e.callWS({
-		type: `${E}/research/delete`,
+		type: `${D}/research/delete`,
 		plant_id: t
 	});
 }
-function Mr(e, t) {
+function jr(e, t) {
 	return e.callWS({
-		type: `${E}/research/schedule`,
+		type: `${D}/research/schedule`,
 		schedule: t
 	});
 }
-function Nr(e, t, n) {
+function Mr(e, t, n) {
 	return e.callWS({
-		type: `${E}/research/calendar_task`,
+		type: `${D}/research/calendar_task`,
 		plant_id: t,
 		index: n
 	});
 }
-function Pr(e, t) {
+function Nr(e, t) {
 	return e.callWS({
-		type: `${E}/assistant/comparison`,
+		type: `${D}/assistant/comparison`,
 		plant_id: t
 	});
 }
-function Fr(e, t) {
+function Pr(e, t) {
 	return e.callWS({
-		type: `${E}/assistant/compare`,
-		photo_id: t
+		type: `${D}/assistant/compare`,
+		photo_id: t,
+		language: k(e)
 	});
 }
 // src/i18n/de.ts
-var Ir = {
+var Fr = {
 	"common.cancel": "Abbrechen",
 	"common.save": "Speichern",
 	"common.delete": "Löschen",
@@ -2092,7 +2110,7 @@ var Ir = {
 	"compare.severity_medium": "beobachten",
 	"compare.severity_high": "handeln",
 	"compare.problem": "Problem „{title}“ angelegt – siehe Probleme."
-}, Lr = {
+}, Ir = {
 	"common.cancel": "Annuler",
 	"common.save": "Enregistrer",
 	"common.delete": "Supprimer",
@@ -3018,7 +3036,7 @@ var Ir = {
 	"compare.severity_medium": "surveiller",
 	"compare.severity_high": "agir maintenant",
 	"compare.problem": "Problème \"{title}\" ouvert - voir Problèmes."
-}, Rr = {
+}, Lr = {
 	"common.cancel": "Cancelar",
 	"common.save": "Guardar",
 	"common.delete": "Eliminar",
@@ -3944,7 +3962,7 @@ var Ir = {
 	"compare.severity_medium": "vigilarlo",
 	"compare.severity_high": "actuar ya",
 	"compare.problem": "Se ha abierto el problema \"{title}\" - ver Problemas."
-}, zr = {
+}, Rr = {
 	"common.cancel": "Cancelar",
 	"common.save": "Salvar",
 	"common.delete": "Excluir",
@@ -4870,7 +4888,7 @@ var Ir = {
 	"compare.severity_medium": "fique de olho",
 	"compare.severity_high": "agir agora",
 	"compare.problem": "Problema \"{title}\" aberto - veja Problemas."
-}, Br = {
+}, zr = {
 	"common.cancel": "Annulla",
 	"common.save": "Salva",
 	"common.delete": "Elimina",
@@ -5796,7 +5814,7 @@ var Ir = {
 	"compare.severity_medium": "monitora",
 	"compare.severity_high": "agisci subito",
 	"compare.problem": "Aperto il problema \"{title}\" - vedi Problemi."
-}, Vr = {
+}, Br = {
 	"common.cancel": "Annuleren",
 	"common.save": "Opslaan",
 	"common.delete": "Verwijderen",
@@ -6722,7 +6740,7 @@ var Ir = {
 	"compare.severity_medium": "in de gaten houden",
 	"compare.severity_high": "nu actie ondernemen",
 	"compare.problem": "Probleem \"{title}\" geopend - zie Problemen."
-}, Hr = {
+}, Vr = {
 	"common.cancel": "Anuluj",
 	"common.save": "Zapisz",
 	"common.delete": "Usuń",
@@ -7648,7 +7666,7 @@ var Ir = {
 	"compare.severity_medium": "obserwuj",
 	"compare.severity_high": "działaj teraz",
 	"compare.problem": "Otwarto problem „{title}” - zobacz Problemy."
-}, Ur = {
+}, Hr = {
 	"common.cancel": "Zrušit",
 	"common.save": "Uložit",
 	"common.delete": "Smazat",
@@ -8574,7 +8592,7 @@ var Ir = {
 	"compare.severity_medium": "sledujte to",
 	"compare.severity_high": "jednejte hned",
 	"compare.problem": "Otevřeno téma „{title}“ - viz Problémy."
-}, Wr = {
+}, Ur = {
 	"common.cancel": "Zrušiť",
 	"common.save": "Uložiť",
 	"common.delete": "Odstrániť",
@@ -9500,7 +9518,7 @@ var Ir = {
 	"compare.severity_medium": "sledovať",
 	"compare.severity_high": "okamžite konať",
 	"compare.problem": "Otvorený problém „{title}“ - pozri sa Problemy."
-}, Gr = {
+}, Wr = {
 	"common.cancel": "Prekliči",
 	"common.save": "Shrani",
 	"common.delete": "Izbriši",
@@ -10426,7 +10444,7 @@ var Ir = {
 	"compare.severity_medium": "spremljaj",
 	"compare.severity_high": "dejuj zdaj",
 	"compare.problem": "Odprlo sem težavo \"{title}\" - glej Težave."
-}, Kr = {
+}, Gr = {
 	"common.cancel": "Odustani",
 	"common.save": "Spremi",
 	"common.delete": "Obriši",
@@ -11352,7 +11370,7 @@ var Ir = {
 	"compare.severity_medium": "prati",
 	"compare.severity_high": "djeluj odmah",
 	"compare.problem": "Otvorio je problem \"{title}\" - pogledajte Problemi."
-}, qr = {
+}, Kr = {
 	"common.cancel": "Mégse",
 	"common.save": "Mentés",
 	"common.delete": "Törlés",
@@ -12278,7 +12296,7 @@ var Ir = {
 	"compare.severity_medium": "figyelj",
 	"compare.severity_high": "cselekedj most",
 	"compare.problem": "Megnyitotta a \"{title}\" problémát - nézze meg a Problémákat."
-}, Jr = {
+}, qr = {
 	"common.cancel": "Anulează",
 	"common.save": "Salvează",
 	"common.delete": "Șterge",
@@ -13204,7 +13222,7 @@ var Ir = {
 	"compare.severity_medium": "monitorizează",
 	"compare.severity_high": "acționează acum",
 	"compare.problem": "S-a deschis problema „{title}” - vezi Probleme."
-}, Yr = {
+}, Jr = {
 	"common.cancel": "Откаل",
 	"common.save": "Запази",
 	"common.delete": "Изтрий",
@@ -14130,7 +14148,7 @@ var Ir = {
 	"compare.severity_medium": "наблюдавай",
 	"compare.severity_high": "действай веднага",
 	"compare.problem": "Отворена проблема „{title}“ - виж Проблеми."
-}, Xr = {
+}, Yr = {
 	"common.cancel": "Ακύρωση",
 	"common.save": "Αποθήκευση",
 	"common.delete": "Διαγραφή",
@@ -15056,7 +15074,7 @@ var Ir = {
 	"compare.severity_medium": "παρακολόγησε",
 	"compare.severity_high": "δράσε τώρα",
 	"compare.problem": "Ανοίχτηκε η ပြဿနာ «{title}» - δες Προβλήματα."
-}, Zr = {
+}, Xr = {
 	"common.cancel": "Annuller",
 	"common.save": "Gem",
 	"common.delete": "Slet",
@@ -15982,7 +16000,7 @@ var Ir = {
 	"compare.severity_medium": "hold øje med det",
 	"compare.severity_high": "handl nu",
 	"compare.problem": "Åbnede problemet \"{title}\" - se Problemer."
-}, Qr = {
+}, Zr = {
 	"common.cancel": "Avbryt",
 	"common.save": "Spara",
 	"common.delete": "Ta bort",
@@ -16908,7 +16926,7 @@ var Ir = {
 	"compare.severity_medium": "håll koll",
 	"compare.severity_high": "agera nu",
 	"compare.problem": "Öppnade problemet \"{title}\" - se Problem."
-}, $r = {
+}, Qr = {
 	"common.cancel": "Peruuta",
 	"common.save": "Tallenna",
 	"common.delete": "Poista",
@@ -17834,7 +17852,7 @@ var Ir = {
 	"compare.severity_medium": "seurata",
 	"compare.severity_high": "toimi nyt",
 	"compare.problem": "Avattu ongelma \"{title}\" - katso Ongelmat."
-}, ei = {
+}, $r = {
 	"common.cancel": "Avbryt",
 	"common.save": "Lagre",
 	"common.delete": "Slett",
@@ -18760,7 +18778,7 @@ var Ir = {
 	"compare.severity_medium": "hold øye med",
 	"compare.severity_high": "handle nå",
 	"compare.problem": "Åpnet problemet \"{title}\" - se Problemer."
-}, ti = {
+}, ei = {
 	"common.cancel": "Скасувати",
 	"common.save": "Зберегти",
 	"common.delete": "Видалити",
@@ -19686,7 +19704,7 @@ var Ir = {
 	"compare.severity_medium": "спостерігайте",
 	"compare.severity_high": "дійте зараз",
 	"compare.problem": "Відкрито проблему \"{title}\" - дивіться у Проблеми."
-}, ni = {
+}, ti = {
 	"common.cancel": "Отмена",
 	"common.save": "Сохранить",
 	"common.delete": "Удалить",
@@ -20612,7 +20630,7 @@ var Ir = {
 	"compare.severity_medium": "следить",
 	"compare.severity_high": "действовать немедленно",
 	"compare.problem": "Открыта проблема «{title}» — см. Проблемы."
-}, ri = {
+}, ni = {
 	"common.cancel": "取消",
 	"common.save": "保存",
 	"common.delete": "删除",
@@ -21538,7 +21556,7 @@ var Ir = {
 	"compare.severity_medium": "留意一下",
 	"compare.severity_high": "立即处理",
 	"compare.problem": "已打开问题“{title}” - 查看问题列表。"
-}, ii = {
+}, ri = {
 	"common.cancel": "取消",
 	"common.save": "儲存",
 	"common.delete": "刪除",
@@ -22464,7 +22482,7 @@ var Ir = {
 	"compare.severity_medium": "留意一下",
 	"compare.severity_high": "立即處理",
 	"compare.problem": "已開啟問題「{title}」- 請參閱問題列表。"
-}, ai = {
+}, ii = {
 	"common.cancel": "キャンセル",
 	"common.save": "保存",
 	"common.delete": "削除",
@@ -23390,7 +23408,7 @@ var Ir = {
 	"compare.severity_medium": "注意が必要",
 	"compare.severity_high": "すぐに対処",
 	"compare.problem": "問題「{title}」を開きました - 問題を参照してください。"
-}, oi = {
+}, ai = {
 	"common.cancel": "취소",
 	"common.save": "저장",
 	"common.delete": "삭제",
@@ -24316,7 +24334,7 @@ var Ir = {
 	"compare.severity_medium": "주시 필요",
 	"compare.severity_high": "즉시 조치 필요",
 	"compare.problem": "\"{title}\" 문제 열림 - 문제 보기"
-}, si = {
+}, oi = {
 	"common.cancel": "रद्द करें",
 	"common.save": "सहेजें",
 	"common.delete": "हटाएँ",
@@ -25242,7 +25260,7 @@ var Ir = {
 	"compare.severity_medium": "ध्यान दें",
 	"compare.severity_high": "अभी कार्रवाई करें",
 	"compare.problem": "समस्या \"{title}\" खोली गई - समस्याओं देखें।"
-}, ci = {
+}, si = {
 	"common.cancel": "বাতিল করুন",
 	"common.save": "সংরক্ষণ করুন",
 	"common.delete": "মুছুন",
@@ -26168,7 +26186,7 @@ var Ir = {
 	"compare.severity_medium": "নজর রাখুন",
 	"compare.severity_high": "এখনই ব্যবস্থা নিন",
 	"compare.problem": "'{title}' সমস্যাটি খোলা হয়েছে - সমস্যাগুলি দেখুন।"
-}, li = {
+}, ci = {
 	"common.cancel": "Hủy",
 	"common.save": "Lưu",
 	"common.delete": "Xóa",
@@ -27094,7 +27112,7 @@ var Ir = {
 	"compare.severity_medium": "theo dõi",
 	"compare.severity_high": "hành động ngay",
 	"compare.problem": "Đã mở vấn đề \"{title}\" - xem mục Vấn đề."
-}, ui = {
+}, li = {
 	"common.cancel": "ยกเลิก",
 	"common.save": "บันทึก",
 	"common.delete": "ลบ",
@@ -28020,7 +28038,7 @@ var Ir = {
 	"compare.severity_medium": "เฝ้าดู",
 	"compare.severity_high": "ดำเนินการทันที",
 	"compare.problem": "เปิดปัญหา \"{title}\" - ดูที่ส่วนปัญหา"
-}, di = {
+}, ui = {
 	"common.cancel": "Batal",
 	"common.save": "Simpan",
 	"common.delete": "Hapus",
@@ -28946,7 +28964,7 @@ var Ir = {
 	"compare.severity_medium": "perhatikan",
 	"compare.severity_high": "bertindak sekarang",
 	"compare.problem": "Membuka masalah \"{title}\" - lihat Masalah."
-}, fi = {
+}, di = {
 	"common.cancel": "Batal",
 	"common.save": "Simpan",
 	"common.delete": "Padam",
@@ -29872,7 +29890,7 @@ var Ir = {
 	"compare.severity_medium": "perhatikan",
 	"compare.severity_high": "bertindak sekarang",
 	"compare.problem": "Buka masalah \"{title}\" - lihat Masalah."
-}, pi = {
+}, fi = {
 	"common.cancel": "إلغاء",
 	"common.save": "حفظ",
 	"common.delete": "حذف",
@@ -30798,7 +30816,7 @@ var Ir = {
 	"compare.severity_medium": "راقبها",
 	"compare.severity_high": "تصرف الآن",
 	"compare.problem": "تم فتح المشكلة \"{title}\" - انظر المشاكل."
-}, mi = {
+}, pi = {
 	"common.cancel": "İptal",
 	"common.save": "Kaydet",
 	"common.delete": "Sil",
@@ -31724,7 +31742,7 @@ var Ir = {
 	"compare.severity_medium": "izle",
 	"compare.severity_high": "hemen harekete geç",
 	"compare.problem": "\"{title}\" başlıklı sorun açıldı - Sorunlar'a bakınız."
-}, hi = {
+}, mi = {
 	"common.cancel": "Cancel",
 	"common.save": "Save",
 	"common.delete": "Delete",
@@ -32650,7 +32668,7 @@ var Ir = {
 	"compare.severity_medium": "watch it",
 	"compare.severity_high": "act now",
 	"compare.problem": "Opened the problem \"{title}\" - see Problems."
-}, gi = {
+}, hi = {
 	de: "German",
 	en: "English",
 	fr: "French",
@@ -32686,8 +32704,8 @@ var Ir = {
 	ar: "Arabic",
 	tr: "Turkish"
 };
-Object.keys(gi);
-function _i(e) {
+Object.keys(hi);
+function gi(e) {
 	if (!e) return "en";
 	let t = e.trim().toLowerCase().replaceAll("_", "-");
 	if (t.startsWith("zh-hant") || [
@@ -32697,57 +32715,57 @@ function _i(e) {
 	].includes(t)) return "zh-Hant";
 	if (t.startsWith("zh-hans") || t === "zh") return "zh-Hans";
 	let n = t.split("-")[0] ?? "en";
-	return n === "nn" ? "nb" : Object.hasOwn(gi, n) ? n : "en";
+	return n === "nn" ? "nb" : Object.hasOwn(hi, n) ? n : "en";
 }
 // src/i18n/index.ts
-var vi = {
-	de: Ir,
-	en: hi,
-	fr: Lr,
-	es: Rr,
-	pt: zr,
-	it: Br,
-	nl: Vr,
-	pl: Hr,
-	cs: Ur,
-	sk: Wr,
-	sl: Gr,
-	hr: Kr,
-	hu: qr,
-	ro: Jr,
-	bg: Yr,
-	el: Xr,
-	da: Zr,
-	sv: Qr,
-	fi: $r,
-	nb: ei,
-	uk: ti,
-	ru: ni,
-	"zh-Hans": ri,
-	"zh-Hant": ii,
-	ja: ai,
-	ko: oi,
-	hi: si,
-	bn: ci,
-	vi: li,
-	th: ui,
-	id: di,
-	ms: fi,
-	ar: pi,
-	tr: mi
+var _i = {
+	de: Fr,
+	en: mi,
+	fr: Ir,
+	es: Lr,
+	pt: Rr,
+	it: zr,
+	nl: Br,
+	pl: Vr,
+	cs: Hr,
+	sk: Ur,
+	sl: Wr,
+	hr: Gr,
+	hu: Kr,
+	ro: qr,
+	bg: Jr,
+	el: Yr,
+	da: Xr,
+	sv: Zr,
+	fi: Qr,
+	nb: $r,
+	uk: ei,
+	ru: ti,
+	"zh-Hans": ni,
+	"zh-Hant": ri,
+	ja: ii,
+	ko: ai,
+	hi: oi,
+	bn: si,
+	vi: ci,
+	th: li,
+	id: ui,
+	ms: di,
+	ar: fi,
+	tr: pi
 };
-function yi(e) {
-	return vi[_i(e)] ?? hi;
+function vi(e) {
+	return _i[gi(e)] ?? mi;
 }
-function bi(e) {
-	let t = yi(e);
+function yi(e) {
+	let t = vi(e);
 	return (e, n) => {
-		let r = t[e] ?? hi[e] ?? e;
+		let r = t[e] ?? mi[e] ?? e;
 		return n ? r.replace(/\{(\w+)\}/g, (e, t) => t in n ? String(n[t]) : e) : r;
 	};
 }
 // src/components/base.ts
-var O = class extends zt {
+var A = class extends Rt {
 	static {
 		this.properties = { hass: { attribute: !1 } };
 	}
@@ -32756,7 +32774,7 @@ var O = class extends zt {
 	}
 	get t() {
 		let e = this.language;
-		return this._localize && e === this._language || (this._language = e, this._localize = bi(e)), this._localize;
+		return this._localize && e === this._language || (this._language = e, this._localize = yi(e)), this._localize;
 	}
 	fire(e, t) {
 		this.dispatchEvent(new CustomEvent(e, {
@@ -32765,14 +32783,14 @@ var O = class extends zt {
 			composed: !0
 		}));
 	}
-}, k = (e, t) => t ? S`<svg class="icon" viewBox="0 0 24 24" role="img" aria-label=${t}>
+}, j = (e, t) => t ? S`<svg class="icon" viewBox="0 0 24 24" role="img" aria-label=${t}>
         <path d=${e}></path>
       </svg>` : S`<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d=${e}></path></svg>`;
-function A(e, t) {
+function M(e, t) {
 	customElements.get(e) || customElements.define(e, t);
 }
 // src/state/garden-store.ts
-var xi = 36e5, Si = 150, Ci = class extends EventTarget {
+var bi = 36e5, xi = 150, Si = class extends EventTarget {
 	constructor(e) {
 		super(), this._hass = e, this.plants = [], this.layout = null, this.irrigation = {
 			plants: {},
@@ -32785,9 +32803,9 @@ var xi = 36e5, Si = 150, Ci = class extends EventTarget {
 	async connect() {
 		if (!this._unsubscribe) {
 			try {
-				this._unsubscribe = await un(this._hass(), (e) => this._onChange(e));
+				this._unsubscribe = await ln(this._hass(), (e) => this._onChange(e));
 			} catch (e) {
-				this.error = D(e), this._emit("change");
+				this.error = O(e), this._emit("change");
 				return;
 			}
 			await this.refresh();
@@ -32802,7 +32820,7 @@ var xi = 36e5, Si = 150, Ci = class extends EventTarget {
 		} catch {}
 	}
 	get stale() {
-		return Date.now() - this.lastRefresh > xi;
+		return Date.now() - this.lastRefresh > bi;
 	}
 	getPlant(e) {
 		return this.plants.find((t) => t.id === e);
@@ -32861,39 +32879,39 @@ var xi = 36e5, Si = 150, Ci = class extends EventTarget {
 	async applyLayout(e) {
 		this.layout = e;
 		try {
-			this.plants = await Wt(this._hass());
+			this.plants = await Ut(this._hass());
 		} catch {}
 		this._emit("change");
 	}
 	async _load() {
 		try {
 			let [e, t, n, r, i, a] = await Promise.all([
-				Wt(this._hass()),
-				$t(this._hass()),
-				xn(this._hass()),
-				Tn(this._hass()),
-				Rn(this._hass()),
-				kr(this._hass()).catch(() => this.research)
+				Ut(this._hass()),
+				Qt(this._hass()),
+				bn(this._hass()),
+				wn(this._hass()),
+				Ln(this._hass()),
+				Or(this._hass()).catch(() => this.research)
 			]);
 			this.plants = e, this.layout = t, this.irrigation = n, this.water = r, this.care = i, this.research = a, this.error = void 0, this.loaded = !0, this.lastRefresh = Date.now();
 		} catch (e) {
-			this.error = D(e);
+			this.error = O(e);
 		}
 		this._emit("change");
 	}
 	_onChange(e) {
-		if (this.dispatchEvent(new CustomEvent("plant-changed", { detail: e })), e.kind === "irrigation") clearTimeout(this._irrigationTimer), this._irrigationTimer = setTimeout(() => void this._loadIrrigation(), Si);
+		if (this.dispatchEvent(new CustomEvent("plant-changed", { detail: e })), e.kind === "irrigation") clearTimeout(this._irrigationTimer), this._irrigationTimer = setTimeout(() => void this._loadIrrigation(), xi);
 		else {
 			if (e.kind === "care" || e.kind === "ai") {
-				if (clearTimeout(this._careTimer), this._careTimer = setTimeout(() => void this._loadCare(), Si), e.kind === "care") return;
-				clearTimeout(this._researchTimer), this._researchTimer = setTimeout(() => void this._loadResearch(), Si);
+				if (clearTimeout(this._careTimer), this._careTimer = setTimeout(() => void this._loadCare(), xi), e.kind === "care") return;
+				clearTimeout(this._researchTimer), this._researchTimer = setTimeout(() => void this._loadResearch(), xi);
 			}
-			e.kind === "water" ? (clearTimeout(this._waterTimer), this._waterTimer = setTimeout(() => void this._loadWater(), Si)) : (clearTimeout(this._refreshTimer), this._refreshTimer = setTimeout(() => void this.refresh(), Si));
+			e.kind === "water" ? (clearTimeout(this._waterTimer), this._waterTimer = setTimeout(() => void this._loadWater(), xi)) : (clearTimeout(this._refreshTimer), this._refreshTimer = setTimeout(() => void this.refresh(), xi));
 		}
 	}
 	async _loadIrrigation() {
 		try {
-			this.irrigation = await xn(this._hass());
+			this.irrigation = await bn(this._hass());
 		} catch {
 			return;
 		}
@@ -32901,7 +32919,7 @@ var xi = 36e5, Si = 150, Ci = class extends EventTarget {
 	}
 	async _loadWater() {
 		try {
-			this.water = await Tn(this._hass());
+			this.water = await wn(this._hass());
 		} catch {
 			return;
 		}
@@ -32909,7 +32927,7 @@ var xi = 36e5, Si = 150, Ci = class extends EventTarget {
 	}
 	async _loadCare() {
 		try {
-			this.care = await Rn(this._hass());
+			this.care = await Ln(this._hass());
 		} catch {
 			return;
 		}
@@ -32917,7 +32935,7 @@ var xi = 36e5, Si = 150, Ci = class extends EventTarget {
 	}
 	async _loadResearch() {
 		try {
-			this.research = await kr(this._hass());
+			this.research = await Or(this._hass());
 		} catch {
 			return;
 		}
@@ -32932,7 +32950,7 @@ var xi = 36e5, Si = 150, Ci = class extends EventTarget {
 	_emit(e) {
 		this.dispatchEvent(new Event(e));
 	}
-}, j = v`
+}, N = v`
   * {
     box-sizing: border-box;
   }
@@ -33181,7 +33199,7 @@ var xi = 36e5, Si = 150, Ci = class extends EventTarget {
     padding: 12px 20px 16px;
     border-top: 1px solid var(--pg-divider);
   }
-`, wi = v`
+`, Ci = v`
   :host {
     --pg-bg: var(--primary-background-color, #f6f5f1);
     --pg-surface: var(--card-background-color, #ffffff);
@@ -33218,11 +33236,11 @@ var xi = 36e5, Si = 150, Ci = class extends EventTarget {
   }
 `;
 // src/util/navigate.ts
-function M(e, t = {}) {
+function P(e, t = {}) {
 	t.replace ? history.replaceState(history.state, "", e) : history.pushState(null, "", e), window.dispatchEvent(new CustomEvent("location-changed", { detail: { replace: !!t.replace } }));
 }
 // src/api/types.ts
-var Ti = [
+var wi = [
 	"perennial",
 	"shrub",
 	"tree",
@@ -33238,23 +33256,23 @@ var Ti = [
 	"succulent",
 	"potted",
 	"other"
-], Ei = [
+], Ti = [
 	"bed",
 	"raised_bed",
 	"pot",
 	"lawn",
 	"greenhouse",
 	"covered"
-], Di = [
+], Ei = [
 	"full_sun",
 	"partial_shade",
 	"shade"
-], Oi = [
+], Di = [
 	"very_low",
 	"low",
 	"moderate",
 	"high"
-], ki = [
+], Oi = [
 	"sand",
 	"loamy_sand",
 	"sandy_loam",
@@ -33263,13 +33281,13 @@ var Ti = [
 	"clay_loam",
 	"clay",
 	"potting_mix"
-], Ai = [
+], ki = [
 	"healthy",
 	"watch",
 	"problem",
 	"dead",
 	"removed"
-], ji = [
+], Ai = [
 	"bed",
 	"raised_bed",
 	"lawn",
@@ -33283,30 +33301,30 @@ var Ti = [
 	"boundary",
 	"other",
 	"zone"
-], Mi = [
+], ji = [
 	"spray",
 	"rotor",
 	"drip_line",
 	"drip",
 	"manual"
-], Ni = {
+], Mi = {
 	rotor: .75,
 	spray: .65,
 	drip: .9,
 	drip_line: .85,
 	manual: .8
-}, Pi = [
+}, Ni = [
 	"valve",
 	"switch",
 	"input_boolean",
 	"binary_sensor"
-], Fi = [
+], Pi = [
 	"leaf",
 	"flower",
 	"fruit",
 	"bark",
 	"auto"
-], Ii = [
+], Fi = [
 	"water",
 	"fertilize",
 	"prune",
@@ -33315,12 +33333,12 @@ var Ti = [
 	"harvest",
 	"photo",
 	"other"
-], Li = [
+], Ii = [
 	"open",
 	"treating",
 	"watching",
 	"resolved"
-], Ri = [
+], Li = [
 	"off",
 	"weekly",
 	"daily",
@@ -33328,27 +33346,27 @@ var Ti = [
 	"hourly"
 ];
 // src/util/format.ts
-function N(e) {
+function Ri(e) {
 	let [t, n, r] = e.split("-").map(Number);
 	return new Date(t ?? 1970, (n ?? 1) - 1, r ?? 1);
 }
-function P(e = /* @__PURE__ */ new Date()) {
+function F(e = /* @__PURE__ */ new Date()) {
 	let t = (e) => String(e).padStart(2, "0");
 	return `${e.getFullYear()}-${t(e.getMonth() + 1)}-${t(e.getDate())}`;
 }
-function F(e, t) {
+function I(e, t) {
 	if (!e) return "";
-	let n = e.length === 10 ? N(e) : new Date(e);
+	let n = e.length === 10 ? Ri(e) : new Date(e);
 	return new Intl.DateTimeFormat(t, { dateStyle: "medium" }).format(n);
 }
 function zi(e, t) {
-	return new Intl.DateTimeFormat(t, { weekday: "short" }).format(N(e));
+	return new Intl.DateTimeFormat(t, { weekday: "short" }).format(Ri(e));
 }
 function Bi(e, t) {
 	return new Intl.DateTimeFormat(t, {
 		day: "2-digit",
 		month: "2-digit"
-	}).format(N(e));
+	}).format(Ri(e));
 }
 function Vi(e, t) {
 	return new Intl.DateTimeFormat(t, {
@@ -33360,18 +33378,18 @@ function Hi(e) {
 	let t = new Date(e);
 	return `${t.getFullYear()}-${String(t.getMonth() + 1).padStart(2, "0")}`;
 }
-function I(e, t, n = 1) {
+function L(e, t, n = 1) {
 	return new Intl.NumberFormat(t, { maximumFractionDigits: n }).format(e);
 }
-function L(e, t, n) {
+function R(e, t, n) {
 	let r = e !== 0 && Math.abs(e) < .1 ? 3 : 2;
 	return `${new Intl.NumberFormat(n, {
 		minimumFractionDigits: r,
 		maximumFractionDigits: r
 	}).format(e)} ${t}`;
 }
-function R(e, t) {
-	return e == null ? "" : e >= 100 ? `${I(e / 100, t, 2)} m` : `${I(e, t)} cm`;
+function z(e, t) {
+	return e == null ? "" : e >= 100 ? `${L(e / 100, t, 2)} m` : `${L(e, t)} cm`;
 }
 function Ui(e, t) {
 	if (e == null) return "";
@@ -33380,9 +33398,9 @@ function Ui(e, t) {
 	return n && i.push(t(n === 1 ? "age.year_one" : "age.year_other", { n })), r && i.push(t(r === 1 ? "age.month_one" : "age.month_other", { n: r })), i.join(", ");
 }
 function Wi(e, t) {
-	return e < 1048576 ? `${I(e / 1024, t, 0)} KB` : `${I(e / 1024 / 1024, t, 1)} MB`;
+	return e < 1048576 ? `${L(e / 1024, t, 0)} KB` : `${L(e / 1024 / 1024, t, 1)} MB`;
 }
-function z(e, t, n = /* @__PURE__ */ new Date()) {
+function B(e, t, n = /* @__PURE__ */ new Date()) {
 	let r = new Date(e);
 	if (Number.isNaN(r.getTime())) return "";
 	let i = r.toLocaleTimeString(t, {
@@ -33395,7 +33413,7 @@ function z(e, t, n = /* @__PURE__ */ new Date()) {
 	})}, ${i}`;
 }
 function Gi(e, t) {
-	return `${I(e, t, e < 1 ? 2 : +(e < 10))} L`;
+	return `${L(e, t, e < 1 ? 2 : +(e < 10))} L`;
 }
 // src/util/exif.ts
 var Ki = 34665, qi = 34853, Ji = 306, Yi = 36867, Xi = 36881, Zi = 1, Qi = 2, $i = 3, ea = 4, ta = 2, na = 5;
@@ -33811,7 +33829,7 @@ function ja(e = globalThis.navigator?.userAgent ?? "") {
 	return !0;
 }
 function Ma(e, t) {
-	if (e instanceof dn) {
+	if (e instanceof un) {
 		if (e.status === 413) return t("upload.too_large");
 		if (e.code && Oa.has(e.code)) return t(`upload.${e.code}`);
 	}
@@ -33843,7 +33861,7 @@ async function Fa(e, t, n, r, i) {
 		i?.(o + 1, n.length);
 		try {
 			let n = await ma(s);
-			a.photos.push(await hn(e, {
+			a.photos.push(await mn(e, {
 				plantId: t,
 				file: n.blob,
 				filename: n.filename,
@@ -33857,7 +33875,7 @@ async function Fa(e, t, n, r, i) {
 }
 // src/components/background-dialog.ts
 var Ia = "custom";
-A("pg-background-dialog", class extends O {
+M("pg-background-dialog", class extends A {
 	static {
 		this.properties = {
 			background: { attribute: !1 },
@@ -33896,7 +33914,7 @@ A("pg-background-dialog", class extends O {
 		if (t.value = "", n) {
 			this._busy = !0, this._error = "";
 			try {
-				let e = await ma(n), t = await an(this.hass, e.blob), r = this._viewport.width * .7, i = r * t.height_px / t.width_px;
+				let e = await ma(n), t = await rn(this.hass, e.blob), r = this._viewport.width * .7, i = r * t.height_px / t.width_px;
 				this._image = {
 					type: "image",
 					image_id: t.image_id,
@@ -33910,7 +33928,7 @@ A("pg-background-dialog", class extends O {
 					url: t.url
 				}, this._opacity = .8, this._rotation = "0";
 			} catch (e) {
-				this._error = Ma(e, this.t) || D(e);
+				this._error = Ma(e, this.t) || O(e);
 			} finally {
 				this._busy = !1;
 			}
@@ -33955,7 +33973,7 @@ A("pg-background-dialog", class extends O {
 			this._choice = e, this._error = "";
 		}}
     >
-      ${t ? k(t) : T}<span>${n}</span>
+      ${t ? j(t) : T}<span>${n}</span>
     </button>`;
 	}
 	render() {
@@ -33964,7 +33982,7 @@ A("pg-background-dialog", class extends O {
       <div class="dialog-header">
         <h2 id="title">${e("background.title")}</h2>
         <button class="icon-button" @click=${this.close} aria-label=${e("common.close")}>
-          ${k(u)}
+          ${j(u)}
         </button>
       </div>
       <div class="dialog-body">
@@ -33979,7 +33997,7 @@ A("pg-background-dialog", class extends O {
         ${this._choice === "none" ? T : S`<label class="field">
                 <span
                   >${e("background.opacity")}:
-                  ${I(this._opacity * 100, this.language, 0)} %</span
+                  ${L(this._opacity * 100, this.language, 0)} %</span
                 >
                 <input
                   type="range"
@@ -34049,7 +34067,7 @@ A("pg-background-dialog", class extends O {
 		return S`${this._image?.url ? S`<img class="preview" src=${this._image.url} alt="" />` : T}
       <label class="upload">
         <span class="button secondary">
-          ${k(Ce)} ${this._image ? e("background.replace") : e("background.upload")}
+          ${j(Ce)} ${this._image ? e("background.replace") : e("background.upload")}
         </span>
         <input
           class="sr-only"
@@ -34072,7 +34090,7 @@ A("pg-background-dialog", class extends O {
       <p class="muted small">${e("background.image_hint")}</p>`;
 	}
 	static {
-		this.styles = [j, v`
+		this.styles = [N, v`
       dialog {
         width: min(560px, calc(100vw - 24px));
       }
@@ -34177,13 +34195,13 @@ function Va(e, t, n) {
 	if (!e || e.state === "unavailable" || e.state === "unknown") return "–";
 	let r = e.attributes.unit_of_measurement, i = Number(e.state);
 	if (e.state.trim() !== "" && Number.isFinite(i)) {
-		let e = I(i, t, 1);
+		let e = L(i, t, 1);
 		return r ? `${e} ${r}` : e;
 	}
 	let a = Ba[e.state];
 	return a ? n(a) : e.state;
 }
-function B(e, t) {
+function V(e, t) {
 	return e?.attributes.friendly_name ?? t;
 }
 // src/components/entity-picker.ts
@@ -34200,9 +34218,9 @@ function Wa(e, t, n) {
 		let t = Ha.indexOf(e.entity_id.split(".")[0] ?? "");
 		return t === -1 ? Ha.length : t;
 	};
-	return Object.values(e).filter((e) => !n || n.includes(e.entity_id.split(".")[0] ?? "")).filter((e) => !r || e.entity_id.toLocaleLowerCase().includes(r) || B(e, e.entity_id).toLocaleLowerCase().includes(r)).sort((e, t) => i(e) - i(t) || B(e, e.entity_id).localeCompare(B(t, t.entity_id))).slice(0, Ua);
+	return Object.values(e).filter((e) => !n || n.includes(e.entity_id.split(".")[0] ?? "")).filter((e) => !r || e.entity_id.toLocaleLowerCase().includes(r) || V(e, e.entity_id).toLocaleLowerCase().includes(r)).sort((e, t) => i(e) - i(t) || V(e, e.entity_id).localeCompare(V(t, t.entity_id))).slice(0, Ua);
 }
-A("pg-entity-picker", class extends O {
+M("pg-entity-picker", class extends A {
 	static {
 		this.properties = {
 			domains: { attribute: !1 },
@@ -34230,12 +34248,12 @@ A("pg-entity-picker", class extends O {
       <div class="dialog-header">
         <h2 id="title">${this.heading || e("picker.title")}</h2>
         <button class="icon-button" @click=${this.close} aria-label=${e("common.close")}>
-          ${k(u)}
+          ${j(u)}
         </button>
       </div>
       <div class="dialog-body">
         <label class="search">
-          ${k(re)}
+          ${j(re)}
           <span class="sr-only">${e("picker.search")}</span>
           <input
             type="search"
@@ -34247,9 +34265,9 @@ A("pg-entity-picker", class extends O {
         ${t.length ? S`<ul>
                 ${t.map((t) => S`<li>
                       <button class="entity" @click=${() => this._pick(t.entity_id)}>
-                        ${k(za(t.entity_id, t))}
+                        ${j(za(t.entity_id, t))}
                         <span class="names">
-                          <span class="name">${B(t, t.entity_id)}</span>
+                          <span class="name">${V(t, t.entity_id)}</span>
                           <span class="id">${t.entity_id}</span>
                         </span>
                         <span class="value">${Va(t, this.language, e)}</span>
@@ -34261,7 +34279,7 @@ A("pg-entity-picker", class extends O {
     </dialog>`;
 	}
 	static {
-		this.styles = [j, v`
+		this.styles = [N, v`
       dialog {
         width: min(520px, calc(100vw - 24px));
         height: min(640px, calc(100vh - 24px));
@@ -34367,7 +34385,7 @@ var Ga = {
 	update(e, t) {
 		return this.render(...t);
 	}
-}, { I: Ja } = Ft, Ya = (e) => e, Xa = () => document.createComment(""), Za = (e, t, n) => {
+}, { I: Ja } = Pt, Ya = (e) => e, Xa = () => document.createComment(""), Za = (e, t, n) => {
 	let r = e._$AA.parentNode, i = t === void 0 ? e._$AB : t._$AA;
 	if (n === void 0) n = new Ja(r.insertBefore(Xa(), i), r.insertBefore(Xa(), i), e, e.options);
 	else {
@@ -34385,13 +34403,13 @@ var Ga = {
 		}
 	}
 	return n;
-}, V = (e, t, n = e) => (e._$AI(t, n), e), Qa = {}, $a = (e, t = Qa) => e._$AH = t, eo = (e) => e._$AH, to = (e) => {
+}, Qa = (e, t, n = e) => (e._$AI(t, n), e), $a = {}, eo = (e, t = $a) => e._$AH = t, to = (e) => e._$AH, no = (e) => {
 	e._$AR(), e._$AA.remove();
-}, no = (e, t, n) => {
+}, ro = (e, t, n) => {
 	let r = /* @__PURE__ */ new Map();
 	for (let i = t; i <= n; i++) r.set(e[i], i);
 	return r;
-}, ro = Ka(class extends qa {
+}, io = Ka(class extends qa {
 	constructor(e) {
 		if (super(e), e.type !== Ga.CHILD) throw Error("repeat() can only be used in text expressions");
 	}
@@ -34409,38 +34427,38 @@ var Ga = {
 		return this.dt(e, t, n).values;
 	}
 	update(e, [t, n, r]) {
-		let i = eo(e), { values: a, keys: o } = this.dt(t, n, r);
+		let i = to(e), { values: a, keys: o } = this.dt(t, n, r);
 		if (!Array.isArray(i)) return this.ut = o, a;
 		let s = this.ut ??= [], c = [], l, u, d = 0, f = i.length - 1, p = 0, m = a.length - 1;
 		for (; d <= f && p <= m;) if (i[d] === null) d++;
 		else if (i[f] === null) f--;
-		else if (s[d] === o[p]) c[p] = V(i[d], a[p]), d++, p++;
-		else if (s[f] === o[m]) c[m] = V(i[f], a[m]), f--, m--;
-		else if (s[d] === o[m]) c[m] = V(i[d], a[m]), Za(e, c[m + 1], i[d]), d++, m--;
-		else if (s[f] === o[p]) c[p] = V(i[f], a[p]), Za(e, i[d], i[f]), f--, p++;
-		else if (l === void 0 && (l = no(o, p, m), u = no(s, d, f)), l.has(s[d])) {
+		else if (s[d] === o[p]) c[p] = Qa(i[d], a[p]), d++, p++;
+		else if (s[f] === o[m]) c[m] = Qa(i[f], a[m]), f--, m--;
+		else if (s[d] === o[m]) c[m] = Qa(i[d], a[m]), Za(e, c[m + 1], i[d]), d++, m--;
+		else if (s[f] === o[p]) c[p] = Qa(i[f], a[p]), Za(e, i[d], i[f]), f--, p++;
+		else if (l === void 0 && (l = ro(o, p, m), u = ro(s, d, f)), l.has(s[d])) {
 			if (l.has(s[f])) {
 				let t = u.get(o[p]), n = t === void 0 ? null : i[t];
 				if (n === null) {
 					let t = Za(e, i[d]);
-					V(t, a[p]), c[p] = t;
-				} else c[p] = V(n, a[p]), Za(e, i[d], n), i[t] = null;
+					Qa(t, a[p]), c[p] = t;
+				} else c[p] = Qa(n, a[p]), Za(e, i[d], n), i[t] = null;
 				p++;
-			} else to(i[f]), f--;
-		} else to(i[d]), d++;
+			} else no(i[f]), f--;
+		} else no(i[d]), d++;
 		for (; p <= m;) {
 			let t = Za(e, c[m + 1]);
-			V(t, a[p]), c[p++] = t;
+			Qa(t, a[p]), c[p++] = t;
 		}
 		for (; d <= f;) {
 			let e = i[d++];
-			e !== null && to(e);
+			e !== null && no(e);
 		}
-		return this.ut = o, $a(e, c), w;
+		return this.ut = o, eo(e, c), w;
 	}
-}), io = Math.PI / 180;
-function ao(e, t) {
-	let n = t * io, r = Math.cos(n), i = Math.sin(n);
+}), ao = Math.PI / 180;
+function oo(e, t) {
+	let n = t * ao, r = Math.cos(n), i = Math.sin(n);
 	return {
 		x: e.x * r - e.y * i,
 		y: e.x * i + e.y * r
@@ -34449,7 +34467,7 @@ function ao(e, t) {
 function H(e, t) {
 	return Math.hypot(e.x - t.x, e.y - t.y);
 }
-function oo(e) {
+function so(e) {
 	let t = e.w / 2, n = e.h / 2;
 	return [
 		{
@@ -34469,79 +34487,79 @@ function oo(e) {
 			y: n
 		}
 	].map((t) => {
-		let n = ao(t, e.rotation);
+		let n = oo(t, e.rotation);
 		return {
 			x: e.cx + n.x,
 			y: e.cy + n.y
 		};
 	});
 }
-function so(e, t) {
-	return ao({
+function co(e, t) {
+	return oo({
 		x: t.x - e.cx,
 		y: t.y - e.cy
 	}, -e.rotation);
 }
-function co(e, t) {
-	let n = ao(t, e.rotation);
+function lo(e, t) {
+	let n = oo(t, e.rotation);
 	return {
 		x: e.cx + n.x,
 		y: e.cy + n.y
 	};
 }
-function lo(e) {
+function uo(e) {
 	return e.points.map(([e, t]) => ({
 		x: e,
 		y: t
 	}));
 }
-function uo(e) {
-	return e.type === "rect" ? oo(e) : e.type === "polygon" || e.type === "line" ? lo(e) : [];
+function fo(e) {
+	return e.type === "rect" ? so(e) : e.type === "polygon" || e.type === "line" ? uo(e) : [];
 }
-var fo = .4;
+var po = .4;
 function U(e) {
 	return (e % 360 + 360) % 360;
 }
-function po(e, t) {
-	return U(Math.atan2(t.x - e.x, e.y - t.y) / io);
+function mo(e, t) {
+	return U(Math.atan2(t.x - e.x, e.y - t.y) / ao);
 }
-function mo(e, t, n = e.r) {
-	let r = t * io;
+function ho(e, t, n = e.r) {
+	let r = t * ao;
 	return {
 		x: e.cx + n * Math.sin(r),
 		y: e.cy - n * Math.cos(r)
 	};
 }
-function ho(e, t) {
+function go(e, t) {
 	return e.sweep >= 360 || U(t - e.start) <= e.sweep;
 }
-function go(e) {
+function _o(e) {
 	let { cx: t, cy: n, r } = e;
 	if (e.sweep >= 360) return `M ${t - r} ${n} a ${r} ${r} 0 1 0 ${2 * r} 0 a ${r} ${r} 0 1 0 ${-2 * r} 0 Z`;
-	let i = mo(e, e.start), a = mo(e, e.start + e.sweep);
+	let i = ho(e, e.start), a = ho(e, e.start + e.sweep);
 	return `M ${t} ${n} L ${i.x} ${i.y} A ${r} ${r} 0 ${+(e.sweep > 180)} 1 ${a.x} ${a.y} Z`;
 }
-function _o(e) {
+function vo(e) {
 	return Math.round(e * 100) / 100;
 }
-function vo(e, t, n = null, r = 4) {
-	let i = n ? Math.max(zo, H(e, n)) : r, a = n ? po(e, n) : 0;
+function yo(e, t, n = null, r = 4) {
+	let i = n ? Math.max(Bo, H(e, n)) : r, a = n ? mo(e, n) : 0;
 	return {
 		type: "sector",
 		cx: e.x,
 		cy: e.y,
 		r: i,
-		start: t >= 360 ? 0 : _o(U(a - t / 2)),
+		start: t >= 360 ? 0 : vo(U(a - t / 2)),
 		sweep: t
 	};
 }
-function yo(e, t, n, r = 0, i = e.sweep) {
-	let a = po({
+function bo(e, t, n, r = 0, i = e.sweep) {
+	let a = mo({
 		x: e.cx,
 		y: e.cy
 	}, n);
 	r > 0 && (a = U(Math.round(a / r) * r));
-	let o = U(e.start + e.sweep), s = _o(U(t === "start" ? o - a : a - e.start));
+	let o = U(e.start + e.sweep), s = vo(U(t === "start" ? o - a : a - e.start));
 	if (s < 5 && (s = i > 180 ? 360 : 5), s >= 360) return {
 		...e,
 		start: 0,
@@ -34550,27 +34568,27 @@ function yo(e, t, n, r = 0, i = e.sweep) {
 	let c = t === "start" ? U(o - s) : e.start;
 	return {
 		...e,
-		start: _o(c) % 360,
+		start: vo(c) % 360,
 		sweep: s
 	};
 }
-function bo(e, t, n = 0, r = 0) {
+function xo(e, t, n = 0, r = 0) {
 	let i = {
 		x: e.cx,
 		y: e.cy
-	}, a = Math.max(zo, Io(H(i, t), n));
+	}, a = Math.max(Bo, Lo(H(i, t), n));
 	if (e.sweep >= 360) return {
 		...e,
 		r: a
 	};
-	let o = po(i, t);
+	let o = mo(i, t);
 	return r > 0 && (o = Math.round(o / r) * r), {
 		...e,
 		r: a,
-		start: _o(U(o - e.sweep / 2)) % 360
+		start: vo(U(o - e.sweep / 2)) % 360
 	};
 }
-function xo(e) {
+function So(e) {
 	if (e.sweep >= 360) return {
 		minX: e.cx - e.r,
 		minY: e.cy - e.r,
@@ -34585,14 +34603,14 @@ function xo(e) {
 			90,
 			180,
 			270
-		].filter((t) => ho(e, t))
+		].filter((t) => go(e, t))
 	];
-	return ko([{
+	return Ao([{
 		x: e.cx,
 		y: e.cy
-	}, ...t.map((t) => mo(e, t))]);
+	}, ...t.map((t) => ho(e, t))]);
 }
-function So(e) {
+function Co(e) {
 	let t = 0;
 	for (let n = 1; n < e.points.length; n++) {
 		let [r, i] = e.points[n - 1] ?? [0, 0], [a, o] = e.points[n] ?? [0, 0];
@@ -34600,8 +34618,8 @@ function So(e) {
 	}
 	return t;
 }
-function Co(e) {
-	let t = So(e) / 2;
+function wo(e) {
+	let t = Co(e) / 2;
 	for (let n = 1; n < e.points.length; n++) {
 		let [r, i] = e.points[n - 1] ?? [0, 0], [a, o] = e.points[n] ?? [0, 0], s = Math.hypot(a - r, o - i);
 		if (s >= t && s > 0) {
@@ -34619,31 +34637,31 @@ function Co(e) {
 		y: r
 	};
 }
-function wo(e, t) {
-	let n = lo(e);
-	for (let r = 1; r < n.length; r++) if (qo(t, n[r - 1], n[r]) <= e.width / 2) return !0;
+function To(e, t) {
+	let n = uo(e);
+	for (let r = 1; r < n.length; r++) if (Jo(t, n[r - 1], n[r]) <= e.width / 2) return !0;
 	return !1;
 }
-var To = 1e4;
-function Eo(e) {
-	return e.type === "polygon" || e.type === "line" ? lo(e) : [{
+var Eo = 1e4;
+function Do(e) {
+	return e.type === "polygon" || e.type === "line" ? uo(e) : [{
 		x: e.cx,
 		y: e.cy
 	}];
 }
-function Do(e) {
+function Oo(e) {
 	return Math.abs(e.x) <= 1e4 && Math.abs(e.y) <= 1e4;
 }
-function Oo(e) {
+function ko(e) {
 	if (e.type === "circle") return {
 		minX: e.cx - e.r,
 		minY: e.cy - e.r,
 		maxX: e.cx + e.r,
 		maxY: e.cy + e.r
 	};
-	if (e.type === "sector") return xo(e);
+	if (e.type === "sector") return So(e);
 	if (e.type === "line") {
-		let t = ko(lo(e)), n = e.width / 2;
+		let t = Ao(uo(e)), n = e.width / 2;
 		return {
 			minX: t.minX - n,
 			minY: t.minY - n,
@@ -34651,9 +34669,9 @@ function Oo(e) {
 			maxY: t.maxY + n
 		};
 	}
-	return ko(uo(e));
+	return Ao(fo(e));
 }
-function ko(e) {
+function Ao(e) {
 	return {
 		minX: Math.min(...e.map((e) => e.x)),
 		minY: Math.min(...e.map((e) => e.y)),
@@ -34661,7 +34679,7 @@ function ko(e) {
 		maxY: Math.max(...e.map((e) => e.y))
 	};
 }
-function Ao(e) {
+function jo(e) {
 	return e.length ? {
 		minX: Math.min(...e.map((e) => e.minX)),
 		minY: Math.min(...e.map((e) => e.minY)),
@@ -34669,7 +34687,7 @@ function Ao(e) {
 		maxY: Math.max(...e.map((e) => e.maxY))
 	} : null;
 }
-function jo(e, t) {
+function Mo(e, t) {
 	let n = !1;
 	for (let r = 0, i = e.length - 1; r < e.length; i = r++) {
 		let a = e[r], o = e[i];
@@ -34677,28 +34695,28 @@ function jo(e, t) {
 	}
 	return n;
 }
-function Mo(e, t) {
+function No(e, t) {
 	if (e.type === "circle") return H({
 		x: e.cx,
 		y: e.cy
 	}, t) <= e.r;
 	if (e.type === "rect") {
-		let n = so(e, t);
+		let n = co(e, t);
 		return Math.abs(n.x) <= e.w / 2 && Math.abs(n.y) <= e.h / 2;
 	}
 	return e.type === "sector" ? H({
 		x: e.cx,
 		y: e.cy
-	}, t) <= e.r && ho(e, po({
+	}, t) <= e.r && go(e, mo({
 		x: e.cx,
 		y: e.cy
-	}, t)) : e.type === "line" ? wo(e, t) : jo(lo(e), t);
+	}, t)) : e.type === "line" ? To(e, t) : Mo(uo(e), t);
 }
-function No(e) {
+function Po(e) {
 	if (e.type === "circle") return Math.PI * e.r * e.r;
 	if (e.type === "rect") return e.w * e.h;
 	if (e.type === "sector") return Math.PI * e.r * e.r * Math.min(e.sweep, 360) / 360;
-	if (e.type === "line") return So(e) * e.width;
+	if (e.type === "line") return Co(e) * e.width;
 	let t = 0, n = e.points;
 	for (let e = 0; e < n.length; e++) {
 		let [r, i] = n[e] ?? [0, 0], [a, o] = n[(e + 1) % n.length] ?? [0, 0];
@@ -34706,12 +34724,12 @@ function No(e) {
 	}
 	return Math.abs(t) / 2;
 }
-function Po(e) {
+function Fo(e) {
 	if (e.type === "sector") return e.sweep >= 360 ? {
 		x: e.cx,
 		y: e.cy + e.r * .5
-	} : mo(e, e.start + e.sweep / 2, e.r * .6);
-	if (e.type === "line") return Co(e);
+	} : ho(e, e.start + e.sweep / 2, e.r * .6);
+	if (e.type === "line") return wo(e);
 	if (e.type !== "polygon") return {
 		x: e.cx,
 		y: e.cy
@@ -34722,7 +34740,7 @@ function Po(e) {
 		y: e.points.reduce((e, [, t]) => e + t, 0) / t
 	};
 }
-function Fo(e, t, n) {
+function Io(e, t, n) {
 	return e.type === "polygon" || e.type === "line" ? {
 		...e,
 		points: e.points.map(([e, r]) => [e + t, r + n])
@@ -34732,26 +34750,26 @@ function Fo(e, t, n) {
 		cy: e.cy + n
 	};
 }
-function Io(e, t) {
+function Lo(e, t) {
 	return t > 0 ? Math.round(e / t) * t : e;
 }
-function Lo(e, t) {
+function Ro(e, t) {
 	return {
-		x: Io(e.x, t),
-		y: Io(e.y, t)
+		x: Lo(e.x, t),
+		y: Lo(e.y, t)
 	};
 }
-var Ro = {
+var zo = {
 	nw: [-1, -1],
 	ne: [1, -1],
 	se: [1, 1],
 	sw: [-1, 1]
-}, zo = .1;
-function Bo(e, t, n) {
-	let [r, i] = Ro[t], a = {
+}, Bo = .1;
+function Vo(e, t, n) {
+	let [r, i] = zo[t], a = {
 		x: -r * e.w / 2,
 		y: -i * e.h / 2
-	}, o = so(e, n), s = r > 0 ? Math.max(o.x, a.x + zo) : Math.min(o.x, a.x - zo), c = i > 0 ? Math.max(o.y, a.y + zo) : Math.min(o.y, a.y - zo), l = co(e, {
+	}, o = co(e, n), s = r > 0 ? Math.max(o.x, a.x + Bo) : Math.min(o.x, a.x - Bo), c = i > 0 ? Math.max(o.y, a.y + Bo) : Math.min(o.y, a.y - Bo), l = lo(e, {
 		x: (a.x + s) / 2,
 		y: (a.y + c) / 2
 	});
@@ -34763,11 +34781,11 @@ function Bo(e, t, n) {
 		h: Math.abs(c - a.y)
 	};
 }
-function Vo(e, t, n = 0) {
-	let r = ((Math.atan2(t.y - e.cy, t.x - e.cx) / io + 90) % 360 + 540) % 360 - 180;
+function Ho(e, t, n = 0) {
+	let r = ((Math.atan2(t.y - e.cy, t.x - e.cx) / ao + 90) % 360 + 540) % 360 - 180;
 	return n > 0 ? Math.round(r / n) * n : r;
 }
-function Ho(e, t) {
+function Uo(e, t) {
 	return {
 		type: "rect",
 		cx: (e.x + t.x) / 2,
@@ -34777,29 +34795,29 @@ function Ho(e, t) {
 		rotation: 0
 	};
 }
-function Uo(e, t, n) {
+function Wo(e, t, n) {
 	return {
 		...e,
 		points: e.points.map((e, r) => r === t ? [n.x, n.y] : e)
 	};
 }
-function Wo(e, t, n) {
+function Go(e, t, n) {
 	let r = [...e.points];
 	return r.splice(t + 1, 0, [n.x, n.y]), {
 		...e,
 		points: r
 	};
 }
-function Go(e) {
+function Ko(e) {
 	return e.type === "line" ? 2 : 3;
 }
-function Ko(e, t) {
-	return e.points.length <= Go(e) ? e : {
+function qo(e, t) {
+	return e.points.length <= Ko(e) ? e : {
 		...e,
 		points: e.points.filter((e, n) => n !== t)
 	};
 }
-function qo(e, t, n) {
+function Jo(e, t, n) {
 	let r = n.x - t.x, i = n.y - t.y, a = r * r + i * i;
 	if (a === 0) return H(e, t);
 	let o = Math.max(0, Math.min(1, ((e.x - t.x) * r + (e.y - t.y) * i) / a));
@@ -34808,27 +34826,27 @@ function qo(e, t, n) {
 		y: t.y + o * i
 	});
 }
-function Jo(e, t) {
+function Yo(e, t) {
 	if (e.length < 3) return e;
 	let n = e[0], r = e[e.length - 1], i = 0, a = 0;
 	for (let t = 1; t < e.length - 1; t++) {
-		let o = qo(e[t], n, r);
+		let o = Jo(e[t], n, r);
 		o > a && (a = o, i = t);
 	}
 	if (a <= t) return [n, r];
-	let o = Jo(e.slice(0, i + 1), t), s = Jo(e.slice(i), t);
+	let o = Yo(e.slice(0, i + 1), t), s = Yo(e.slice(i), t);
 	return [...o.slice(0, -1), ...s];
 }
-function Yo(e, t) {
-	let n = Jo(e, t), [r] = n, i = n[n.length - 1];
+function Xo(e, t) {
+	let n = Yo(e, t), [r] = n, i = n[n.length - 1];
 	if (r && i && n.length > 3 && H(r, i) <= t * 4 && (n = n.slice(0, -1)), n.length < 3) return null;
 	let a = {
 		type: "polygon",
 		points: n.map((e) => [e.x, e.y])
 	};
-	return No(a) >= .05 ? a : null;
+	return Po(a) >= .05 ? a : null;
 }
-var Xo = {
+var Zo = {
 	tree: 4,
 	shrub: 1.2,
 	hedge: 1,
@@ -34846,21 +34864,21 @@ var Xo = {
 	other: .5
 };
 function W(e) {
-	return e.crown_diameter_m ? e.crown_diameter_m : e.width_cm ? e.width_cm / 100 : Xo[e.category] ?? .5;
+	return e.crown_diameter_m ? e.crown_diameter_m : e.width_cm ? e.width_cm / 100 : Zo[e.category] ?? .5;
 }
-var Zo = .01;
-function Qo(e) {
-	let t = Oo(e), n = (t.maxX - t.minX) / 16, r = (t.maxY - t.minY) / 16, i = [];
+var Qo = .01;
+function $o(e) {
+	let t = ko(e), n = (t.maxX - t.minX) / 16, r = (t.maxY - t.minY) / 16, i = [];
 	for (let a = 0; a < 16; a++) for (let o = 0; o < 16; o++) {
 		let s = {
 			x: t.minX + (a + .5) * n,
 			y: t.minY + (o + .5) * r
 		};
-		Mo(e, s) && i.push(s);
+		No(e, s) && i.push(s);
 	}
 	return i;
 }
-function $o(e, t) {
+function es(e, t) {
 	let n = /* @__PURE__ */ new Map();
 	for (let e of t) e.plant_id && e.kind !== "zone" && n.set(e.plant_id, [...n.get(e.plant_id) ?? [], e.geometry]);
 	let r = /* @__PURE__ */ new Map();
@@ -34879,55 +34897,55 @@ function $o(e, t) {
 		e && r.set(t.id, {
 			plantId: t.id,
 			geometries: e,
-			area: e.reduce((e, t) => e + No(t), 0)
+			area: e.reduce((e, t) => e + Po(t), 0)
 		});
 	}
 	return r;
 }
-function es(e, t) {
+function ts(e, t) {
 	if (t.area <= 0) return 0;
 	let n = 0;
 	for (let r of t.geometries) {
-		let t = Qo(r);
+		let t = $o(r);
 		if (!t.length) continue;
-		let i = t.filter((t) => Mo(e, t)).length;
-		n += No(r) * i / t.length;
+		let i = t.filter((t) => No(e, t)).length;
+		n += Po(r) * i / t.length;
 	}
 	let r = n / t.area;
-	return r >= Zo ? Math.round(r * 1e4) / 1e4 : 0;
+	return r >= Qo ? Math.round(r * 1e4) / 1e4 : 0;
 }
-function ts(e, t) {
+function ns(e, t) {
 	let n = new Set(e.irrigation?.include ?? []), r = new Set(e.irrigation?.exclude ?? []), i = /* @__PURE__ */ new Map();
 	for (let [a, o] of t) {
 		if (r.has(a)) continue;
-		let t = n.has(a) ? 1 : es(e.geometry, o);
+		let t = n.has(a) ? 1 : ts(e.geometry, o);
 		t > 0 && i.set(a, t);
 	}
 	return i;
 }
-function ns(e, t) {
+function rs(e, t) {
 	if (e.emitter === "drip") return null;
 	if (e.rate_mm_h !== null) return e.rate_mm_h;
 	let n = e.flow_l_h_m ?? null;
 	if (n !== null && t.type === "line") return n / t.width;
-	let r = No(t);
+	let r = Po(t);
 	return e.flow_l_min !== null && r > 0 ? e.flow_l_min * 60 / r : null;
 }
-function rs(e) {
+function is(e) {
 	return e === "drip" ? "drip_l_h" : "rate_mm_h";
 }
-function is(e) {
+function as(e) {
 	return e === "on" || e === "open" || e === "opening";
 }
 // src/util/water.ts
-function as(e) {
+function os(e) {
 	return e.taw > 0 ? Math.min(1, Math.max(0, e.depletion / e.taw)) : 0;
 }
-function os(e) {
-	let t = as(e), n = e.taw > 0 ? e.raw / e.taw : .5, r = t <= n ? 130 - 80 * t / Math.max(n, .01) : 50 - 50 * (t - n) / Math.max(1 - n, .01);
+function ss(e) {
+	let t = os(e), n = e.taw > 0 ? e.raw / e.taw : .5, r = t <= n ? 130 - 80 * t / Math.max(n, .01) : 50 - 50 * (t - n) / Math.max(1 - n, .01);
 	return `hsl(${Math.round(r)} 70% 45%)`;
 }
-function ss(e, t, n) {
+function cs(e, t, n) {
 	let r = e.flatMap((e) => [e.precip_mm ?? 0, e.et0_mm ?? 0]), i = Math.max(5, Math.ceil(Math.max(0, ...r))), a = e.length ? t / e.length : t, o = (e) => n - e / i * n, s = e.map((e, t) => {
 		let r = (e.precip_mm ?? 0) / i * n;
 		return {
@@ -34945,21 +34963,21 @@ function ss(e, t, n) {
 		top: i
 	};
 }
-function cs(e) {
+function ls(e) {
 	let t = /* @__PURE__ */ new Map();
 	for (let [n, r] of Object.entries(e)) for (let e of r.outlook ?? []) e.water && t.set(e.day, [...t.get(e.day) ?? [], n]);
 	return t;
 }
-function ls(e) {
+function us(e) {
 	return e.outlook?.find((e) => e.water)?.day ?? null;
 }
-var us = 1.35, ds = Math.PI * (3 - Math.sqrt(5));
-function fs(e) {
+var ds = 1.35, fs = Math.PI * (3 - Math.sqrt(5));
+function ps(e) {
 	let t = Array.from({ length: e }, (t, n) => {
-		let r = e === 1 ? 0 : us * Math.sqrt(n + .5);
+		let r = e === 1 ? 0 : ds * Math.sqrt(n + .5);
 		return {
-			x: r * Math.cos(n * ds),
-			y: r * Math.sin(n * ds)
+			x: r * Math.cos(n * fs),
+			y: r * Math.sin(n * fs)
 		};
 	});
 	return {
@@ -34967,15 +34985,15 @@ function fs(e) {
 		radius: Math.max(1, ...t.map((e) => Math.hypot(e.x, e.y) + 1))
 	};
 }
-var ps = 5e3, ms = {
+var ms = 5e3, hs = {
 	cx: 0,
 	cy: 0,
 	width: 40
-}, hs = (e) => Math.min(ps, Math.max(1, e));
-function gs(e, t) {
+}, gs = (e) => Math.min(ms, Math.max(1, e));
+function _s(e, t) {
 	return e.width / Math.max(1, t.width);
 }
-function _s(e, t) {
+function vs(e, t) {
 	let n = e.width * (Math.max(1, t.height) / Math.max(1, t.width));
 	return {
 		x: e.cx - e.width / 2,
@@ -34984,46 +35002,46 @@ function _s(e, t) {
 		h: n
 	};
 }
-function vs(e, t, n, r) {
-	let i = _s(e, t), a = gs(e, t);
+function ys(e, t, n, r) {
+	let i = vs(e, t), a = _s(e, t);
 	return {
 		x: i.x + (n - t.left) * a,
 		y: i.y + (r - t.top) * a
 	};
 }
-function ys(e, t, n) {
-	let r = _s(e, t), i = gs(e, t);
+function bs(e, t, n) {
+	let r = vs(e, t), i = _s(e, t);
 	return {
 		x: t.left + (n.x - r.x) / i,
 		y: t.top + (n.y - r.y) / i
 	};
 }
-function bs(e, t, n, r, i) {
-	let a = vs(e, t, n, r), o = hs(e.width / i), s = o / e.width;
+function xs(e, t, n, r, i) {
+	let a = ys(e, t, n, r), o = gs(e.width / i), s = o / e.width;
 	return {
 		width: o,
 		cx: a.x + (e.cx - a.x) * s,
 		cy: a.y + (e.cy - a.y) * s
 	};
 }
-function xs(e, t, n, r) {
-	let i = gs(e, t);
+function Ss(e, t, n, r) {
+	let i = _s(e, t);
 	return {
 		...e,
 		cx: e.cx - n * i,
 		cy: e.cy - r * i
 	};
 }
-function Ss(e, t, n = .12) {
-	if (!e) return ms;
-	let r = Math.max(e.maxX - e.minX, 2), i = Math.max(e.maxY - e.minY, 2), a = Math.max(1, t.width) / Math.max(1, t.height), o = hs(Math.max(r, i * a) * (1 + 2 * n));
+function Cs(e, t, n = .12) {
+	if (!e) return hs;
+	let r = Math.max(e.maxX - e.minX, 2), i = Math.max(e.maxY - e.minY, 2), a = Math.max(1, t.width) / Math.max(1, t.height), o = gs(Math.max(r, i * a) * (1 + 2 * n));
 	return {
 		cx: (e.minX + e.maxX) / 2,
 		cy: (e.minY + e.maxY) / 2,
 		width: o
 	};
 }
-var Cs = [
+var ws = [
 	.1,
 	.25,
 	.5,
@@ -35037,12 +35055,12 @@ var Cs = [
 	250,
 	500
 ];
-function ws(e, t = 14) {
-	return Cs.find((n) => n / e >= t) ?? Cs[Cs.length - 1] ?? 500;
+function Ts(e, t = 14) {
+	return ws.find((n) => n / e >= t) ?? ws[ws.length - 1] ?? 500;
 }
-function Ts(e, t = 120) {
+function Es(e, t = 120) {
 	let n = [
-		...Cs,
+		...ws,
 		1e3,
 		2e3
 	].filter((n) => n / e <= t), r = n[n.length - 1] ?? .1;
@@ -35051,7 +35069,7 @@ function Ts(e, t = 120) {
 		px: r / e
 	};
 }
-function Es(e) {
+function Ds(e) {
 	let t = e;
 	return typeof t == "object" && !!t && [
 		t.cx,
@@ -35060,27 +35078,27 @@ function Es(e) {
 	].every((e) => typeof e == "number" && Number.isFinite(e)) && t.width >= 1 && t.width <= 5e3;
 }
 // src/components/garden-canvas.ts
-function Ds(e, t) {
+function Os(e, t) {
 	let n = t > 0 ? Math.min(Math.max(e / t, 0), 1) : 0, r = 225 - 177 * n;
 	return `hsl(${Math.round(r)} ${Math.round(35 + 60 * n)}% ${Math.round(32 + 30 * n)}%)`;
 }
-var Os = [
+var ks = [
 	"sprinkler",
 	"sprinkler_full",
 	"drip_line"
-], ks = ["polygon", "drip_line"], As = 5, js = 3, Ms = 2.5;
-function Ns(e) {
+], As = ["polygon", "drip_line"], js = 5, Ms = 3, Ns = 2.5;
+function Ps(e) {
 	return e.width_m * e.height_px / e.width_px;
 }
-var Ps = .3, Fs = 250, Is = {
+var Fs = .3, Is = 250, Ls = {
 	mouse: 4,
 	pen: 6,
 	touch: 10
-}, Ls = 9, Rs = .06, zs = 28, Bs = 15, Vs = 14, Hs = 15e3;
-function Us(e) {
+}, Rs = 9, zs = .06, Bs = 28, Vs = 15, Hs = 14, Us = 15e3;
+function Ws(e) {
 	return e.map((e) => "x" in e ? `${e.x},${e.y}` : `${e[0]},${e[1]}`).join(" ");
 }
-function Ws(e) {
+function Gs(e) {
 	let [t, n] = e.split(":");
 	switch (t) {
 		case "corner": return {
@@ -35103,7 +35121,7 @@ function Ws(e) {
 		default: return null;
 	}
 }
-A("pg-garden-canvas", class extends O {
+M("pg-garden-canvas", class extends A {
 	static {
 		this.properties = {
 			hass: {
@@ -35141,7 +35159,7 @@ A("pg-garden-canvas", class extends O {
 		};
 	}
 	constructor() {
-		super(), this._vp = { ...ms }, this._hasViewport = !1, this._gesture = null, this._pointers = /* @__PURE__ */ new Map(), this._hoverId = null, this._wmsRequest = "", this._finishedAt = 0, this._onKeyDown = (e) => {
+		super(), this._vp = { ...hs }, this._hasViewport = !1, this._gesture = null, this._pointers = /* @__PURE__ */ new Map(), this._hoverId = null, this._wmsRequest = "", this._finishedAt = 0, this._onKeyDown = (e) => {
 			e.key === "Escape" ? this._polygon || this._draft ? this.cancelDrawing() : this.fire("cancel") : this._polygon ? e.key === "Enter" ? (e.preventDefault(), this.finishPolygon()) : e.key === "Backspace" && (e.preventDefault(), this._polygon = this._polygon.length > 1 ? this._polygon.slice(0, -1) : null) : (e.key === "Delete" || e.key === "Backspace") && this.mode === "edit" && this.selection && (e.preventDefault(), this.fire("delete-selection", { selection: this.selection }));
 		}, this.plants = [], this.shapes = [], this.markers = [], this.states = {}, this.background = null, this.origin = null, this.mode = "view", this.tool = "select", this.selection = null, this.snapStep = .5, this.armed = null, this.highlight = /* @__PURE__ */ new Set(), this.care = {}, this.showZones = !0, this.greyBackground = !1, this.sunMap = null, this.water = {}, this.layer = "plan", this._clock = Date.now(), this._override = null, this._draft = null, this._polygon = null, this._stroke = null, this._cursor = null, this._settledMpp = .05, this._wms = null, this._wmsError = !1, this._calibration = [];
 	}
@@ -35155,7 +35173,7 @@ A("pg-garden-canvas", class extends O {
 		this._vp = { ...e }, this._hasViewport = !0, this._applyViewport();
 	}
 	fit(e = this.contentBounds()) {
-		this.viewport = Ss(e, this._rect()), this._emitViewport();
+		this.viewport = Cs(e, this._rect()), this._emitViewport();
 	}
 	centerOn(e, t = Math.min(this._vp.width, 12)) {
 		this.viewport = {
@@ -35165,7 +35183,7 @@ A("pg-garden-canvas", class extends O {
 		}, this._emitViewport();
 	}
 	contentBounds() {
-		let e = this.shapes.map((e) => Oo(e.geometry));
+		let e = this.shapes.map((e) => ko(e.geometry));
 		for (let t of this.plants) {
 			if (!t.position) continue;
 			let n = W(t) / 2;
@@ -35182,13 +35200,13 @@ A("pg-garden-canvas", class extends O {
 			maxX: t.x,
 			maxY: t.y
 		});
-		return Ao(e);
+		return jo(e);
 	}
 	planPoint(e, t) {
-		return vs(this._vp, this._rect(), e, t);
+		return ys(this._vp, this._rect(), e, t);
 	}
 	screenPoint(e) {
-		return ys(this._vp, this._rect(), e);
+		return bs(this._vp, this._rect(), e);
 	}
 	finishPolygon() {
 		let e = Math.max(this._mpp() * 4, 1e-6), t = (this._polygon ?? []).filter((t, n, r) => n === 0 || H(t, r[n - 1] ?? t) > e);
@@ -35199,7 +35217,7 @@ A("pg-garden-canvas", class extends O {
 				let e = {
 					type: "line",
 					points: n,
-					width: fo
+					width: po
 				};
 				this.fire("create-shape", { geometry: e });
 			}
@@ -35226,11 +35244,11 @@ A("pg-garden-canvas", class extends O {
 	updated(e) {
 		if ((e.has("mode") || e.has("tool")) && (this.cancelDrawing(), this.tool !== "calibrate" && (this._calibration = [])), e.has("states") || e.has("shapes")) {
 			let e = this.shapes.some((e) => this._timerEnd(e) !== null);
-			e && this._clockTimer === void 0 ? this._clockTimer = setInterval(() => this._clock = Date.now(), Hs) : !e && this._clockTimer !== void 0 && (clearInterval(this._clockTimer), this._clockTimer = void 0);
+			e && this._clockTimer === void 0 ? this._clockTimer = setInterval(() => this._clock = Date.now(), Us) : !e && this._clockTimer !== void 0 && (clearInterval(this._clockTimer), this._clockTimer = void 0);
 		}
 		e.has("background") || e.has("origin") ? (this._wmsRequest = "", this._wmsError = !1, this.background?.type !== "wms" && (this._wms = null), this._scheduleWms(0)) : (e.has("greyBackground") || e.has("mode") || e.has("tool")) && this._scheduleWms(0);
 	}
-	_scheduleWms(e = Fs) {
+	_scheduleWms(e = Is) {
 		clearTimeout(this._wmsTimer), this._shownBackground?.type === "wms" && (this._wmsTimer = setTimeout(() => this._loadWms(), e));
 	}
 	_loadWms() {
@@ -35238,13 +35256,13 @@ A("pg-garden-canvas", class extends O {
 		if (e?.type !== "wms" || !this.origin) return;
 		let t = _a(e);
 		if (!t) return;
-		let n = this._rect(), r = _s(this._vp, n), i = {
-			minX: r.x - r.w * Ps,
-			minY: r.y - r.h * Ps,
+		let n = this._rect(), r = vs(this._vp, n), i = {
+			minX: r.x - r.w * Fs,
+			minY: r.y - r.h * Fs,
 			maxX: r.x + r.w * 1.3,
 			maxY: r.y + r.h * 1.3
 		}, a = this._wms;
-		if (a && i.minX + r.w * Ps >= a.x && i.minY + r.h * Ps >= a.y && i.maxX - r.w * Ps <= a.x + a.w && i.maxY - r.h * Ps <= a.y + a.h && a.w < (i.maxX - i.minX) * 1.6) return;
+		if (a && i.minX + r.w * Fs >= a.x && i.minY + r.h * Fs >= a.y && i.maxX - r.w * Fs <= a.x + a.w && i.maxY - r.h * Fs <= a.y + a.h && a.w < (i.maxX - i.minX) * 1.6) return;
 		let o = typeof devicePixelRatio == "number" ? devicePixelRatio : 1, s = Da(t, this.origin, i, n.width * o * 1.6);
 		if (s.href === this._wmsRequest) return;
 		this._wmsRequest = s.href;
@@ -35274,25 +35292,25 @@ A("pg-garden-canvas", class extends O {
 		};
 	}
 	_mpp() {
-		return gs(this._vp, this._rect());
+		return _s(this._vp, this._rect());
 	}
 	_fmt(e) {
-		return I(e, this.language, 1);
+		return L(e, this.language, 1);
 	}
 	_applyViewport() {
 		let e = this._svg;
 		if (!e) return;
-		let t = this._rect(), n = _s(this._vp, t);
+		let t = this._rect(), n = vs(this._vp, t);
 		e.setAttribute("viewBox", `${n.x} ${n.y} ${n.w} ${n.h}`);
-		let r = gs(this._vp, t);
-		e.style.setProperty("--mpp", String(r)), e.toggleAttribute("data-labels", r <= Rs), this._drawGrid(n, r), this._drawScale(r), this._scheduleWms(), this.dispatchEvent(new Event("view-moved")), clearTimeout(this._settleTimer), this._settleTimer = setTimeout(() => {
+		let r = _s(this._vp, t);
+		e.style.setProperty("--mpp", String(r)), e.toggleAttribute("data-labels", r <= zs), this._drawGrid(n, r), this._drawScale(r), this._scheduleWms(), this.dispatchEvent(new Event("view-moved")), clearTimeout(this._settleTimer), this._settleTimer = setTimeout(() => {
 			Math.abs(this._settledMpp - r) / r > .05 && (this._settledMpp = r);
 		}, 120);
 	}
 	_drawGrid(e, t) {
 		let n = this.renderRoot.querySelector(".grid-minor"), r = this.renderRoot.querySelector(".grid-major");
 		if (!n || !r) return;
-		let i = ws(t), a = ws(t, 70), o = (t) => {
+		let i = Ts(t), a = Ts(t, 70), o = (t) => {
 			let n = [], r = Math.floor(e.x / t) * t, i = Math.floor(e.y / t) * t;
 			for (let i = r; i <= e.x + e.w; i += t) n.push(`M${i.toFixed(3)} ${e.y}V${e.y + e.h}`);
 			for (let r = i; r <= e.y + e.h; r += t) n.push(`M${e.x} ${r.toFixed(3)}H${e.x + e.w}`);
@@ -35303,7 +35321,7 @@ A("pg-garden-canvas", class extends O {
 	_drawScale(e) {
 		let t = this.renderRoot.querySelector(".scale-bar"), n = this.renderRoot.querySelector(".scale-label");
 		if (!t || !n) return;
-		let { metres: r, px: i } = Ts(e);
+		let { metres: r, px: i } = Es(e);
 		t.style.width = `${i}px`, n.textContent = r >= 1e3 ? `${this._fmt(r / 1e3)} km` : r >= 1 ? `${this._fmt(r)} m` : `${Math.round(r * 100)} cm`;
 	}
 	_setViewport(e) {
@@ -35315,7 +35333,7 @@ A("pg-garden-canvas", class extends O {
 	_hit(e) {
 		let t = e.composedPath()[0], n = t?.closest?.("[data-handle]")?.getAttribute("data-handle");
 		if (n) {
-			let e = Ws(n);
+			let e = Gs(n);
 			if (e) return {
 				type: "handle",
 				handle: e
@@ -35341,8 +35359,8 @@ A("pg-garden-canvas", class extends O {
 		return this.markers.find((t) => t.id === e);
 	}
 	_point(e, t = !0) {
-		let n = vs(this._vp, this._rect(), e.clientX, e.clientY);
-		return t && !e.altKey ? Lo(n, this.snapStep) : n;
+		let n = ys(this._vp, this._rect(), e.clientX, e.clientY);
+		return t && !e.altKey ? Ro(n, this.snapStep) : n;
 	}
 	_plant(e) {
 		return this.plants.find((t) => t.id === e);
@@ -35407,13 +35425,13 @@ A("pg-garden-canvas", class extends O {
 		if (!t) this._trackHover(e);
 		else switch (t.kind) {
 			case "pending": {
-				let n = Is[t.pointerType] ?? 6;
+				let n = Ls[t.pointerType] ?? 6;
 				if (Math.hypot(e.clientX - t.startX, e.clientY - t.startY) < n) return;
 				this._startDrag(t, e), this._onPointerMove(e);
 				return;
 			}
 			case "pan":
-				this._setViewport(xs(this._vp, this._rect(), e.clientX - t.lastX, e.clientY - t.lastY)), t.lastX = e.clientX, t.lastY = e.clientY;
+				this._setViewport(Ss(this._vp, this._rect(), e.clientX - t.lastX, e.clientY - t.lastY)), t.lastX = e.clientX, t.lastY = e.clientY;
 				return;
 			case "pinch":
 				this._movePinch();
@@ -35425,7 +35443,7 @@ A("pg-garden-canvas", class extends O {
 				};
 				this._override = {
 					plantId: t.plantId,
-					position: e.altKey ? r : Lo(r, this.snapStep)
+					position: e.altKey ? r : Ro(r, this.snapStep)
 				};
 				return;
 			}
@@ -35433,7 +35451,7 @@ A("pg-garden-canvas", class extends O {
 				let n = this._point(e, !1), r = n.x - t.start.x, i = n.y - t.start.y, a = e.altKey ? 0 : this.snapStep;
 				this._override = {
 					shapeId: t.shapeId,
-					geometry: Fo(t.from, Io(r, a), Io(i, a))
+					geometry: Io(t.from, Lo(r, a), Lo(i, a))
 				};
 				return;
 			}
@@ -35444,7 +35462,7 @@ A("pg-garden-canvas", class extends O {
 				};
 				return;
 			case "crown": {
-				let n = this._point(e, !1), r = e.altKey ? 0 : Math.max(.05, this.snapStep / 2), i = Math.max(.05, Io(H(t.centre, n) * 2, r));
+				let n = this._point(e, !1), r = e.altKey ? 0 : Math.max(.05, this.snapStep / 2), i = Math.max(.05, Lo(H(t.centre, n) * 2, r));
 				this._override = {
 					plantId: t.plantId,
 					crown: i
@@ -35452,12 +35470,12 @@ A("pg-garden-canvas", class extends O {
 				return;
 			}
 			case "draw": {
-				let n = Math.hypot(e.clientX - t.startX, e.clientY - t.startY) >= (Is[e.pointerType] ?? 6), r = t.tool === "sprinkler" || t.tool === "sprinkler_full", i = this._point(e, !r);
+				let n = Math.hypot(e.clientX - t.startX, e.clientY - t.startY) >= (Ls[e.pointerType] ?? 6), r = t.tool === "sprinkler" || t.tool === "sprinkler_full", i = this._point(e, !r);
 				this._draft = this._draftGeometry(t.tool, t.anchor, i, n), this._cursor = i;
 				return;
 			}
 			case "freehand":
-				if (Math.hypot(e.clientX - t.lastX, e.clientY - t.lastY) < js) return;
+				if (Math.hypot(e.clientX - t.lastX, e.clientY - t.lastY) < Ms) return;
 				t.points.push(this._point(e, !1)), t.lastX = e.clientX, t.lastY = e.clientY, this._stroke = [...t.points];
 				return;
 			case "move-marker": {
@@ -35467,7 +35485,7 @@ A("pg-garden-canvas", class extends O {
 				};
 				this._override = {
 					markerId: t.markerId,
-					markerPosition: e.altKey ? r : Lo(r, this.snapStep)
+					markerPosition: e.altKey ? r : Ro(r, this.snapStep)
 				};
 				return;
 			}
@@ -35499,7 +35517,7 @@ A("pg-garden-canvas", class extends O {
 					return;
 				case "freehand": {
 					this._stroke = null;
-					let e = Yo(t.points, this._mpp() * Ms);
+					let e = Xo(t.points, this._mpp() * Ns);
 					e && this.fire("create-shape", { geometry: e });
 					return;
 				}
@@ -35568,8 +35586,8 @@ A("pg-garden-canvas", class extends O {
 		let t = this._hit(e);
 		if (t.type === "handle" && t.handle.kind === "vertex" && this.selection?.type === "shape") {
 			let e = this._shape(this.selection.id), n = e?.geometry;
-			if (e && n && (n.type === "polygon" || n.type === "line") && n.points.length > Go(n)) {
-				let r = Ko(n, t.handle.index);
+			if (e && n && (n.type === "polygon" || n.type === "line") && n.points.length > Ko(n)) {
+				let r = qo(n, t.handle.index);
 				this.fire("change-shape", {
 					shapeId: e.id,
 					from: e.geometry,
@@ -35581,7 +35599,7 @@ A("pg-garden-canvas", class extends O {
 	_onWheel(e) {
 		e.preventDefault();
 		let t = e.deltaMode === 1 ? e.deltaY * 16 : e.deltaY, n = Math.exp(-t * (e.ctrlKey ? .01 : .0015));
-		this._setViewport(bs(this._vp, this._rect(), e.clientX, e.clientY, n));
+		this._setViewport(xs(this._vp, this._rect(), e.clientX, e.clientY, n));
 	}
 	_onPointerLeave(e) {
 		this._gesture || this._setHover(null, e), this._polygon && (this._cursor = null);
@@ -35599,11 +35617,11 @@ A("pg-garden-canvas", class extends O {
 	_movePinch() {
 		let e = this._gesture, [t, n] = [...this._pointers.values()];
 		if (e?.kind !== "pinch" || !t || !n) return;
-		let r = this._rect(), i = Math.hypot(t.x - n.x, t.y - n.y) / Math.max(1, e.distance), a = bs(e.viewport, r, e.midX, e.midY, i), o = (t.x + n.x) / 2, s = (t.y + n.y) / 2;
-		this._setViewport(xs(a, r, o - e.midX, s - e.midY));
+		let r = this._rect(), i = Math.hypot(t.x - n.x, t.y - n.y) / Math.max(1, e.distance), a = xs(e.viewport, r, e.midX, e.midY, i), o = (t.x + n.x) / 2, s = (t.y + n.y) / 2;
+		this._setViewport(Ss(a, r, o - e.midX, s - e.midY));
 	}
 	_startDrag(e, t) {
-		let { hit: n } = e, r = this.mode === "edit" && !this.armed, i = vs(this._vp, this._rect(), e.startX, e.startY);
+		let { hit: n } = e, r = this.mode === "edit" && !this.armed, i = ys(this._vp, this._rect(), e.startX, e.startY);
 		if (r && n.type === "marker" && this.tool === "select") {
 			let e = this._marker(n.id);
 			if (e) {
@@ -35643,7 +35661,7 @@ A("pg-garden-canvas", class extends O {
 				let t = this._shape(e.id);
 				if (t && !t.locked) {
 					let e = t.geometry, r = n.handle;
-					r.kind === "midpoint" && (e.type === "polygon" || e.type === "line") && (e = Wo(e, r.index, i), r = {
+					r.kind === "midpoint" && (e.type === "polygon" || e.type === "line") && (e = Go(e, r.index, i), r = {
 						kind: "vertex",
 						index: r.index + 1
 					}), this._gesture = {
@@ -35714,11 +35732,11 @@ A("pg-garden-canvas", class extends O {
 			})) : this._calibration = [e];
 			return;
 		}
-		if (this.mode === "edit" && ks.includes(this.tool)) {
+		if (this.mode === "edit" && As.includes(this.tool)) {
 			let e = this._point(t), n = this._polygon ?? [], r = this.tool === "drip_line", i = r ? n[n.length - 1] : n[0];
 			if (i && n.length >= (r ? 2 : 3)) {
 				let e = this.screenPoint(i);
-				if (Math.hypot(e.x - t.clientX, e.y - t.clientY) < Vs) {
+				if (Math.hypot(e.x - t.clientX, e.y - t.clientY) < Hs) {
 					this.finishPolygon();
 					return;
 				}
@@ -35763,42 +35781,42 @@ A("pg-garden-canvas", class extends O {
 	_applyHandle(e, t, n) {
 		let r = this._point(n), i = this._point(n, !1);
 		if (e.type === "rect") {
-			if (t.kind === "corner") return Bo(e, t.corner, r);
+			if (t.kind === "corner") return Vo(e, t.corner, r);
 			if (t.kind === "rotate") return {
 				...e,
-				rotation: Vo(e, i, n.altKey ? 0 : Bs)
+				rotation: Ho(e, i, n.altKey ? 0 : Vs)
 			};
 		}
 		if (e.type === "circle" && t.kind === "radius") {
 			let t = n.altKey ? 0 : Math.max(.05, this.snapStep / 2);
 			return {
 				...e,
-				r: Math.max(.05, Io(H({
+				r: Math.max(.05, Lo(H({
 					x: e.cx,
 					y: e.cy
 				}, i), t))
 			};
 		}
-		if ((e.type === "polygon" || e.type === "line") && t.kind === "vertex") return Uo(e, t.index, r);
+		if ((e.type === "polygon" || e.type === "line") && t.kind === "vertex") return Wo(e, t.index, r);
 		if (e.type === "sector") {
-			let r = n.altKey ? 0 : As;
+			let r = n.altKey ? 0 : js;
 			if (t.kind === "arc") {
 				let n = this._override?.geometry, a = n?.type === "sector" ? n.sweep : e.sweep;
-				return yo(e, t.edge, i, r, a);
+				return bo(e, t.edge, i, r, a);
 			}
-			if (t.kind === "reach") return bo(e, i, n.altKey ? 0 : Math.max(.05, this.snapStep / 2), r);
+			if (t.kind === "reach") return xo(e, i, n.altKey ? 0 : Math.max(.05, this.snapStep / 2), r);
 		}
 		return e;
 	}
 	_draftGeometry(e, t, n, r) {
-		if (e === "rect") return Ho(t, n);
+		if (e === "rect") return Uo(t, n);
 		if (e === "circle") return {
 			type: "circle",
 			cx: t.x,
 			cy: t.y,
 			r: H(t, n)
 		};
-		let i = vo(t, e === "sprinkler_full" ? 360 : 45, r ? n : null);
+		let i = yo(t, e === "sprinkler_full" ? 360 : 45, r ? n : null);
 		return {
 			...i,
 			r: Math.max(.1, Math.round(i.r * 10) / 10)
@@ -35813,8 +35831,8 @@ A("pg-garden-canvas", class extends O {
 	}
 	_renderGeometry(e, t = "") {
 		return e.type === "rect" ? C`<rect class=${t} x=${-e.w / 2} y=${-e.h / 2} width=${e.w} height=${e.h}
-        transform="translate(${e.cx} ${e.cy}) rotate(${e.rotation})"></rect>` : e.type === "circle" ? C`<circle class=${t} cx=${e.cx} cy=${e.cy} r=${e.r}></circle>` : e.type === "sector" ? C`<path class=${t} d=${go(e)}></path>` : e.type === "line" ? C`<polyline class="${t} strip" points=${Us(e.points)}
-        style="stroke-width: ${e.width}"></polyline>` : C`<polygon class=${t} points=${Us(e.points)}></polygon>`;
+        transform="translate(${e.cx} ${e.cy}) rotate(${e.rotation})"></rect>` : e.type === "circle" ? C`<circle class=${t} cx=${e.cx} cy=${e.cy} r=${e.r}></circle>` : e.type === "sector" ? C`<path class=${t} d=${_o(e)}></path>` : e.type === "line" ? C`<polyline class="${t} strip" points=${Ws(e.points)}
+        style="stroke-width: ${e.width}"></polyline>` : C`<polygon class=${t} points=${Ws(e.points)}></polygon>`;
 	}
 	_renderHead(e) {
 		return C`<g class="head" transform="translate(${e.cx} ${e.cy})">
@@ -35837,7 +35855,7 @@ A("pg-garden-canvas", class extends O {
 		].join(" ");
 	}
 	_renderShape(e) {
-		let t = this._geometryOf(e), n = this.selection?.type === "shape" && this.selection.id === e.id, r = Po(t), i = e.plant_id ? this._plant(e.plant_id) : void 0, a = e.label ?? i?.name;
+		let t = this._geometryOf(e), n = this.selection?.type === "shape" && this.selection.id === e.id, r = Fo(t), i = e.plant_id ? this._plant(e.plant_id) : void 0, a = e.label ?? i?.name;
 		return C`<g class="shape kind-${e.kind} ${n ? "selected" : ""} ${e.locked ? "locked" : ""} ${this._plantingClasses(i ? i.id : null)}"
         data-shape-id=${e.id}>
       ${this._renderGeometry(t, "body")}
@@ -35853,16 +35871,16 @@ A("pg-garden-canvas", class extends O {
 		return Number.isFinite(i) ? i : null;
 	}
 	_renderZone(e) {
-		let t = this._geometryOf(e), n = this.selection?.type === "shape" && this.selection.id === e.id, r = e.irrigation?.entity_id, i = is(r ? this.states[r]?.state : void 0), a = this._timerEnd(e), o = a === null ? null : Math.max(0, Math.ceil((a - this._clock) / 6e4)), s = e.irrigation ? ns(e.irrigation, t) : null, c = this.layer === "coverage" && s !== null, l = [
+		let t = this._geometryOf(e), n = this.selection?.type === "shape" && this.selection.id === e.id, r = e.irrigation?.entity_id, i = as(r ? this.states[r]?.state : void 0), a = this._timerEnd(e), o = a === null ? null : Math.max(0, Math.ceil((a - this._clock) / 6e4)), s = e.irrigation ? rs(e.irrigation, t) : null, c = this.layer === "coverage" && s !== null, l = [
 			e.label,
 			o === null ? "" : this.t("zone.remaining", { minutes: o }),
-			c ? `${I(s, this.language, 0)} mm/h` : ""
-		].filter(Boolean).join(" · "), u = Po(t);
+			c ? `${L(s, this.language, 0)} mm/h` : ""
+		].filter(Boolean).join(" · "), u = Fo(t);
 		return C`<g class="shape zone ${t.type === "sector" ? "sprinkler" : ""} ${i ? "running" : ""} ${n ? "selected" : ""} ${e.locked ? "locked" : ""}" data-shape-id=${e.id}>
       ${this._renderGeometry(t, "body")}
       ${c ? C`<g class="coverage" style="opacity: ${Math.min(s / 30, 1) * .7}">${this._renderGeometry(t, "")}</g>` : T}
-      ${t.type === "line" ? C`<polyline class="pipe" points=${Us(t.points)}></polyline>
-              <polyline class="outline-hit" points=${Us(t.points)}></polyline>` : T}
+      ${t.type === "line" ? C`<polyline class="pipe" points=${Ws(t.points)}></polyline>
+              <polyline class="outline-hit" points=${Ws(t.points)}></polyline>` : T}
       ${t.type === "sector" ? this._renderHead(t) : T}
       ${l ? C`<text class="shape-label zone-label" x=${u.x} y=${u.y}>${l}</text>` : T}
     </g>`;
@@ -35870,10 +35888,10 @@ A("pg-garden-canvas", class extends O {
 	_renderPlant(e, t) {
 		let n = this._override, r = n?.plantId === e.id, i = r && n?.position || e.position;
 		if (!i) return T;
-		let a = r && n?.crown || W(e), o = Math.max(a / 2, Ls * t), s = this.selection?.type === "plant" && this.selection.id === e.id, c = this.highlight.has(e.id), l = this.water[e.id], u = l?.needs_water ?? !1, d = l?.frost !== null && l?.frost !== void 0, f = this.care[e.id];
+		let a = r && n?.crown || W(e), o = Math.max(a / 2, Rs * t), s = this.selection?.type === "plant" && this.selection.id === e.id, c = this.highlight.has(e.id), l = this.water[e.id], u = l?.needs_water ?? !1, d = l?.frost !== null && l?.frost !== void 0, f = this.care[e.id];
 		return C`<g class="plant status-${e.status} ${s ? "selected" : ""} ${c ? "covered" : ""} ${u ? "thirsty" : ""} ${d ? "frost" : ""} ${f?.prune_due ? "prune" : ""} ${f?.problem ? "has-problem" : ""}"
         data-plant-id=${e.id} transform="translate(${i.x} ${i.y})">
-      ${this.layer === "deficit" && l ? C`<circle class="deficit" r=${o * 1.35} style="fill: ${os(l)}"></circle>` : T}
+      ${this.layer === "deficit" && l ? C`<circle class="deficit" r=${o * 1.35} style="fill: ${ss(l)}"></circle>` : T}
       <circle class="shadow" r=${o} cy=${o * .08}></circle>
       <circle class="crown" r=${o}></circle>
       ${e.cover ? C`<image href=${e.cover.urls.thumb} x=${-o} y=${-o} width=${2 * o} height=${2 * o}
@@ -35897,7 +35915,7 @@ A("pg-garden-canvas", class extends O {
 		if (this.selection.type === "plant") {
 			let t = this._plant(this.selection.id), n = this._override, r = n?.plantId === t?.id && n?.position || t?.position;
 			if (!t || !r) return T;
-			let i = n?.plantId === t.id && n?.crown || W(t), a = Math.max(i / 2, Ls * e);
+			let i = n?.plantId === t.id && n?.crown || W(t), a = Math.max(i / 2, Rs * e);
 			return C`
         ${this._handle("crown", {
 				x: r.x + a,
@@ -35909,17 +35927,17 @@ A("pg-garden-canvas", class extends O {
 		if (!t || t.locked) return T;
 		let n = this._geometryOf(t);
 		if (n.type === "rect") {
-			let t = oo(n), r = [
+			let t = so(n), r = [
 				"nw",
 				"ne",
 				"se",
 				"sw"
-			], i = co(n, {
+			], i = lo(n, {
 				x: 0,
 				y: -n.h / 2
-			}), a = co(n, {
+			}), a = lo(n, {
 				x: 0,
-				y: -n.h / 2 - zs * e
+				y: -n.h / 2 - Bs * e
 			});
 			return C`
         <line class="rotate-arm" x1=${i.x} y1=${i.y} x2=${a.x} y2=${a.y}></line>
@@ -35934,9 +35952,9 @@ A("pg-garden-canvas", class extends O {
 		if (n.type === "sector") {
 			let e = n.sweep >= 360;
 			return C`
-        ${e ? T : C`${this._handle("arc:start", mo(n, n.start), "arc")}
-                ${this._handle("arc:end", mo(n, n.start + n.sweep), "arc")}`}
-        ${this._handle("reach", mo(n, e ? 90 : n.start + n.sweep / 2), "reach")}
+        ${e ? T : C`${this._handle("arc:start", ho(n, n.start), "arc")}
+                ${this._handle("arc:end", ho(n, n.start + n.sweep), "arc")}`}
+        ${this._handle("reach", ho(n, e ? 90 : n.start + n.sweep / 2), "reach")}
         ${this._renderMeasure(n)}`;
 		}
 		let r = n.points, i = n.type === "line" ? r.length - 1 : r.length;
@@ -35958,14 +35976,14 @@ A("pg-garden-canvas", class extends O {
 		switch (e.type) {
 			case "rect": return `${this._fmt(e.w)} × ${this._fmt(e.h)} m`;
 			case "circle": return `Ø ${this._fmt(e.r * 2)} m`;
-			case "sector": return e.sweep >= 360 ? `Ø ${this._fmt(e.r * 2)} m` : `${this._fmt(e.r)} m · ${I(e.sweep, this.language, 0)}°`;
-			case "line": return `${this._fmt(So(e))} m`;
-			default: return `${this._fmt(No(e))} m²`;
+			case "sector": return e.sweep >= 360 ? `Ø ${this._fmt(e.r * 2)} m` : `${this._fmt(e.r)} m · ${L(e.sweep, this.language, 0)}°`;
+			case "line": return `${this._fmt(Co(e))} m`;
+			default: return `${this._fmt(Po(e))} m²`;
 		}
 	}
 	_renderMeasure(e) {
 		if (!this._override?.geometry && !this._draft) return T;
-		let t = Po(e);
+		let t = Fo(e);
 		return C`<text class="measure" x=${t.x} y=${t.y}>${this._measureText(e)}</text>`;
 	}
 	_renderDraft() {
@@ -35983,18 +36001,18 @@ A("pg-garden-canvas", class extends O {
 				let t = this._polygon[this._polygon.length - 1], n = {
 					type: "line",
 					points: e.map((e) => [e.x, e.y]),
-					width: fo
+					width: po
 				};
 				return C`<g class="draft zone">
           ${this._renderGeometry(n, "body")}
-          <polyline class="pipe" points=${Us(e)}></polyline>
+          <polyline class="pipe" points=${Ws(e)}></polyline>
           ${t && this._polygon.length >= 2 ? this._handle("close", t, "close") : T}
-          ${e.length >= 2 ? C`<text class="measure" x=${Co(n).x} y=${Co(n).y}>${this._measureText(n)}</text>` : T}
+          ${e.length >= 2 ? C`<text class="measure" x=${wo(n).x} y=${wo(n).y}>${this._measureText(n)}</text>` : T}
         </g>`;
 			}
 			let [t] = this._polygon;
 			return C`<g class="draft">
-        <polyline class="body" points=${Us(e)}></polyline>
+        <polyline class="body" points=${Ws(e)}></polyline>
         ${t ? this._handle("close", t, "close") : T}
       </g>`;
 		}
@@ -36016,7 +36034,7 @@ A("pg-garden-canvas", class extends O {
 			let t = this._override?.backgroundPosition ?? {
 				x: e.x,
 				y: e.y
-			}, n = Ns(e), r = t.x + e.width_m / 2, i = t.y + n / 2;
+			}, n = Ps(e), r = t.x + e.width_m / 2, i = t.y + n / 2;
 			return C`<image class="backdrop" href=${e.url} x=${t.x} y=${t.y}
           width=${e.width_m} height=${n} preserveAspectRatio="none"
           transform="rotate(${e.rotation} ${r} ${i})" style="opacity: ${e.opacity}"></image>`;
@@ -36030,7 +36048,7 @@ A("pg-garden-canvas", class extends O {
 			let r = n % e.cols, i = Math.floor(n / e.cols);
 			return C`<rect x=${e.x + r * e.cell} y=${e.y + i * e.cell}
           width=${e.cell * 1.02} height=${e.cell * 1.02}
-          fill=${Ds(t, e.day_hours)}></rect>`;
+          fill=${Os(t, e.day_hours)}></rect>`;
 		})}
     </g>`;
 	}
@@ -36098,17 +36116,17 @@ A("pg-garden-canvas", class extends O {
         <path class="grid-minor"></path>
         <path class="grid-major"></path>
         <g class="shapes">
-          ${ro(this.shapes.filter((e) => e.kind !== "zone"), (e) => e.id, (e) => this._renderShape(e))}
+          ${io(this.shapes.filter((e) => e.kind !== "zone"), (e) => e.id, (e) => this._renderShape(e))}
         </g>
         ${this._renderSunMap()}
         <g class="zones">
-          ${this.showZones ? ro(this.shapes.filter((e) => e.kind === "zone"), (e) => e.id, (e) => this._renderZone(e)) : T}
+          ${this.showZones ? io(this.shapes.filter((e) => e.kind === "zone"), (e) => e.id, (e) => this._renderZone(e)) : T}
         </g>
         <g class="plants">
-          ${ro(t, (e) => e.id, (t) => this._renderPlant(t, e))}
+          ${io(t, (e) => e.id, (t) => this._renderPlant(t, e))}
         </g>
         <g class="markers">
-          ${ro(this.markers, (e) => e.id, (t) => this._renderMarker(t, e))}
+          ${io(this.markers, (e) => e.id, (t) => this._renderMarker(t, e))}
         </g>
         <g class="selection">${this._renderSelection(e)}</g>
         ${this._renderDraft()} ${this._renderCalibration(e)}
@@ -36677,7 +36695,7 @@ A("pg-garden-canvas", class extends O {
 });
 // src/util/plant-form.ts
 var G = (e) => e == null ? "" : String(e);
-function Gs(e = P()) {
+function Ks(e = F()) {
 	return {
 		name: "",
 		scientific_name: "",
@@ -36702,7 +36720,7 @@ function Gs(e = P()) {
 		tags: ""
 	};
 }
-function Ks(e, t = P()) {
+function qs(e, t = F()) {
 	return {
 		name: e.name,
 		scientific_name: G(e.scientific_name),
@@ -36734,11 +36752,11 @@ function q(e) {
 	let n = Number(t);
 	return Number.isFinite(n) ? n : null;
 }
-function qs(e) {
+function Js(e) {
 	let t = q(e);
 	return t === null ? 0 : Math.max(0, Math.round(t));
 }
-function Js(e) {
+function Ys(e) {
 	let t = e.age_years.trim() !== "" || e.age_months.trim() !== "";
 	return {
 		name: e.name.trim(),
@@ -36759,24 +36777,24 @@ function Js(e) {
 		root_depth_cm: q(e.root_depth_cm),
 		planted_on: K(e.planted_on),
 		age: t ? {
-			age_months: qs(e.age_years) * 12 + qs(e.age_months),
-			on: e.age_on || P()
+			age_months: Js(e.age_years) * 12 + Js(e.age_months),
+			on: e.age_on || F()
 		} : null,
 		tags: e.tags.split(",").map((e) => e.trim()).filter(Boolean)
 	};
 }
-function Ys(e, t) {
+function Xs(e, t) {
 	return JSON.stringify(e) === JSON.stringify(t);
 }
-function Xs(e, t) {
+function Zs(e, t) {
 	let n = {};
 	for (let r of Object.keys(e)) {
 		let i = e[r];
-		t ? Ys(i, t[r]) || Object.assign(n, { [r]: i }) : i !== null && !(Array.isArray(i) && i.length === 0) && Object.assign(n, { [r]: i });
+		t ? Xs(i, t[r]) || Object.assign(n, { [r]: i }) : i !== null && !(Array.isArray(i) && i.length === 0) && Object.assign(n, { [r]: i });
 	}
 	return n;
 }
-function Zs(e) {
+function Qs(e) {
 	let { name: t, scientific_name: n, variety: r, family: i, notes: a, care_water: o, care_fertilize: s, care_prune: c, category: l, location_type: u, light: d, water_need: f, soil_type: p, status: m, min_temperature_c: ee, root_depth_cm: te, planted_on: ne, age: re, tags: ie } = e;
 	return {
 		name: t,
@@ -36800,7 +36818,7 @@ function Zs(e) {
 		tags: ie
 	};
 }
-A("pg-number-dialog", class extends O {
+M("pg-number-dialog", class extends A {
 	static {
 		this.properties = {
 			_request: { state: !0 },
@@ -36863,13 +36881,13 @@ A("pg-number-dialog", class extends O {
     </dialog>`;
 	}
 	static {
-		this.styles = [j, v`
+		this.styles = [N, v`
       dialog {
         width: min(400px, calc(100vw - 24px));
       }
     `];
 	}
-}), A("pg-place-planner", class extends O {
+}), M("pg-place-planner", class extends A {
 	static {
 		this.properties = {
 			_at: { state: !0 },
@@ -36895,9 +36913,9 @@ A("pg-number-dialog", class extends O {
 		if (e.preventDefault(), this._at && !this._busy) {
 			this._busy = !0, this._error = "";
 			try {
-				this._plan = await _r(this.hass, this._at, this._wish.trim() || null);
+				this._plan = await gr(this.hass, this._at, this._wish.trim() || null);
 			} catch (e) {
-				this._error = D(e);
+				this._error = O(e);
 			} finally {
 				this._busy = !1;
 			}
@@ -36907,13 +36925,13 @@ A("pg-number-dialog", class extends O {
 		if (this._plan && !this._busy) {
 			this._busy = !0, this._error = "";
 			try {
-				let t = await vr(this.hass, this._plan.id, e.id);
+				let t = await _r(this.hass, this._plan.id, e.id);
 				this._taken = {
 					...this._taken,
 					[e.id]: t.plant_id
 				}, this.fire("plant-planned", { plantId: t.plant_id });
 			} catch (e) {
-				this._error = D(e);
+				this._error = O(e);
 			} finally {
 				this._busy = !1;
 			}
@@ -36927,11 +36945,11 @@ A("pg-number-dialog", class extends O {
 		let { t, language: n } = this, r = e.site;
 		return S`<p class="site muted small">${[
 			t("planner.sun", {
-				hours: I(r.sun_hours_season, n, 1),
+				hours: L(r.sun_hours_season, n, 1),
 				light: t(`light.${r.light}`)
 			}),
 			r.soil ? t(`soil.${r.soil}`) : "",
-			t("planner.room", { radius: I(r.free_radius_m, n, 1) }),
+			t("planner.room", { radius: L(r.free_radius_m, n, 1) }),
 			r.irrigated ? t("planner.irrigated") : "",
 			r.under_a_roof ? t("balance.sheltered") : ""
 		].filter(Boolean).join(" · ")}</p>
@@ -36939,8 +36957,8 @@ A("pg-number-dialog", class extends O {
 	}
 	_renderSuggestion(e) {
 		let { t: n, language: r } = this, i = this._taken[e.id], a = [
-			e.height_cm ? `${n("field.height")} ${R(e.height_cm, r)}` : "",
-			e.width_cm ? `${n("field.width")} ${R(e.width_cm, r)}` : "",
+			e.height_cm ? `${n("field.height")} ${z(e.height_cm, r)}` : "",
+			e.width_cm ? `${n("field.width")} ${z(e.width_cm, r)}` : "",
 			e.light ? n(`light.${e.light}`) : "",
 			e.water_need ? n(`water.${e.water_need}`) : "",
 			e.planting_months.length ? n("planner.plant_in", { months: this._months(e.planting_months) }) : ""
@@ -36951,7 +36969,7 @@ A("pg-number-dialog", class extends O {
           <strong>${e.name}</strong>
           ${e.scientific_name ? S`<em>${e.scientific_name}</em>` : T}
         </div>
-        ${i ? S`<span class="taken">${k(c)} ${n("planner.taken")}</span>` : S`<button
+        ${i ? S`<span class="taken">${j(c)} ${n("planner.taken")}</span>` : S`<button
                 class="button secondary"
                 ?disabled=${this._busy}
                 @click=${() => this._take(e)}
@@ -36962,7 +36980,7 @@ A("pg-number-dialog", class extends O {
       ${e.reason ? S`<p>${e.reason}</p>` : T}
       ${a.length ? S`<p class="muted small">${a.join(" · ")}</p>` : T}
       ${e.neighbours ? S`<p class="small">${e.neighbours}</p>` : T}
-      ${e.caution ? S`<p class="small caution">${k(t)} ${e.caution}</p>` : T}
+      ${e.caution ? S`<p class="small caution">${j(t)} ${e.caution}</p>` : T}
     </li>`;
 	}
 	render() {
@@ -36981,7 +36999,7 @@ A("pg-number-dialog", class extends O {
             />
           </label>
           <button type="submit" class="button" ?disabled=${this._busy}>
-            ${k(d)}
+            ${j(d)}
             ${e(this._busy && !t ? "planner.asking" : t ? "planner.again" : "planner.ask")}
           </button>
         </form>
@@ -37000,7 +37018,7 @@ A("pg-number-dialog", class extends O {
     </dialog>`;
 	}
 	static {
-		this.styles = [j, v`
+		this.styles = [N, v`
       dialog {
         width: min(560px, calc(100vw - 24px));
       }
@@ -37052,7 +37070,7 @@ A("pg-number-dialog", class extends O {
       }
     `];
 	}
-}), A("pg-sketch-import", class extends O {
+}), M("pg-sketch-import", class extends A {
 	static {
 		this.properties = {
 			_result: { state: !0 },
@@ -37074,10 +37092,10 @@ A("pg-number-dialog", class extends O {
 		if (!this._busy) {
 			this._busy = !0, this._error = "";
 			try {
-				let e = await gr(this.hass);
+				let e = await hr(this.hass);
 				this._result = e, this._chosen = new Set(e.shapes.map((e, t) => t));
 			} catch (e) {
-				this._error = D(e);
+				this._error = O(e);
 			} finally {
 				this._busy = !1;
 			}
@@ -37098,7 +37116,7 @@ A("pg-number-dialog", class extends O {
       <div class="dialog-body">
         <p>${e("sketch.intro")}</p>
         ${n ? T : S`<button class="button" ?disabled=${this._busy} @click=${this._ask}>
-                ${k(d)} ${e(this._busy ? "sketch.asking" : "sketch.ask")}
+                ${j(d)} ${e(this._busy ? "sketch.asking" : "sketch.ask")}
               </button>`}
         ${this._error ? S`<p class="error-text" role="alert">${this._error}</p>` : T}
         ${n?.note ? S`<p class="muted">${n.note}</p>` : T}
@@ -37114,7 +37132,7 @@ A("pg-number-dialog", class extends O {
                             <strong>${e(`kind.${n.kind}`)}</strong>
                             ${n.label ? S`„${n.label}“` : T}
                             <span class="muted small"
-                              >${I(n.area_m2, t, 1)} m²</span
+                              >${L(n.area_m2, t, 1)} m²</span
                             >
                           </span>
                         </label>
@@ -37132,7 +37150,7 @@ A("pg-number-dialog", class extends O {
     </dialog>`;
 	}
 	static {
-		this.styles = [j, v`
+		this.styles = [N, v`
       dialog {
         width: min(480px, calc(100vw - 24px));
       }
@@ -37153,11 +37171,11 @@ A("pg-number-dialog", class extends O {
 	}
 });
 // src/components/origin-dialog.ts
-var Qs = /^\s*(-?\d{1,3}(?:\.\d+)?)\s*[,;\s]\s*(-?\d{1,3}(?:\.\d+)?)\s*$/;
-function $s(e, t) {
-	return e < 1e3 ? `${I(e, t, 0)} m` : `${I(e / 1e3, t, 1)} km`;
+var $s = /^\s*(-?\d{1,3}(?:\.\d+)?)\s*[,;\s]\s*(-?\d{1,3}(?:\.\d+)?)\s*$/;
+function ec(e, t) {
+	return e < 1e3 ? `${L(e, t, 0)} m` : `${L(e / 1e3, t, 1)} km`;
 }
-A("pg-origin-dialog", class extends O {
+M("pg-origin-dialog", class extends A {
 	static {
 		this.properties = {
 			origin: { attribute: !1 },
@@ -37187,7 +37205,7 @@ A("pg-origin-dialog", class extends O {
 		} : null;
 	}
 	_onLatInput(e) {
-		let t = e.target.value, n = Qs.exec(t);
+		let t = e.target.value, n = $s.exec(t);
 		n ? (this._lat = n[1] ?? "", this._lon = n[2] ?? "") : this._lat = t, this._error = "";
 	}
 	_parsed() {
@@ -37217,12 +37235,12 @@ A("pg-origin-dialog", class extends O {
             @click=${this.close}
             aria-label=${e("common.close")}
           >
-            ${k(u)}
+            ${j(u)}
           </button>
         </div>
         <div class="dialog-body">
           <p class="muted small">
-            ${e("origin.intro", { extent: $s(To, this.language) })}
+            ${e("origin.intro", { extent: ec(Eo, this.language) })}
           </p>
           <div class="quick" role="group">
             ${this._center ? S`<button
@@ -37230,14 +37248,14 @@ A("pg-origin-dialog", class extends O {
                     class="button secondary"
                     @click=${() => this._setFields(this._center)}
                   >
-                    ${k("M12,8A4,4 0 0,1 16,12A4,4 0 0,1 12,16A4,4 0 0,1 8,12A4,4 0 0,1 12,8M3.05,13H1V11H3.05C3.5,6.83 6.83,3.5 11,3.05V1H13V3.05C17.17,3.5 20.5,6.83 20.95,11H23V13H20.95C20.5,17.17 17.17,20.5 13,20.95V23H11V20.95C6.83,20.5 3.5,17.17 3.05,13M12,5A7,7 0 0,0 5,12A7,7 0 0,0 12,19A7,7 0 0,0 19,12A7,7 0 0,0 12,5Z")} ${e("origin.use_center")}
+                    ${j("M12,8A4,4 0 0,1 16,12A4,4 0 0,1 12,16A4,4 0 0,1 8,12A4,4 0 0,1 12,8M3.05,13H1V11H3.05C3.5,6.83 6.83,3.5 11,3.05V1H13V3.05C17.17,3.5 20.5,6.83 20.95,11H23V13H20.95C20.5,17.17 17.17,20.5 13,20.95V23H11V20.95C6.83,20.5 3.5,17.17 3.05,13M12,5A7,7 0 0,0 5,12A7,7 0 0,0 12,19A7,7 0 0,0 19,12A7,7 0 0,0 12,5Z")} ${e("origin.use_center")}
                   </button>` : T}
             ${this._home ? S`<button
                     type="button"
                     class="button secondary"
                     @click=${() => this._setFields(this._home)}
                   >
-                    ${k("M12 5.69L17 10.19V18H15V12H9V18H7V10.19L12 5.69M12 3L2 12H5V20H11V14H13V20H19V12H22")} ${e("origin.use_home")}
+                    ${j("M12 5.69L17 10.19V18H15V12H9V18H7V10.19L12 5.69M12 3L2 12H5V20H11V14H13V20H19V12H22")} ${e("origin.use_home")}
                   </button>` : T}
           </div>
           <div class="coords">
@@ -37258,7 +37276,7 @@ A("pg-origin-dialog", class extends O {
           </div>
           <p class="muted small">${e("origin.paste_hint")}</p>
           <p class="muted small">
-            ${i >= .5 ? e("origin.distance", { distance: $s(i, this.language) }) : e("origin.same")}
+            ${i >= .5 ? e("origin.distance", { distance: ec(i, this.language) }) : e("origin.same")}
           </p>
           <fieldset>
             <legend>${e("origin.content")}</legend>
@@ -37293,7 +37311,7 @@ A("pg-origin-dialog", class extends O {
     </dialog>`;
 	}
 	static {
-		this.styles = [j, v`
+		this.styles = [N, v`
       dialog {
         width: min(480px, calc(100vw - 24px));
       }
@@ -37352,7 +37370,7 @@ A("pg-origin-dialog", class extends O {
 function J(e, t = "/plant-garden") {
 	return `${t}/plants/${e.id}`;
 }
-A("pg-plant-card", class extends O {
+M("pg-plant-card", class extends A {
 	static {
 		this.properties = {
 			plant: { attribute: !1 },
@@ -37363,10 +37381,10 @@ A("pg-plant-card", class extends O {
 		super(), this.prefix = "/plant-garden";
 	}
 	_open(e) {
-		e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || (e.preventDefault(), M(J(this.plant, this.prefix)));
+		e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || (e.preventDefault(), P(J(this.plant, this.prefix)));
 	}
 	render() {
-		let { plant: e, t } = this, n = Ui(e.age_months_now, t), r = R(e.height_cm, this.language), i = [e.scientific_name, e.variety && `'${e.variety}'`].filter(Boolean).join(" ");
+		let { plant: e, t } = this, n = Ui(e.age_months_now, t), r = z(e.height_cm, this.language), i = [e.scientific_name, e.variety && `'${e.variety}'`].filter(Boolean).join(" ");
 		return S`
       <a class="card" href=${J(e, this.prefix)} @click=${this._open}>
         <div class="cover">
@@ -37377,7 +37395,7 @@ A("pg-plant-card", class extends O {
                   alt=""
                   loading="lazy"
                   decoding="async"
-                />` : S`<div class="placeholder">${k(_)}</div>`}
+                />` : S`<div class="placeholder">${j(_)}</div>`}
           ${e.status === "healthy" ? T : S`<span class="badge status status-${e.status}"
                   >${t(`status.${e.status}`)}</span
                 >`}
@@ -37388,9 +37406,9 @@ A("pg-plant-card", class extends O {
           <p class="meta">
             <span>${t(`category.${e.category}`)}</span>
             ${n ? S`<span>${n}</span>` : T}
-            ${r ? S`<span>${k("M3,5V21H9V19.5H7V18H9V16.5H5V15H9V13.5H7V12H9V10.5H5V9H9V5H10.5V9H12V7H13.5V9H15V5H16.5V9H18V7H19.5V9H21V3H5A2,2 0 0,0 3,5M6,7A1,1 0 0,1 5,6A1,1 0 0,1 6,5A1,1 0 0,1 7,6A1,1 0 0,1 6,7Z")}${r}</span>` : T}
+            ${r ? S`<span>${j("M3,5V21H9V19.5H7V18H9V16.5H5V15H9V13.5H7V12H9V10.5H5V9H9V5H10.5V9H12V7H13.5V9H15V5H16.5V9H18V7H19.5V9H21V3H5A2,2 0 0,0 3,5M6,7A1,1 0 0,1 5,6A1,1 0 0,1 6,5A1,1 0 0,1 7,6A1,1 0 0,1 6,7Z")}${r}</span>` : T}
             ${e.photo_count ? S`<span
-                    >${k(a)}${t(e.photo_count === 1 ? "plants.photos_one" : "plants.photos_other", { n: e.photo_count })}</span
+                    >${j(a)}${t(e.photo_count === 1 ? "plants.photos_one" : "plants.photos_other", { n: e.photo_count })}</span
                   >` : T}
           </p>
         </div>
@@ -37398,7 +37416,7 @@ A("pg-plant-card", class extends O {
     `;
 	}
 	static {
-		this.styles = [j, v`
+		this.styles = [N, v`
       :host {
         display: block;
       }
@@ -37511,7 +37529,7 @@ var Y = {
 	w: 1,
 	h: 1
 }, X = .05, Z = (e, t, n) => Math.min(n, Math.max(t, e));
-function ec(e, t, n) {
+function tc(e, t, n) {
 	return n % 180 ? {
 		width: t,
 		height: e
@@ -37520,7 +37538,7 @@ function ec(e, t, n) {
 		height: t
 	};
 }
-function tc(e) {
+function nc(e) {
 	let t = Z(e.w, X, 1), n = Z(e.h, X, 1);
 	return {
 		x: Z(e.x, 0, 1 - t),
@@ -37529,11 +37547,11 @@ function tc(e) {
 		h: n
 	};
 }
-function nc(e) {
+function rc(e) {
 	let t = .001;
 	return e.x < t && e.y < t && e.w > .999 && e.h > .999;
 }
-function rc(e) {
+function ic(e) {
 	return {
 		x: 1 - e.y - e.h,
 		y: e.x,
@@ -37541,19 +37559,19 @@ function rc(e) {
 		h: e.w
 	};
 }
-function ic(e, t, n) {
+function ac(e, t, n) {
 	return e * n / t;
 }
-function ac(e, t) {
+function oc(e, t) {
 	let n = Math.min(e.w, e.h * t), r = n / t;
-	return tc({
+	return nc({
 		x: e.x + (e.w - n) / 2,
 		y: e.y + (e.h - r) / 2,
 		w: n,
 		h: r
 	});
 }
-function oc(e, t, n, r, i = null) {
+function sc(e, t, n, r, i = null) {
 	if (t === "move") return {
 		...e,
 		x: Z(e.x + n, 0, 1 - e.w),
@@ -37579,36 +37597,36 @@ function oc(e, t, n, r, i = null) {
 		h: f
 	};
 }
-function sc(e, t, n) {
+function cc(e, t, n) {
 	let r = 2 * t - e - n;
 	if (r > 24) return Math.min(1, r / 120);
 	let i = Math.max(e, t, n), a = i ? (i - Math.min(e, t, n)) / i : 0;
 	return a > .6 && i > 140 && !(n > e && n >= t) ? .6 * a : 0;
 }
-var cc = .4, lc = .03, uc = .08;
-function dc(e, t) {
+var lc = .4, uc = .03, dc = .08;
+function fc(e, t) {
 	let n = (t) => e[t] ?? 0, r = 0, i = 0;
-	for (; i < e.length - 1 && r + n(i) < t * lc;) r += n(i), i++;
+	for (; i < e.length - 1 && r + n(i) < t * uc;) r += n(i), i++;
 	r = 0;
 	let a = e.length - 1;
-	for (; a > i && r + n(a) < t * lc;) r += n(a), a--;
+	for (; a > i && r + n(a) < t * uc;) r += n(a), a--;
 	return [i / e.length, (a + 1) / e.length];
 }
-function fc(e) {
+function pc(e) {
 	let { data: t, width: n, height: r } = e, i = new Float64Array(n), a = new Float64Array(r), o = 0, s = 0;
 	for (let e = 0; e < r; e++) {
 		let c = (e + .5) / r - .5;
 		for (let r = 0; r < n; r++) {
-			let l = (e * n + r) * 4, u = sc(t[l] ?? 0, t[l + 1] ?? 0, t[l + 2] ?? 0);
+			let l = (e * n + r) * 4, u = cc(t[l] ?? 0, t[l + 1] ?? 0, t[l + 2] ?? 0);
 			if (u <= 0) continue;
 			s++;
-			let d = (r + .5) / n - .5, f = u * Math.exp(-(d * d + c * c) / (2 * cc ** 2));
+			let d = (r + .5) / n - .5, f = u * Math.exp(-(d * d + c * c) / (2 * lc ** 2));
 			i[r] = (i[r] ?? 0) + f, a[e] = (a[e] ?? 0) + f, o += f;
 		}
 	}
 	if (s < .02 * n * r || o <= 0) return null;
-	let [c, l] = dc(i, o), [u, d] = dc(a, o), f = (l - c) * uc, p = (d - u) * uc, m = Math.max(0, c - f), ee = Math.max(0, u - p);
-	return tc({
+	let [c, l] = fc(i, o), [u, d] = fc(a, o), f = (l - c) * dc, p = (d - u) * dc, m = Math.max(0, c - f), ee = Math.max(0, u - p);
+	return nc({
 		x: m,
 		y: ee,
 		w: Math.min(1, l + f) - m,
@@ -37616,18 +37634,18 @@ function fc(e) {
 	});
 }
 // src/components/photo-crop.ts
-var pc = [
+var mc = [
 	"nw",
 	"ne",
 	"sw",
 	"se"
-], mc = [
+], hc = [
 	"n",
 	"e",
 	"s",
 	"w"
-], hc = 128, gc = .01;
-A("pg-photo-crop", class extends O {
+], gc = 128, _c = .01;
+M("pg-photo-crop", class extends A {
 	static {
 		this.properties = {
 			_photos: { state: !0 },
@@ -37658,7 +37676,7 @@ A("pg-photo-crop", class extends O {
 		if (!t) return;
 		this._index = e;
 		let n = t.edit;
-		this._rotate = n?.rotate ?? 0, this._box = n ? tc(n) : Y, this._size = n ? null : {
+		this._rotate = n?.rotate ?? 0, this._box = n ? nc(n) : Y, this._size = n ? null : {
 			width: t.width,
 			height: t.height
 		}, this._square = !1, this._suggestOnLoad = !n, this._note = "", this._error = "";
@@ -37676,10 +37694,10 @@ A("pg-photo-crop", class extends O {
 		if (e && !this._busy) {
 			this._busy = !0, this._error = "";
 			try {
-				let t = nc(this._box) ? null : this._box;
-				await _n(this.hass, e.id, t, this._rotate), this.fire("photos-changed"), this._next();
+				let t = rc(this._box) ? null : this._box;
+				await gn(this.hass, e.id, t, this._rotate), this.fire("photos-changed"), this._next();
 			} catch (e) {
-				this._error = D(e);
+				this._error = O(e);
 			} finally {
 				this._busy = !1;
 			}
@@ -37690,20 +37708,20 @@ A("pg-photo-crop", class extends O {
 			width: 1,
 			height: 1
 		};
-		return ec(e.width, e.height, this._rotate);
+		return tc(e.width, e.height, this._rotate);
 	}
 	get _squareRatio() {
 		let { width: e, height: t } = this._turned;
-		return ic(1, e, t);
+		return ac(1, e, t);
 	}
 	_turn() {
-		this._rotate = (this._rotate + 90) % 360, this._box = rc(this._box), this._note = "";
+		this._rotate = (this._rotate + 90) % 360, this._box = ic(this._box), this._note = "";
 	}
 	_setSquare(e) {
-		this._square = e, e && (this._box = ac(this._box, this._squareRatio));
+		this._square = e, e && (this._box = oc(this._box, this._squareRatio));
 	}
 	_whole() {
-		this._box = this._square ? ac(Y, this._squareRatio) : Y, this._note = "";
+		this._box = this._square ? oc(Y, this._squareRatio) : Y, this._note = "";
 	}
 	_asUploaded() {
 		this._rotate = 0, this._square = !1, this._box = Y, this._note = "";
@@ -37726,14 +37744,14 @@ A("pg-photo-crop", class extends O {
 	_suggestion(e) {
 		let t = e.naturalWidth, n = e.naturalHeight;
 		if (!t || !n) return null;
-		let r = hc / Math.max(t, n), i = Math.max(1, Math.round(t * r)), a = Math.max(1, Math.round(n * r)), o = ec(i, a, this._rotate), s = document.createElement("canvas");
+		let r = gc / Math.max(t, n), i = Math.max(1, Math.round(t * r)), a = Math.max(1, Math.round(n * r)), o = tc(i, a, this._rotate), s = document.createElement("canvas");
 		s.width = o.width, s.height = o.height;
 		let c = s.getContext("2d", { willReadFrequently: !0 });
 		if (!c) return null;
 		try {
 			c.translate(o.width / 2, o.height / 2), c.rotate(this._rotate * Math.PI / 180), c.drawImage(e, -i / 2, -a / 2, i, a);
-			let t = fc(c.getImageData(0, 0, o.width, o.height));
-			return t && this._square ? ac(t, this._squareRatio) : t;
+			let t = pc(c.getImageData(0, 0, o.width, o.height));
+			return t && this._square ? oc(t, this._squareRatio) : t;
 		} catch {
 			return null;
 		}
@@ -37757,7 +37775,7 @@ A("pg-photo-crop", class extends O {
 	}
 	_onMove(e) {
 		let t = this._drag;
-		t && e.pointerId === t.pointerId && (this._box = oc(t.box, t.handle, (e.clientX - t.x) / t.width, (e.clientY - t.y) / t.height, this._square ? this._squareRatio : null));
+		t && e.pointerId === t.pointerId && (this._box = sc(t.box, t.handle, (e.clientX - t.x) / t.width, (e.clientY - t.y) / t.height, this._square ? this._squareRatio : null));
 	}
 	_endDrag(e) {
 		this._drag?.pointerId === e.pointerId && (this._drag = void 0);
@@ -37765,14 +37783,14 @@ A("pg-photo-crop", class extends O {
 	_onKey(e) {
 		let t = {
 			ArrowLeft: [-.01, 0],
-			ArrowRight: [gc, 0],
+			ArrowRight: [_c, 0],
 			ArrowUp: [0, -.01],
-			ArrowDown: [0, gc]
+			ArrowDown: [0, _c]
 		}[e.key];
 		if (!t) return;
 		e.preventDefault();
 		let n = this._square ? this._squareRatio : null;
-		this._box = e.shiftKey ? oc(this._box, "se", t[0], t[1], n) : oc(this._box, "move", t[0], t[1]);
+		this._box = e.shiftKey ? sc(this._box, "se", t[0], t[1], n) : sc(this._box, "move", t[0], t[1]);
 	}
 	render() {
 		let { t: e } = this, t = this._photo, n = this._photos.length;
@@ -37807,16 +37825,16 @@ A("pg-photo-crop", class extends O {
                     </button>
                   </div>
                   <button class="button text" @click=${this._turn}>
-                    ${k("M16.89,15.5L18.31,16.89C19.21,15.73 19.76,14.39 19.93,13H17.91C17.77,13.87 17.43,14.72 16.89,15.5M13,17.9V19.92C14.39,19.75 15.74,19.21 16.9,18.31L15.46,16.87C14.71,17.41 13.87,17.76 13,17.9M19.93,11C19.76,9.61 19.21,8.27 18.31,7.11L16.89,8.53C17.43,9.28 17.77,10.13 17.91,11M15.55,5.55L11,1V4.07C7.06,4.56 4,7.92 4,12C4,16.08 7.05,19.44 11,19.93V17.91C8.16,17.43 6,14.97 6,12C6,9.03 8.16,6.57 11,6.09V10L15.55,5.55Z")} ${e("crop.rotate")}
+                    ${j("M16.89,15.5L18.31,16.89C19.21,15.73 19.76,14.39 19.93,13H17.91C17.77,13.87 17.43,14.72 16.89,15.5M13,17.9V19.92C14.39,19.75 15.74,19.21 16.9,18.31L15.46,16.87C14.71,17.41 13.87,17.76 13,17.9M19.93,11C19.76,9.61 19.21,8.27 18.31,7.11L16.89,8.53C17.43,9.28 17.77,10.13 17.91,11M15.55,5.55L11,1V4.07C7.06,4.56 4,7.92 4,12C4,16.08 7.05,19.44 11,19.93V17.91C8.16,17.43 6,14.97 6,12C6,9.03 8.16,6.57 11,6.09V10L15.55,5.55Z")} ${e("crop.rotate")}
                   </button>
                   <button class="button text" @click=${this._suggest}>
-                    ${k("M7.5,5.6L5,7L6.4,4.5L5,2L7.5,3.4L10,2L8.6,4.5L10,7L7.5,5.6M19.5,15.4L22,14L20.6,16.5L22,19L19.5,17.6L17,19L18.4,16.5L17,14L19.5,15.4M22,2L20.6,4.5L22,7L19.5,5.6L17,7L18.4,4.5L17,2L19.5,3.4L22,2M13.34,12.78L15.78,10.34L13.66,8.22L11.22,10.66L13.34,12.78M14.37,7.29L16.71,9.63C17.1,10 17.1,10.65 16.71,11.04L5.04,22.71C4.65,23.1 4,23.1 3.63,22.71L1.29,20.37C0.9,20 0.9,19.35 1.29,18.96L12.96,7.29C13.35,6.9 14,6.9 14.37,7.29Z")} ${e("crop.suggest")}
+                    ${j("M7.5,5.6L5,7L6.4,4.5L5,2L7.5,3.4L10,2L8.6,4.5L10,7L7.5,5.6M19.5,15.4L22,14L20.6,16.5L22,19L19.5,17.6L17,19L18.4,16.5L17,14L19.5,15.4M22,2L20.6,4.5L22,7L19.5,5.6L17,7L18.4,4.5L17,2L19.5,3.4L22,2M13.34,12.78L15.78,10.34L13.66,8.22L11.22,10.66L13.34,12.78M14.37,7.29L16.71,9.63C17.1,10 17.1,10.65 16.71,11.04L5.04,22.71C4.65,23.1 4,23.1 3.63,22.71L1.29,20.37C0.9,20 0.9,19.35 1.29,18.96L12.96,7.29C13.35,6.9 14,6.9 14.37,7.29Z")} ${e("crop.suggest")}
                   </button>
                   <button class="button text" @click=${this._whole}>
-                    ${k(f)} ${e("crop.full")}
+                    ${j(f)} ${e("crop.full")}
                   </button>
                   ${t.edit ? S`<button class="button text" @click=${this._asUploaded}>
-                          ${k("M13,3A9,9 0 0,0 4,12H1L4.89,15.89L4.96,16.03L9,12H6A7,7 0 0,1 13,5A7,7 0 0,1 20,12A7,7 0 0,1 13,19C11.07,19 9.32,18.21 8.06,16.94L6.64,18.36C8.27,20 10.5,21 13,21A9,9 0 0,0 22,12A9,9 0 0,0 13,3Z")} ${e("crop.as_uploaded")}
+                          ${j("M13,3A9,9 0 0,0 4,12H1L4.89,15.89L4.96,16.03L9,12H6A7,7 0 0,1 13,5A7,7 0 0,1 20,12A7,7 0 0,1 13,19C11.07,19 9.32,18.21 8.06,16.94L6.64,18.36C8.27,20 10.5,21 13,21A9,9 0 0,0 22,12A9,9 0 0,0 13,3Z")} ${e("crop.as_uploaded")}
                         </button>` : T}
                 </div>
                 ${this._note ? S`<p class="muted small" role="status">${this._note}</p>` : T}
@@ -37837,7 +37855,7 @@ A("pg-photo-crop", class extends O {
         <img src=${e.urls.source} alt="" @load=${this._onLoad} />
         <p class="muted">${this.t("panel.loading")}</p>
       </div>`;
-		let t = this._turned, n = t.width / t.height, r = this._box, i = (e) => `${(e * 100).toFixed(3)}%`, a = this._rotate % 180 != 0, o = a ? 1 / n : 1, s = a ? n : 1, c = this._square ? pc : [...pc, ...mc];
+		let t = this._turned, n = t.width / t.height, r = this._box, i = (e) => `${(e * 100).toFixed(3)}%`, a = this._rotate % 180 != 0, o = a ? 1 / n : 1, s = a ? n : 1, c = this._square ? mc : [...mc, ...hc];
 		return S`<div
       class="stage"
       style="--ratio:${n.toFixed(5)}"
@@ -37869,7 +37887,7 @@ A("pg-photo-crop", class extends O {
     </div>`;
 	}
 	static {
-		this.styles = [j, v`
+		this.styles = [N, v`
       dialog {
         width: min(720px, calc(100vw - 24px));
       }
@@ -38011,7 +38029,7 @@ A("pg-photo-crop", class extends O {
       }
     `];
 	}
-}), A("pg-plant-form", class extends O {
+}), M("pg-plant-form", class extends A {
 	static {
 		this.properties = {
 			_plant: { state: !0 },
@@ -38031,7 +38049,7 @@ A("pg-photo-crop", class extends O {
 		super(), this._reset();
 	}
 	_reset(e) {
-		this._plant = e, this._state = e ? Ks(e) : Gs(), this._files = [], this._height = "", this._width = "", this._busy = !1, this._progress = "", this._errors = [], this._created = void 0, this._gpsPosition = null, this._useGps = !0;
+		this._plant = e, this._state = e ? qs(e) : Ks(), this._files = [], this._height = "", this._width = "", this._busy = !1, this._progress = "", this._errors = [], this._created = void 0, this._gpsPosition = null, this._useGps = !0;
 	}
 	async _onFiles(e) {
 		this._files = [...e.target.files ?? []], this._gpsPosition = await Pa(this._files, this.origin);
@@ -38062,36 +38080,36 @@ A("pg-photo-crop", class extends O {
 			this._finish(this._created, !0);
 			return;
 		}
-		let t = Js(this._state);
+		let t = Ys(this._state);
 		if (!t.name) this._errors = [this.t("form.name_required")];
 		else {
 			this._busy = !0, this._errors = [];
 			try {
 				if (this._plant) {
-					let e = Xs(t, Zs(this._plant)), n = Object.keys(e).length ? await qt(this.hass, this._plant.id, e) : this._plant;
+					let e = Zs(t, Qs(this._plant)), n = Object.keys(e).length ? await Kt(this.hass, this._plant.id, e) : this._plant;
 					this._finish(n, !1);
 				} else await this._create(t);
 			} catch (e) {
-				this._errors = [D(e)];
+				this._errors = [O(e)];
 			} finally {
 				this._busy = !1, this._progress = "";
 			}
 		}
 	}
 	async _create(e) {
-		let t = await Kt(this.hass, {
-			...Xs(e, null),
+		let t = await Gt(this.hass, {
+			...Zs(e, null),
 			name: e.name,
 			...this._gpsPosition && this._useGps ? { position: this._gpsPosition } : {}
 		}), n = q(this._height), r = q(this._width), i = [];
 		if (n !== null || r !== null) try {
-			await yn(this.hass, t.id, {
-				measured_on: P(),
+			await vn(this.hass, t.id, {
+				measured_on: F(),
 				height_cm: n,
 				width_cm: r
 			});
 		} catch (e) {
-			i.push(D(e));
+			i.push(O(e));
 		}
 		let a = [];
 		if (this._files.length) {
@@ -38139,7 +38157,7 @@ A("pg-photo-crop", class extends O {
               @click=${this.close}
               aria-label=${e("common.close")}
             >
-              ${k(u)}
+              ${j(u)}
             </button>
           </div>
           <div class="dialog-body">
@@ -38177,27 +38195,27 @@ A("pg-photo-crop", class extends O {
               <div class="grid">
                 <label class="field"
                   ><span>${e("field.category")}</span>
-                  ${this._select("category", Ti, "category", !1)}</label
+                  ${this._select("category", wi, "category", !1)}</label
                 >
                 <label class="field"
                   ><span>${e("field.location_type")}</span>
-                  ${this._select("location_type", Ei, "location", !1)}</label
+                  ${this._select("location_type", Ti, "location", !1)}</label
                 >
                 <label class="field"
                   ><span>${e("field.light")}</span>
-                  ${this._select("light", Di, "light", !0)}</label
+                  ${this._select("light", Ei, "light", !0)}</label
                 >
                 <label class="field"
                   ><span>${e("field.water_need")}</span>
-                  ${this._select("water_need", Oi, "water", !0)}</label
+                  ${this._select("water_need", Di, "water", !0)}</label
                 >
                 <label class="field"
                   ><span>${e("field.soil_type")}</span>
-                  ${this._select("soil_type", ki, "soil", !0)}</label
+                  ${this._select("soil_type", Oi, "soil", !0)}</label
                 >
                 ${t ? S`<label class="field"
                         ><span>${e("field.status")}</span>
-                        ${this._select("status", Ai, "status", !1)}</label
+                        ${this._select("status", ki, "status", !1)}</label
                       >` : T}
               </div>
             </fieldset>
@@ -38299,7 +38317,7 @@ A("pg-photo-crop", class extends O {
         <label class="field wide files">
           <span>${e("form.photos")}</span>
           <span class="file-button button secondary">
-            ${k(te)} ${e("detail.add_photos")}
+            ${j(te)} ${e("detail.add_photos")}
             ${this._files.length ? S`<b>· ${e("form.photos_selected", { n: this._files.length })}</b>` : T}
           </span>
           <input
@@ -38343,7 +38361,7 @@ A("pg-photo-crop", class extends O {
     </fieldset>`;
 	}
 	static {
-		this.styles = [j, v`
+		this.styles = [N, v`
       dialog {
         width: min(720px, calc(100vw - 24px));
       }
@@ -38435,7 +38453,7 @@ var Q = {
 	bottom: 28,
 	left: 48
 };
-function _c(e, t = 4) {
+function vc(e, t = 4) {
 	if (e <= 0) return 1;
 	let n = e / t, r = 10 ** Math.floor(Math.log10(n));
 	for (let e of [
@@ -38446,8 +38464,8 @@ function _c(e, t = 4) {
 	]) if (n <= e * r) return e * r;
 	return 10 * r;
 }
-function vc(e, t, n) {
-	let r = [...e].sort((e, t) => e.measured_on.localeCompare(t.measured_on)), i = r.flatMap((e) => [e.height_cm ?? 0, e.width_cm ?? 0]), a = _c(Math.max(0, ...i)), o = a * 4, s = Math.max(1, t - Q.left - Q.right), c = Math.max(1, n - Q.top - Q.bottom), l = r.map((e) => N(e.measured_on).getTime()), u = l[0] ?? 0, d = (l[l.length - 1] ?? 0) - u, f = (e) => Q.left + (d === 0 ? s / 2 : (e - u) / d * s), p = (e) => Q.top + c - e / o * c, m = (e) => r.flatMap((t, n) => {
+function yc(e, t, n) {
+	let r = [...e].sort((e, t) => e.measured_on.localeCompare(t.measured_on)), i = r.flatMap((e) => [e.height_cm ?? 0, e.width_cm ?? 0]), a = vc(Math.max(0, ...i)), o = a * 4, s = Math.max(1, t - Q.left - Q.right), c = Math.max(1, n - Q.top - Q.bottom), l = r.map((e) => Ri(e.measured_on).getTime()), u = l[0] ?? 0, d = (l[l.length - 1] ?? 0) - u, f = (e) => Q.left + (d === 0 ? s / 2 : (e - u) / d * s), p = (e) => Q.top + c - e / o * c, m = (e) => r.flatMap((t, n) => {
 		let r = t[e];
 		return r === null ? [] : [{
 			x: f(l[n] ?? u),
@@ -38473,16 +38491,16 @@ function vc(e, t, n) {
 		last: r.length > 1 ? r[r.length - 1]?.measured_on ?? null : null
 	};
 }
-function yc(e, t, n) {
+function bc(e, t, n) {
 	if (e.length < 2) return "";
 	let r = e.map(([e]) => e), i = e.map(([, e]) => e), a = Math.min(...r), o = Math.max(...r), s = Math.min(...i), c = Math.max(...i), l = (e) => o === a ? t / 2 : (e - a) / (o - a) * t, u = (e) => c === s ? n / 2 : n - 2 - (e - s) / (c - s) * (n - 4);
 	return e.map(([e, t], n) => `${n ? "L" : "M"}${l(e).toFixed(1)},${u(t).toFixed(1)}`).join(" ");
 }
-function bc(e) {
+function xc(e) {
 	return e.map((e, t) => `${t ? "L" : "M"}${e.x.toFixed(1)},${e.y.toFixed(1)}`).join(" ");
 }
 // src/util/history.ts
-var xc = class extends EventTarget {
+var Sc = class extends EventTarget {
 	constructor(e = 100) {
 		super(), this._limit = e, this._done = [], this._undone = [], this._busy = !1;
 	}
@@ -38520,19 +38538,19 @@ var xc = class extends EventTarget {
 			this._busy = !1, this.dispatchEvent(new Event("change"));
 		}
 	}
-}, Sc = "0123456789ABCDEFGHJKMNPQRSTVWXYZ";
-function Cc(e = Date.now()) {
+}, Cc = "0123456789ABCDEFGHJKMNPQRSTVWXYZ";
+function wc(e = Date.now()) {
 	let t = "", n = e;
-	for (let e = 0; e < 10; e++) t = (Sc[n % 32] ?? "0") + t, n = Math.floor(n / 32);
+	for (let e = 0; e < 10; e++) t = (Cc[n % 32] ?? "0") + t, n = Math.floor(n / 32);
 	let r = /* @__PURE__ */ new Uint8Array(16);
 	crypto.getRandomValues(r);
 	let i = "";
-	for (let e of r) i += Sc[e % 32];
+	for (let e of r) i += Cc[e % 32];
 	return t + i;
 }
 // src/components/garden-walk.ts
-var wc = "plant-garden.walk-identify.v1";
-function Tc(e, t, n = 0) {
+var Tc = "plant-garden.walk-identify.v1";
+function Ec(e, t, n = 0) {
 	let r = new Set(t), i = 1, a = 0;
 	for (;;) {
 		let t = `${e} ${i}`;
@@ -38543,7 +38561,7 @@ function Tc(e, t, n = 0) {
 		i += 1;
 	}
 }
-A("pg-garden-walk", class extends O {
+M("pg-garden-walk", class extends A {
 	static {
 		this.properties = {
 			origin: { attribute: !1 },
@@ -38570,18 +38588,18 @@ A("pg-garden-walk", class extends O {
 	}
 	async _loadAi() {
 		try {
-			let e = await Dn(this.hass);
+			let e = await En(this.hass);
 			if (this._available = e.available, !e.available) {
 				this._identify = !1;
 				return;
 			}
 			try {
-				this._identify = localStorage.getItem(wc) === "true";
+				this._identify = localStorage.getItem(Tc) === "true";
 			} catch {
 				this._identify = !1;
 			}
-			let t = await jn(this.hass, 1);
-			this._estimate = t.cost === null ? "" : L(t.cost, t.currency, this.language);
+			let t = await An(this.hass, 1);
+			this._estimate = t.cost === null ? "" : R(t.cost, t.currency, this.language);
 		} catch {
 			this._available = !1, this._identify = !1;
 		}
@@ -38589,7 +38607,7 @@ A("pg-garden-walk", class extends O {
 	_setIdentify(e) {
 		this._identify = e;
 		try {
-			localStorage.setItem(wc, String(e));
+			localStorage.setItem(Tc, String(e));
 		} catch {}
 	}
 	_onFiles(e) {
@@ -38631,14 +38649,14 @@ A("pg-garden-walk", class extends O {
 		let n;
 		try {
 			let r = await ma(e.file), i = Na(r.gps, this.origin), a = this._items.flatMap((e) => e.plant ? [e.plant.name] : []);
-			n = await Kt(this.hass, {
-				name: Tc(this.t("walk.new_plant"), [...this.existingNames, ...a]),
+			n = await Gt(this.hass, {
+				name: Ec(this.t("walk.new_plant"), [...this.existingNames, ...a]),
 				...i ? { position: i } : {}
 			}), this._patch(t, {
 				plant: n,
 				placed: !!i
 			});
-			let o = await hn(this.hass, {
+			let o = await mn(this.hass, {
 				plantId: n.id,
 				file: r.blob,
 				filename: r.filename,
@@ -38650,7 +38668,7 @@ A("pg-garden-walk", class extends O {
 			}
 			this._patch(t, { step: "identifying" });
 			try {
-				let e = await On(this.hass, n.id, [{
+				let e = await Dn(this.hass, n.id, [{
 					photo_id: o.id,
 					organ: "auto"
 				}], !0), r = e.result?.candidates[0], i = e.named && r ? r.common_name ?? r.scientific_name : n.name;
@@ -38666,7 +38684,7 @@ A("pg-garden-walk", class extends O {
 			} catch (e) {
 				this._patch(t, {
 					step: "done",
-					error: D(e)
+					error: O(e)
 				});
 			}
 		} catch (e) {
@@ -38677,13 +38695,13 @@ A("pg-garden-walk", class extends O {
 		}
 	}
 	_openPlant(e, t) {
-		e.preventDefault(), t && !this._items.some((e) => !["done", "failed"].includes(e.step)) && (this.close(), M(J(t, this.prefix)));
+		e.preventDefault(), t && !this._items.some((e) => !["done", "failed"].includes(e.step)) && (this.close(), P(J(t, this.prefix)));
 	}
 	_status(t) {
 		let { t: n } = this;
-		return t.step === "failed" ? S`<span class="error-text">${k(e)} ${t.error}</span>` : t.step === "done" ? S`<span class="muted small">
+		return t.step === "failed" ? S`<span class="error-text">${j(e)} ${t.error}</span>` : t.step === "done" ? S`<span class="muted small">
       ${t.plant?.scientific_name ? S`<em>${t.plant.scientific_name}</em> · ` : T}
-      ${t.placed ? S`${k("M12 4C14.8 4 17 6.2 17 9C17 11.9 14.1 16.2 12 18.9C9.9 16.2 7 11.9 7 9C7 6.2 9.2 4 12 4M12 2C8.1 2 5 5.1 5 9C5 14.2 12 22 12 22S19 14.2 19 9C19 5.1 15.9 2 12 2M11.3 14L16.2 9L14.8 7.6L11.3 11.2L9.7 9.6L8.3 11L11.3 14Z")} ${n("walk.placed")}` : n("walk.not_placed")}
+      ${t.placed ? S`${j("M12 4C14.8 4 17 6.2 17 9C17 11.9 14.1 16.2 12 18.9C9.9 16.2 7 11.9 7 9C7 6.2 9.2 4 12 4M12 2C8.1 2 5 5.1 5 9C5 14.2 12 22 12 22S19 14.2 19 9C19 5.1 15.9 2 12 2M11.3 14L16.2 9L14.8 7.6L11.3 11.2L9.7 9.6L8.3 11L11.3 14Z")} ${n("walk.placed")}` : n("walk.not_placed")}
       ${t.error ? S`<br /><span class="error-text">${t.error}</span>` : T}
       ${this._identify && !t.named && !t.error ? S`<br />${n("walk.unsure")}` : T}
     </span>` : S`<span class="muted">${n(`walk.${t.step}`)}</span>`;
@@ -38709,11 +38727,11 @@ A("pg-garden-walk", class extends O {
               </label>` : S`<p class="muted small">${e("walk.no_ai")}</p>`}
         <div class="pick">
           <label class="button">
-            ${k(a)} ${e("walk.take_photo")}
+            ${j(a)} ${e("walk.take_photo")}
             <input type="file" accept="image/*" capture="environment" @change=${this._onFiles} />
           </label>
           <label class="button secondary">
-            ${k("M21,17H7V3H21M21,1H7A2,2 0 0,0 5,3V17A2,2 0 0,0 7,19H21A2,2 0 0,0 23,17V3A2,2 0 0,0 21,1M3,5H1V21A2,2 0 0,0 3,23H19V21H3M15.96,10.29L13.21,13.83L11.25,11.47L8.5,15H19.5L15.96,10.29Z")} ${e("walk.choose_photos")}
+            ${j("M21,17H7V3H21M21,1H7A2,2 0 0,0 5,3V17A2,2 0 0,0 7,19H21A2,2 0 0,0 23,17V3A2,2 0 0,0 21,1M3,5H1V21A2,2 0 0,0 3,23H19V21H3M15.96,10.29L13.21,13.83L11.25,11.47L8.5,15H19.5L15.96,10.29Z")} ${e("walk.choose_photos")}
             <input
               type="file"
               accept="image/*"
@@ -38730,7 +38748,7 @@ A("pg-garden-walk", class extends O {
                                 href=${J(e.plant, this.prefix)}
                                 @click=${(t) => this._openPlant(t, e.plant)}
                               >
-                                ${e.step === "done" ? k(c) : T}
+                                ${e.step === "done" ? j(c) : T}
                                 <strong>${e.plant.name}</strong>
                               </a>` : S`<strong>${e.file.name}</strong>`}
                         ${this._status(e)}
@@ -38749,7 +38767,7 @@ A("pg-garden-walk", class extends O {
     </dialog>`;
 	}
 	static {
-		this.styles = [j, v`
+		this.styles = [N, v`
       dialog {
         width: min(520px, calc(100vw - 24px));
       }
@@ -38815,7 +38833,7 @@ A("pg-garden-walk", class extends O {
 	}
 });
 // src/components/hero.ts
-var Ec = S`
+var Dc = S`
   <svg viewBox="0 0 800 220" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
     <defs>
       <linearGradient id="pg-sky" x1="0" y1="0" x2="0" y2="1">
@@ -38843,7 +38861,7 @@ var Ec = S`
       <path d="M356 112 c 0 0 -6 8 -6 12 a 6 6 0 0 0 12 0 c 0 -4 -6 -12 -6 -12 z" />
     </g>
   </svg>
-`, Dc = v`
+`, Oc = v`
   .hero .sky-top {
     stop-color: var(--pg-sky-top);
   }
@@ -38875,7 +38893,7 @@ var Ec = S`
     fill: var(--pg-water);
     opacity: 0.7;
   }
-`, Oc = [
+`, kc = [
 	[/rasen|wiese|lawn|grass?plot/, "lawn"],
 	[/hecke|hedge/, "hedge"],
 	[/bonsai|kübel|kuebel|topf|potted/, "potted"],
@@ -38888,15 +38906,15 @@ var Ec = S`
 	[/efeu|clematis|kletter|wein|climber|ivy/, "climber"],
 	[/gras/, "grass"]
 ];
-function kc(e) {
-	let t = e.toLocaleLowerCase();
-	return Oc.find(([e]) => e.test(t))?.[1] ?? "other";
-}
 function Ac(e) {
+	let t = e.toLocaleLowerCase();
+	return kc.find(([e]) => e.test(t))?.[1] ?? "other";
+}
+function jc(e) {
 	if (e === "lawn") return "lawn";
 	if (e === "potted") return "pot";
 }
-A("pg-todo-import", class extends O {
+M("pg-todo-import", class extends A {
 	static {
 		this.properties = {
 			existingNames: { attribute: !1 },
@@ -38924,18 +38942,18 @@ A("pg-todo-import", class extends O {
 	async _load() {
 		this._busy = !0, this._error = "";
 		try {
-			let e = await cn(this.hass, this._entityId), t = new Set(this.existingNames.map((e) => e.trim().toLocaleLowerCase()));
+			let e = await sn(this.hass, this._entityId), t = new Set(this.existingNames.map((e) => e.trim().toLocaleLowerCase()));
 			this._rows = e.filter((e) => e.summary.trim()).map((e) => {
 				let n = t.has(e.summary.trim().toLocaleLowerCase());
 				return {
 					item: e,
 					exists: n,
 					selected: !n,
-					category: kc(e.summary)
+					category: Ac(e.summary)
 				};
 			});
 		} catch (e) {
-			this._rows = [], this._error = D(e);
+			this._rows = [], this._error = O(e);
 		} finally {
 			this._busy = !1;
 		}
@@ -38950,8 +38968,8 @@ A("pg-todo-import", class extends O {
 					current: t + 1,
 					total: e.length
 				});
-				let r = Ac(n.category);
-				await Kt(this.hass, {
+				let r = jc(n.category);
+				await Gt(this.hass, {
 					name: n.item.summary.trim().slice(0, 100),
 					category: n.category,
 					...r ? { location_type: r } : {},
@@ -38960,7 +38978,7 @@ A("pg-todo-import", class extends O {
 			}
 			this.close(), this.fire("imported", { count: t });
 		} catch (e) {
-			this._error = D(e);
+			this._error = O(e);
 		} finally {
 			this._busy = !1, this._progress = "";
 		}
@@ -38971,7 +38989,7 @@ A("pg-todo-import", class extends O {
       <div class="dialog-header">
         <h2 id="title">${e("import.title")}</h2>
         <button class="icon-button" @click=${this.close} aria-label=${e("common.close")}>
-          ${k(u)}
+          ${j(u)}
         </button>
       </div>
       <div class="dialog-body">
@@ -38983,7 +39001,7 @@ A("pg-todo-import", class extends O {
 		}}
                 >
                   ${t.map((e) => S`<option value=${e} ?selected=${e === this._entityId}>
-                        ${B(this.hass.states[e], e)}
+                        ${V(this.hass.states[e], e)}
                       </option>`)}
                 </select>
               </label>` : S`<p class="muted">${e("import.no_lists")}</p>`}
@@ -39017,7 +39035,7 @@ A("pg-todo-import", class extends O {
     </dialog>`;
 	}
 	static {
-		this.styles = [j, v`
+		this.styles = [N, v`
       dialog {
         width: min(520px, calc(100vw - 24px));
       }
@@ -39057,7 +39075,7 @@ A("pg-todo-import", class extends O {
 	}
 });
 // src/views/plants-view.ts
-function jc(e, t) {
+function Mc(e, t) {
 	let n = t.trim().toLocaleLowerCase();
 	return !n || [
 		e.name,
@@ -39067,7 +39085,7 @@ function jc(e, t) {
 		...e.tags
 	].filter((e) => !!e).some((e) => e.toLocaleLowerCase().includes(n));
 }
-A("pg-plants-view", class extends O {
+M("pg-plants-view", class extends A {
 	static {
 		this.properties = {
 			store: { attribute: !1 },
@@ -39096,15 +39114,15 @@ A("pg-plants-view", class extends O {
 		this.renderRoot.querySelector("pg-todo-import")?.open();
 	}
 	_onSaved(e) {
-		this.store.refresh(), e.detail.created && M(J(e.detail.plant, this.prefix));
+		this.store.refresh(), e.detail.created && P(J(e.detail.plant, this.prefix));
 	}
 	render() {
-		let { t: e } = this, t = this.store.plants, n = Ai.filter((e) => t.some((t) => t.status === e)), r = t.filter((e) => (this._status === "all" || e.status === this._status) && jc(e, this._query));
+		let { t: e } = this, t = this.store.plants, n = ki.filter((e) => t.some((t) => t.status === e)), r = t.filter((e) => (this._status === "all" || e.status === this._status) && Mc(e, this._query));
 		return S`
       ${t.length ? S`
               <div class="filters">
                 <label class="search">
-                  ${k(re)}
+                  ${j(re)}
                   <span class="sr-only">${e("plants.search")}</span>
                   <input
                     type="search"
@@ -39130,10 +39148,10 @@ A("pg-plants-view", class extends O {
                             </button>`)}
                       </div>` : T}
                 <button class="button text walk" @click=${this._openWalk}>
-                  ${k(o)} ${e("walk.title")}
+                  ${j(o)} ${e("walk.title")}
                 </button>
                 <button class="button text import" @click=${this._openImport}>
-                  ${k(se)} ${e("import.open")}
+                  ${j(se)} ${e("import.open")}
                 </button>
               </div>
               ${r.length ? S`<div class="grid">
@@ -39145,26 +39163,26 @@ A("pg-plants-view", class extends O {
                     </div>` : S`<p class="muted empty-search">${e("plants.no_results")}</p>`}
             ` : S`
               <section class="card hero welcome">
-                ${Ec}
+                ${Dc}
                 <div class="welcome-text">
                   <h2>${e("plants.empty_title", { garden: this.gardenName })}</h2>
                   <p class="muted">${e("plants.empty_body")}</p>
                   <div class="welcome-actions">
                     <button class="button" @click=${this._openForm}>
-                      ${k(g)} ${e("plants.add")}
+                      ${j(g)} ${e("plants.add")}
                     </button>
                     <button class="button secondary" @click=${this._openWalk}>
-                      ${k(o)} ${e("walk.title")}
+                      ${j(o)} ${e("walk.title")}
                     </button>
                     <button class="button secondary" @click=${this._openImport}>
-                      ${k(se)} ${e("import.open")}
+                      ${j(se)} ${e("import.open")}
                     </button>
                   </div>
                 </div>
               </section>
             `}
       ${t.length ? S`<button class="button fab" @click=${this._openForm} aria-label=${e("plants.add")}>
-              ${k(g)} <span>${e("plants.add")}</span>
+              ${j(g)} <span>${e("plants.add")}</span>
             </button>` : T}
       <pg-plant-form
         .hass=${this.hass}
@@ -39187,8 +39205,8 @@ A("pg-plants-view", class extends O {
 	}
 	static {
 		this.styles = [
-			j,
-			Dc,
+			N,
+			Oc,
 			v`
       :host {
         display: block;
@@ -39291,27 +39309,27 @@ A("pg-plants-view", class extends O {
 	}
 });
 // src/views/garden-view.ts
-var Mc = "plant-garden.viewport.v1", Nc = "plant-garden.zones.v1", Pc = /* @__PURE__ */ new Set(), Fc = {}, Ic = {}, Lc = [
+var Nc = "plant-garden.viewport.v1", Pc = "plant-garden.zones.v1", Fc = /* @__PURE__ */ new Set(), Ic = {}, Lc = {}, Rc = [
 	"rect",
 	"circle",
 	"polygon",
 	"freehand"
 ];
-function Rc(e) {
+function zc(e) {
 	return e === "hedge" ? "hedge" : e === "lawn" ? "lawn" : "bed";
 }
-var zc = "plant-garden.layer.v1", Bc = "plant-garden.grey-background.v1", Vc = [
+var Bc = "plant-garden.layer.v1", Vc = "plant-garden.grey-background.v1", Hc = [
 	"plan",
 	"deficit",
 	"coverage",
 	"sun"
-], Hc = 400, Uc = {
+], Uc = 400, Wc = {
 	house: 6,
 	greenhouse: 2.5,
 	roof: 2.5,
 	hedge: 1.8
 };
-function Wc(e) {
+function Gc(e) {
 	return {
 		entity_id: null,
 		timer_entity_id: null,
@@ -39326,28 +39344,28 @@ function Wc(e) {
 		exclude: []
 	};
 }
-function Gc(e, t) {
+function Kc(e, t) {
 	let n = Number(e.replace(",", ".").trim());
 	return e.trim() !== "" && n > 0 && n <= t ? n : null;
 }
-var Kc = {
-	entity_id: Pi,
+var qc = {
+	entity_id: Ni,
 	timer_entity_id: ["timer"],
 	meter_entity_id: ["sensor"]
-}, qc = "plant-garden.snap.v1", Jc = [
+}, Jc = "plant-garden.snap.v1", Yc = [
 	0,
 	.1,
 	.25,
 	.5,
 	1
-], Yc = ka, Xc = class extends Error {};
-function Zc(...e) {
-	if (!e.every(Do)) throw new Xc("out of plan");
+], Xc = ka, Zc = class extends Error {};
+function Qc(...e) {
+	if (!e.every(Oo)) throw new Zc("out of plan");
 }
-function Qc(e) {
+function $c(e) {
 	return typeof e == "object" && e && "code" in e ? String(e.code) : void 0;
 }
-var $c = {
+var el = {
 	boundary: -10,
 	lawn: -6,
 	terrace: -5,
@@ -39362,7 +39380,7 @@ var $c = {
 	roof: 6,
 	zone: 7
 };
-function el(e, t) {
+function tl(e, t) {
 	try {
 		let n = localStorage.getItem(e), r = n ? JSON.parse(n) : null;
 		return t(r) ? r : null;
@@ -39370,13 +39388,13 @@ function el(e, t) {
 		return null;
 	}
 }
-function tl(e, t) {
+function nl(e, t) {
 	try {
 		localStorage.setItem(e, JSON.stringify(t));
 	} catch {}
 }
-var nl = (e) => typeof e == "number" && Jc.includes(e);
-function rl(e, t, n, r) {
+var rl = (e) => typeof e == "number" && Yc.includes(e);
+function il(e, t, n, r) {
 	let i = r / H(t, n);
 	return {
 		...e,
@@ -39385,7 +39403,7 @@ function rl(e, t, n, r) {
 		width_m: e.width_m * i
 	};
 }
-A("pg-garden-view", class extends O {
+M("pg-garden-view", class extends A {
 	static {
 		this.properties = {
 			store: { attribute: !1 },
@@ -39414,7 +39432,7 @@ A("pg-garden-view", class extends O {
 		};
 	}
 	constructor() {
-		super(), this._history = new xc(), this._fitted = !1, this._sunRequest = 0, this._focused = null, this._states = {}, this._highlightMemo = null, this._onStoreChange = () => {
+		super(), this._history = new Sc(), this._fitted = !1, this._sunRequest = 0, this._focused = null, this._states = {}, this._highlightMemo = null, this._onStoreChange = () => {
 			this.requestUpdate(), this._initViewport(), this._layer === "sun" && this._scheduleSun();
 		}, this._onHistoryChange = () => this._historyTick += 1, this._onKeyDown = (e) => {
 			let t = e.composedPath()[0];
@@ -39444,7 +39462,7 @@ A("pg-garden-view", class extends O {
 			}
 			let n = this._canvas, r = n?.getBoundingClientRect();
 			if (n && r && e.clientX >= r.left && e.clientX <= r.right && e.clientY >= r.top && e.clientY <= r.bottom) {
-				let r = Lo(n.planPoint(e.clientX, e.clientY), this._snap);
+				let r = Ro(n.planPoint(e.clientX, e.clientY), this._snap);
 				this._onPlace(new CustomEvent("place", { detail: {
 					armed: {
 						kind: "plant",
@@ -39453,7 +39471,7 @@ A("pg-garden-view", class extends O {
 					at: r
 				} }));
 			}
-		}, this._onTrayPointerCancel = () => this._endTrayDrag(), this.prefix = "/plant-garden", this.focusPlantId = null, this._mode = "view", this._tool = "select", this._newKind = "bed", this._areaFor = null, this._snap = el(qc, nl) ?? .25, this._selection = null, this._hover = null, this._armed = null, this._query = "", this._error = "", this._drag = null, this._historyTick = 0, this._markerHistory = null, this._farM = 0, this._showZones = el(Nc, (e) => typeof e == "boolean") ?? !0, this._zonePick = null, this._layer = el(zc, (e) => Vc.includes(e)) ?? "plan", this._greyBackground = el(Bc, (e) => typeof e == "boolean") ?? !1, this._sunMonth = (/* @__PURE__ */ new Date()).getMonth() + 1, this._sunMap = null;
+		}, this._onTrayPointerCancel = () => this._endTrayDrag(), this.prefix = "/plant-garden", this.focusPlantId = null, this._mode = "view", this._tool = "select", this._newKind = "bed", this._areaFor = null, this._snap = tl(Jc, rl) ?? .25, this._selection = null, this._hover = null, this._armed = null, this._query = "", this._error = "", this._drag = null, this._historyTick = 0, this._markerHistory = null, this._farM = 0, this._showZones = tl(Pc, (e) => typeof e == "boolean") ?? !0, this._zonePick = null, this._layer = tl(Bc, (e) => Hc.includes(e)) ?? "plan", this._greyBackground = tl(Vc, (e) => typeof e == "boolean") ?? !1, this._sunMonth = (/* @__PURE__ */ new Date()).getMonth() + 1, this._sunMap = null;
 	}
 	connectedCallback() {
 		super.connectedCallback(), this.store?.addEventListener("change", this._onStoreChange), this._history.addEventListener("change", this._onHistoryChange), this.addEventListener("keydown", this._onKeyDown);
@@ -39462,19 +39480,19 @@ A("pg-garden-view", class extends O {
 		super.disconnectedCallback(), this.store?.removeEventListener("change", this._onStoreChange), this._history.removeEventListener("change", this._onHistoryChange), this.removeEventListener("keydown", this._onKeyDown), this._endTrayDrag(), clearTimeout(this._errorTimer);
 	}
 	firstUpdated() {
-		let e = el(Mc, Es);
+		let e = tl(Nc, Ds);
 		e && this._canvas && (this._canvas.viewport = e, this._fitted = !0, this._trackDistance(e)), this._initViewport();
 	}
 	updated(e) {
 		e.has("focusPlantId") && this._focusPlant(), e.has("_selection") && this._loadMarkerHistory(), (e.has("_layer") || e.has("_sunMonth")) && this._layer === "sun" && this._scheduleSun(0);
 	}
-	_scheduleSun(e = Hc) {
+	_scheduleSun(e = Uc) {
 		clearTimeout(this._sunTimer), this._sunTimer = setTimeout(() => void this._loadSun(), e);
 	}
 	async _loadSun() {
 		let e = ++this._sunRequest;
 		try {
-			let t = await Qt(this.hass, this._sunMonth);
+			let t = await Zt(this.hass, this._sunMonth);
 			e === this._sunRequest && (this._sunMap = t);
 		} catch (t) {
 			e === this._sunRequest && this._showError(t);
@@ -39513,7 +39531,7 @@ A("pg-garden-view", class extends O {
 	}
 	_highlight() {
 		let e = this._selection, t = e?.type === "shape" ? this.store?.getShape(e.id) : void 0;
-		if (t?.kind !== "zone") return Pc;
+		if (t?.kind !== "zone") return Fc;
 		let n = this._highlightMemo;
 		if (n?.zone !== t || n.plants !== this._plants || n.shapes !== this._shapes) {
 			let e = new Set(this._coverage(t).keys());
@@ -39527,7 +39545,7 @@ A("pg-garden-view", class extends O {
 		return n.set;
 	}
 	_coverage(e) {
-		return ts(e, $o(this._plants, this._shapes));
+		return ns(e, es(this._plants, this._shapes));
 	}
 	_initViewport() {
 		!this._fitted && this.store?.loaded && this._canvas && (this._fitted = !0, this.updateComplete.then(() => this._canvas?.fit()));
@@ -39549,7 +39567,7 @@ A("pg-garden-view", class extends O {
 		}
 		let t = this.store.getMarker(e.id);
 		if (t) try {
-			let n = await ln(this.hass, t.entity_id);
+			let n = await cn(this.hass, t.entity_id);
 			this._selection?.id === e.id && (this._markerHistory = {
 				entityId: t.entity_id,
 				points: n
@@ -39569,15 +39587,15 @@ A("pg-garden-view", class extends O {
 		}
 	}
 	_showError(e) {
-		let t = $s(To, this.language);
-		this._error = e instanceof Xc ? this.t("plan.too_far", { extent: t }) : Qc(e) === "out_of_range" ? this.t("origin.too_far", { extent: t }) : this.t("plan.save_failed", { message: D(e) }), clearTimeout(this._errorTimer), this._errorTimer = setTimeout(() => this._error = "", 8e3);
+		let t = ec(Eo, this.language);
+		this._error = e instanceof Zc ? this.t("plan.too_far", { extent: t }) : $c(e) === "out_of_range" ? this.t("origin.too_far", { extent: t }) : this.t("plan.save_failed", { message: O(e) }), clearTimeout(this._errorTimer), this._errorTimer = setTimeout(() => this._error = "", 8e3);
 	}
 	async _setPosition(e, t) {
-		t && Zc(t);
+		t && Qc(t);
 		let n = this.store.getPlant(e)?.position ?? null;
 		this.store.patchPlant(e, { position: t });
 		try {
-			await Xt(this.hass, [{
+			await Yt(this.hass, [{
 				plant_id: e,
 				position: t
 			}]);
@@ -39589,17 +39607,17 @@ A("pg-garden-view", class extends O {
 		let n = this.store.getPlant(e)?.crown_diameter_m ?? null;
 		this.store.patchPlant(e, { crown_diameter_m: t });
 		try {
-			await qt(this.hass, e, { crown_diameter_m: t });
+			await Kt(this.hass, e, { crown_diameter_m: t });
 		} catch (t) {
 			throw this.store.patchPlant(e, { crown_diameter_m: n }), t;
 		}
 	}
 	async _putShape(e) {
-		Zc(...Eo(e.geometry));
+		Qc(...Do(e.geometry));
 		let t = this.store.getShape(e.id);
 		this.store.putShape(e);
 		try {
-			await en(this.hass, e);
+			await $t(this.hass, e);
 		} catch (n) {
 			throw t ? this.store.putShape(t) : this.store.removeShape(e.id), n;
 		}
@@ -39607,17 +39625,17 @@ A("pg-garden-view", class extends O {
 	async _removeShape(e) {
 		this.store.removeShape(e.id);
 		try {
-			await tn(this.hass, e.id);
+			await en(this.hass, e.id);
 		} catch (t) {
 			throw this.store.putShape(e), t;
 		}
 	}
 	async _putMarker(e) {
-		Zc(e);
+		Qc(e);
 		let t = this.store.getMarker(e.id);
 		this.store.putMarker(e);
 		try {
-			await on(this.hass, e);
+			await an(this.hass, e);
 		} catch (n) {
 			throw t ? this.store.putMarker(t) : this.store.removeMarker(e.id), n;
 		}
@@ -39625,17 +39643,17 @@ A("pg-garden-view", class extends O {
 	async _removeMarker(e) {
 		this.store.removeMarker(e.id);
 		try {
-			await sn(this.hass, e.id);
+			await on(this.hass, e.id);
 		} catch (t) {
 			throw this.store.putMarker(e), t;
 		}
 	}
 	async _applyBackground(e) {
-		e?.type === "image" && Zc(e);
+		e?.type === "image" && Qc(e);
 		let t = this._background;
 		this.store.setBackground(e);
 		try {
-			let t = await nn(this.hass, e);
+			let t = await tn(this.hass, e);
 			this.store.setBackground(t.background);
 		} catch (e) {
 			throw this.store.setBackground(t), e;
@@ -39671,7 +39689,7 @@ A("pg-garden-view", class extends O {
 		});
 	}
 	async _applyOrigin(e, t, n) {
-		let r = await rn(this.hass, t.latitude, t.longitude, n);
+		let r = await nn(this.hass, t.latitude, t.longitude, n);
 		await this.store.applyLayout(r);
 		let i = this._canvas;
 		if (!i) return;
@@ -39679,7 +39697,7 @@ A("pg-garden-view", class extends O {
 			x: a.cx,
 			y: a.cy
 		});
-		i.centerOn(Do(o) ? o : {
+		i.centerOn(Oo(o) ? o : {
 			x: 0,
 			y: 0
 		}, a.width);
@@ -39703,18 +39721,18 @@ A("pg-garden-view", class extends O {
 		});
 	}
 	_onCreateShape(e) {
-		let t = Os.includes(this._tool) ? "zone" : this._newKind, n = {
-			id: Cc(),
+		let t = ks.includes(this._tool) ? "zone" : this._newKind, n = {
+			id: wc(),
 			kind: t,
 			geometry: e.detail.geometry,
 			label: null,
 			plant_id: t === "zone" ? null : this._areaFor,
 			soil_type: null,
 			locked: !1,
-			z: $c[t],
-			irrigation: t === "zone" ? Wc(e.detail.geometry) : null
+			z: el[t],
+			irrigation: t === "zone" ? Gc(e.detail.geometry) : null
 		};
-		Os.includes(this._tool) && (this._newKind = "bed"), this._tool = "select", this._areaFor = null, this._selection = {
+		ks.includes(this._tool) && (this._newKind = "bed"), this._tool = "select", this._areaFor = null, this._selection = {
 			type: "shape",
 			id: n.id
 		}, this._execute({
@@ -39756,8 +39774,8 @@ A("pg-garden-view", class extends O {
 	async _onCalibrate(e) {
 		let t = this._background;
 		if (t?.type !== "image") return;
-		let { a: n, b: r } = e.detail, i = await this.renderRoot.querySelector("pg-number-dialog")?.ask(this.t("plan.calibrate_title"), this.t("plan.calibrate_label"), this.t("plan.calibrate_measured", { length: I(H(n, r), this.language, 2) }));
-		i && (this._tool = "select", this._changeBackground(rl(t, n, r, i)));
+		let { a: n, b: r } = e.detail, i = await this.renderRoot.querySelector("pg-number-dialog")?.ask(this.t("plan.calibrate_title"), this.t("plan.calibrate_label"), this.t("plan.calibrate_measured", { length: L(H(n, r), this.language, 2) }));
+		i && (this._tool = "select", this._changeBackground(il(t, n, r, i)));
 	}
 	_onPlace(e) {
 		let { armed: t, at: n } = e.detail;
@@ -39767,7 +39785,7 @@ A("pg-garden-view", class extends O {
 		}
 		if (t.kind === "marker") {
 			let e = {
-				id: Cc(),
+				id: wc(),
 				entity_id: t.entityId,
 				x: n.x,
 				y: n.y,
@@ -39791,14 +39809,14 @@ A("pg-garden-view", class extends O {
 	}
 	_onSketchShapes(e) {
 		let t = e.detail.shapes.map((e) => ({
-			id: Cc(),
+			id: wc(),
 			kind: e.kind,
 			geometry: e.geometry,
 			label: e.label,
 			plant_id: null,
 			soil_type: null,
 			locked: !1,
-			z: $c[e.kind],
+			z: el[e.kind],
 			irrigation: null
 		}));
 		this._execute({
@@ -39840,32 +39858,32 @@ A("pg-garden-view", class extends O {
 		this._armed = null, this._selection = null, this._hover = null;
 	}
 	_onViewport(e) {
-		tl(Mc, e.detail.viewport), this._trackDistance(e.detail.viewport);
+		nl(Nc, e.detail.viewport), this._trackDistance(e.detail.viewport);
 	}
 	_trackDistance(e) {
 		let t = Math.hypot(e.cx, e.cy);
-		this._farM = t > Yc ? Math.round(t / 100) * 100 : 0;
+		this._farM = t > Xc ? Math.round(t / 100) * 100 : 0;
 	}
 	_setMode(e) {
 		this._mode = e, this._tool = "select", this._areaFor = null, this._armed = null, this._hover = null, this._selection = null;
 	}
 	_setTool(e) {
-		this._tool = e, this._armed = null, Lc.includes(e) || (this._areaFor = null), Os.includes(e) && (this._selection = null, this._showZonesLayer());
+		this._tool = e, this._armed = null, Rc.includes(e) || (this._areaFor = null), ks.includes(e) && (this._selection = null, this._showZonesLayer());
 	}
 	get _drawingZone() {
-		return Lc.includes(this._tool) && this._newKind === "zone";
+		return Rc.includes(this._tool) && this._newKind === "zone";
 	}
 	_drawZone() {
-		this._newKind = "zone", this._areaFor = null, this._armed = null, this._selection = null, Lc.includes(this._tool) || (this._tool = "rect"), this._showZonesLayer();
+		this._newKind = "zone", this._areaFor = null, this._armed = null, this._selection = null, Rc.includes(this._tool) || (this._tool = "rect"), this._showZonesLayer();
 	}
 	_showZonesLayer() {
-		this._showZones || (this._showZones = !0, tl(Nc, !0));
+		this._showZones || (this._showZones = !0, nl(Pc, !0));
 	}
 	_drawAreaFor(e) {
-		this._areaFor = e.id, this._newKind = Rc(e.category), this._tool = "freehand", this._armed = null, this._selection = null;
+		this._areaFor = e.id, this._newKind = zc(e.category), this._tool = "freehand", this._armed = null, this._selection = null;
 	}
 	_setSnap(e) {
-		this._snap = Number(e.target.value), tl(qc, this._snap);
+		this._snap = Number(e.target.value), nl(Jc, this._snap);
 	}
 	_openBackground() {
 		this.renderRoot.querySelector("pg-background-dialog")?.open(this._canvas?.viewport ?? {
@@ -39955,8 +39973,8 @@ A("pg-garden-view", class extends O {
             .armed=${this._armed}
             .highlight=${this._highlight()}
             .showZones=${this._showZones}
-            .water=${this.store?.water?.plants ?? Fc}
-            .care=${this.store?.care?.plants ?? Ic}
+            .water=${this.store?.water?.plants ?? Ic}
+            .care=${this.store?.care?.plants ?? Lc}
             .layer=${this._layer}
             .greyBackground=${this._greyBackground}
             .sunMap=${this._sunMap}
@@ -40009,7 +40027,7 @@ A("pg-garden-view", class extends O {
       <pg-entity-picker
         class="zone-picker"
         .hass=${this.hass}
-        .domains=${this._zonePick ? [...Kc[this._zonePick]] : void 0}
+        .domains=${this._zonePick ? [...qc[this._zonePick]] : void 0}
         .heading=${this._zonePick ? this.t(`zone.${this._zonePick}`) : ""}
         @entity-picked=${this._onZoneEntityPicked}
       ></pg-entity-picker>
@@ -40037,7 +40055,7 @@ A("pg-garden-view", class extends O {
       aria-label=${this.t(n)}
       title=${this.t(n)}
     >
-      ${k(t)}
+      ${j(t)}
     </button>`;
 	}
 	_renderToolbar() {
@@ -40050,7 +40068,7 @@ A("pg-garden-view", class extends O {
           @click=${() => this._setMode("view")}
           title=${e("plan.mode_view")}
         >
-          ${k("M12,9A3,3 0 0,1 15,12A3,3 0 0,1 12,15A3,3 0 0,1 9,12A3,3 0 0,1 12,9M12,4.5C17,4.5 21.27,7.61 23,12C21.27,16.39 17,19.5 12,19.5C7,19.5 2.73,16.39 1,12C2.73,7.61 7,4.5 12,4.5M3.18,12C4.83,15.36 8.24,17.5 12,17.5C15.76,17.5 19.17,15.36 20.82,12C19.17,8.64 15.76,6.5 12,6.5C8.24,6.5 4.83,8.64 3.18,12Z")}<span>${e("plan.mode_view")}</span>
+          ${j("M12,9A3,3 0 0,1 15,12A3,3 0 0,1 12,15A3,3 0 0,1 9,12A3,3 0 0,1 12,9M12,4.5C17,4.5 21.27,7.61 23,12C21.27,16.39 17,19.5 12,19.5C7,19.5 2.73,16.39 1,12C2.73,7.61 7,4.5 12,4.5M3.18,12C4.83,15.36 8.24,17.5 12,17.5C15.76,17.5 19.17,15.36 20.82,12C19.17,8.64 15.76,6.5 12,6.5C8.24,6.5 4.83,8.64 3.18,12Z")}<span>${e("plan.mode_view")}</span>
         </button>
         <button
           class="seg"
@@ -40058,7 +40076,7 @@ A("pg-garden-view", class extends O {
           @click=${() => this._setMode("edit")}
           title=${e("plan.mode_edit")}
         >
-          ${k(oe)}<span>${e("plan.mode_edit")}</span>
+          ${j(oe)}<span>${e("plan.mode_edit")}</span>
         </button>
       </div>
       ${t ? S`<div class="group" role="group">
@@ -40080,17 +40098,17 @@ A("pg-garden-view", class extends O {
                   aria-label=${e("plan.tool_zone")}
                   title=${e("plan.tool_zone_hint")}
                 >
-                  ${k(De)}
+                  ${j(De)}
                 </button>
               </div>
-              ${Lc.includes(this._tool) ? S`<label class="group compact">
+              ${Rc.includes(this._tool) ? S`<label class="group compact">
                       <span class="sr-only">${e("plan.new_kind")}</span>
                       <select
                         @change=${(e) => {
 			this._newKind = e.target.value, this._newKind === "zone" && this._showZonesLayer();
 		}}
                       >
-                        ${ji.map((t) => S`<option value=${t} ?selected=${t === this._newKind}>
+                        ${Ai.map((t) => S`<option value=${t} ?selected=${t === this._newKind}>
                               ${e(`kind.${t}`)}
                             </option>`)}
                       </select>
@@ -40102,7 +40120,7 @@ A("pg-garden-view", class extends O {
                   aria-label=${e("plan.background")}
                   title=${e("plan.background")}
                 >
-                  ${k("M12,18.54L19.37,12.8L21,14.07L12,21.07L3,14.07L4.62,12.81L12,18.54M12,16L3,9L12,2L21,9L12,16M12,4.53L6.26,9L12,13.47L17.74,9L12,4.53Z")}
+                  ${j("M12,18.54L19.37,12.8L21,14.07L12,21.07L3,14.07L4.62,12.81L12,18.54M12,16L3,9L12,2L21,9L12,16M12,4.53L6.26,9L12,13.47L17.74,9L12,4.53Z")}
                 </button>
                 <button
                   class="tool"
@@ -40110,7 +40128,7 @@ A("pg-garden-view", class extends O {
                   aria-label=${e("origin.title")}
                   title=${e("origin.title")}
                 >
-                  ${k(ie)}
+                  ${j(ie)}
                 </button>
                 ${n ? S`${this._toolButton("calibrate", "M20 19.88V22L18.2 20.83L13.41 11.83A4.94 4.94 0 0 0 15.19 10.83M15 7A3 3 0 0 1 12 10A3.27 3.27 0 0 1 11.56 10L5.8 20.83L4 22V19.88L9.79 9A3 3 0 0 1 12 4V2A1 1 0 0 1 13 3V4.18A3 3 0 0 1 15 7M13 7A1 1 0 1 0 12 8A1 1 0 0 0 13 7M4.22 10L6 11.8L4.56 14.56L2.1 12.1M12 17.76L10.5 16.25L9 19L12 22L15 19L13.53 16.23M19.78 10L18 11.8L19.5 14.56L21.9 12.1Z", "plan.tool_calibrate")}
                         ${this._toolButton("background", "M12,2L16,6H13V13.85L19.53,17.61L21,15.03L22.5,20.5L17,21.96L18.53,19.35L12,15.58L5.47,19.35L7,21.96L1.5,20.5L3,15.03L4.47,17.61L11,13.85V6H8L12,2Z", "plan.tool_background")}
@@ -40120,7 +40138,7 @@ A("pg-garden-view", class extends O {
                           aria-label=${e("sketch.title")}
                           title=${e("sketch.title")}
                         >
-                          ${k("M15.5,9C16.2,9 16.79,8.76 17.27,8.27C17.76,7.79 18,7.2 18,6.5C18,5.83 17.76,5.23 17.27,4.73C16.79,4.23 16.2,4 15.5,4C14.83,4 14.23,4.23 13.73,4.73C13.23,5.23 13,5.83 13,6.5C13,7.2 13.23,7.79 13.73,8.27C14.23,8.76 14.83,9 15.5,9M19.31,8.91L22.41,12L21,13.41L17.86,10.31C17.08,10.78 16.28,11 15.47,11C14.22,11 13.16,10.58 12.3,9.7C11.45,8.83 11,7.77 11,6.5C11,5.27 11.45,4.2 12.33,3.33C13.2,2.45 14.27,2 15.5,2C16.77,2 17.83,2.45 18.7,3.33C19.58,4.2 20,5.27 20,6.5C20,7.33 19.78,8.13 19.31,8.91M16.5,18H5.5L8.25,14.5L10.22,16.83L12.94,13.31L16.5,18M18,13L20,15V20C20,20.55 19.81,21 19.41,21.4C19,21.79 18.53,22 18,22H4C3.45,22 3,21.79 2.6,21.4C2.21,21 2,20.55 2,20V6C2,5.47 2.21,5 2.6,4.59C3,4.19 3.45,4 4,4H9.5C9.2,4.64 9.03,5.31 9,6H4V20H18V13Z")}
+                          ${j("M15.5,9C16.2,9 16.79,8.76 17.27,8.27C17.76,7.79 18,7.2 18,6.5C18,5.83 17.76,5.23 17.27,4.73C16.79,4.23 16.2,4 15.5,4C14.83,4 14.23,4.23 13.73,4.73C13.23,5.23 13,5.83 13,6.5C13,7.2 13.23,7.79 13.73,8.27C14.23,8.76 14.83,9 15.5,9M19.31,8.91L22.41,12L21,13.41L17.86,10.31C17.08,10.78 16.28,11 15.47,11C14.22,11 13.16,10.58 12.3,9.7C11.45,8.83 11,7.77 11,6.5C11,5.27 11.45,4.2 12.33,3.33C13.2,2.45 14.27,2 15.5,2C16.77,2 17.83,2.45 18.7,3.33C19.58,4.2 20,5.27 20,6.5C20,7.33 19.78,8.13 19.31,8.91M16.5,18H5.5L8.25,14.5L10.22,16.83L12.94,13.31L16.5,18M18,13L20,15V20C20,20.55 19.81,21 19.41,21.4C19,21.79 18.53,22 18,22H4C3.45,22 3,21.79 2.6,21.4C2.21,21 2,20.55 2,20V6C2,5.47 2.21,5 2.6,4.59C3,4.19 3.45,4 4,4H9.5C9.2,4.64 9.03,5.31 9,6H4V20H18V13Z")}
                         </button>` : T}
                 <button
                   class="tool"
@@ -40128,14 +40146,14 @@ A("pg-garden-view", class extends O {
                   aria-label=${e("plan.add_marker")}
                   title=${e("plan.add_marker")}
                 >
-                  ${k("M15 17H18V14H20V17H23V19H20V22H18V19H15V17M9 6.5C10.4 6.5 11.5 7.6 11.5 9S10.4 11.5 9 11.5 6.5 10.4 6.5 9 7.6 6.5 9 6.5M9 2C12.9 2 16 5.1 16 9C16 14.2 9 22 9 22S2 14.2 2 9C2 5.1 5.1 2 9 2M9 4C6.2 4 4 6.2 4 9C4 10 4 12 9 18.7C14 12 14 10 14 9C14 6.2 11.8 4 9 4Z")}
+                  ${j("M15 17H18V14H20V17H23V19H20V22H18V19H15V17M9 6.5C10.4 6.5 11.5 7.6 11.5 9S10.4 11.5 9 11.5 6.5 10.4 6.5 9 7.6 6.5 9 6.5M9 2C12.9 2 16 5.1 16 9C16 14.2 9 22 9 22S2 14.2 2 9C2 5.1 5.1 2 9 2M9 4C6.2 4 4 6.2 4 9C4 10 4 12 9 18.7C14 12 14 10 14 9C14 6.2 11.8 4 9 4Z")}
                 </button>
               </div>
               <label class="group compact">
                 <span class="label-text">${e("plan.snap")}</span>
                 <select @change=${this._setSnap}>
-                  ${Jc.map((t) => S`<option value=${t} ?selected=${t === this._snap}>
-                        ${t === 0 ? e("plan.snap_off") : R(t * 100, this.language)}
+                  ${Yc.map((t) => S`<option value=${t} ?selected=${t === this._snap}>
+                        ${t === 0 ? e("plan.snap_off") : z(t * 100, this.language)}
                       </option>`)}
                 </select>
               </label>
@@ -40147,7 +40165,7 @@ A("pg-garden-view", class extends O {
                   aria-label=${e("plan.undo")}
                   title=${e("plan.undo")}
                 >
-                  ${k("M12.5,8C9.85,8 7.45,9 5.6,10.6L2,7V16H11L7.38,12.38C8.77,11.22 10.54,10.5 12.5,10.5C16.04,10.5 19.05,12.81 20.1,16L22.47,15.22C21.08,11.03 17.15,8 12.5,8Z")}
+                  ${j("M12.5,8C9.85,8 7.45,9 5.6,10.6L2,7V16H11L7.38,12.38C8.77,11.22 10.54,10.5 12.5,10.5C16.04,10.5 19.05,12.81 20.1,16L22.47,15.22C21.08,11.03 17.15,8 12.5,8Z")}
                 </button>
                 <button
                   class="tool"
@@ -40156,7 +40174,7 @@ A("pg-garden-view", class extends O {
                   aria-label=${e("plan.redo")}
                   title=${e("plan.redo")}
                 >
-                  ${k("M18.4,10.6C16.55,9 14.15,8 11.5,8C6.85,8 2.92,11.03 1.54,15.22L3.9,16C4.95,12.81 7.95,10.5 11.5,10.5C13.45,10.5 15.23,11.22 16.62,12.38L13,16H22V7L18.4,10.6Z")}
+                  ${j("M18.4,10.6C16.55,9 14.15,8 11.5,8C6.85,8 2.92,11.03 1.54,15.22L3.9,16C4.95,12.81 7.95,10.5 11.5,10.5C13.45,10.5 15.23,11.22 16.62,12.38L13,16H22V7L18.4,10.6Z")}
                 </button>
               </div>` : T}
       <div class="group fit" role="group">
@@ -40168,7 +40186,7 @@ A("pg-garden-view", class extends O {
                 aria-label=${e("zone.layer")}
                 title=${e("zone.layer")}
               >
-                ${k(this._showZones ? Te : Ee)}
+                ${j(this._showZones ? Te : Ee)}
               </button>` : T}
         ${this._background ? S`<button
                 class="tool"
@@ -40177,7 +40195,7 @@ A("pg-garden-view", class extends O {
                 aria-label=${e("plan.grey_background")}
                 title=${e("plan.grey_background")}
               >
-                ${k("M19,19L12,11V19H5L12,11V5H19M19,3H5A2,2 0 0,0 3,5V19A2,2 0 0,0 5,21H19A2,2 0 0,0 21,19V5A2,2 0 0,0 19,3Z")}
+                ${j("M19,19L12,11V19H5L12,11V5H19M19,3H5A2,2 0 0,0 3,5V19A2,2 0 0,0 5,21H19A2,2 0 0,0 21,19V5A2,2 0 0,0 19,3Z")}
               </button>` : T}
         <button
           class="tool"
@@ -40186,7 +40204,7 @@ A("pg-garden-view", class extends O {
           aria-label=${e("planner.title")}
           title=${e("planner.title")}
         >
-          ${k(d)}
+          ${j(d)}
         </button>
         <button
           class="tool"
@@ -40194,19 +40212,19 @@ A("pg-garden-view", class extends O {
           aria-label=${e("plan.fit")}
           title=${e("plan.fit")}
         >
-          ${k("M17 4H20C21.1 4 22 4.9 22 6V8H20V6H17V4M4 8V6H7V4H4C2.9 4 2 4.9 2 6V8H4M20 16V18H17V20H20C21.1 20 22 19.1 22 18V16H20M7 18H4V16H2V18C2 19.1 2.9 20 4 20H7V18M16 10V14H8V10H16M18 8H6V16H18V8Z")}
+          ${j("M17 4H20C21.1 4 22 4.9 22 6V8H20V6H17V4M4 8V6H7V4H4C2.9 4 2 4.9 2 6V8H4M20 16V18H17V20H20C21.1 20 22 19.1 22 18V16H20M7 18H4V16H2V18C2 19.1 2.9 20 4 20H7V18M16 10V14H8V10H16M18 8H6V16H18V8Z")}
         </button>
       </div>
     </div>`;
 	}
 	_renderLayerSelect() {
-		let { t: e } = this, t = Vc.filter((e) => e === "plan" || e === "deficit" && Object.keys(this.store?.water?.plants ?? {}).length > 0 || e === "coverage" && this._shapes.some((e) => e.kind === "zone") || e === "sun" && (this._shapes.length > 0 || this._plants.some((e) => e.position)));
+		let { t: e } = this, t = Hc.filter((e) => e === "plan" || e === "deficit" && Object.keys(this.store?.water?.plants ?? {}).length > 0 || e === "coverage" && this._shapes.some((e) => e.kind === "zone") || e === "sun" && (this._shapes.length > 0 || this._plants.some((e) => e.position)));
 		return t.length < 2 ? T : S`<label class="layer-select" title=${e("layer.title")}>
         <span class="sr-only">${e("layer.title")}</span>
-        ${k("M12 16.54L19.37 10.8L21 12.07L12 19.07L3 12.07L4.62 10.81L12 16.54M12 14L3 7L12 0L21 7L12 14M12 2.53L6.26 7L12 11.47L17.74 7L12 2.53M12 21.47L19.37 15.73L21 17L12 24L3 17L4.62 15.74L12 21.47")}
+        ${j("M12 16.54L19.37 10.8L21 12.07L12 19.07L3 12.07L4.62 10.81L12 16.54M12 14L3 7L12 0L21 7L12 14M12 2.53L6.26 7L12 11.47L17.74 7L12 2.53M12 21.47L19.37 15.73L21 17L12 24L3 17L4.62 15.74L12 21.47")}
         <select
           @change=${(e) => {
-			this._layer = e.target.value, tl(zc, this._layer);
+			this._layer = e.target.value, nl(Bc, this._layer);
 		}}
         >
           ${t.map((t) => S`<option value=${t} ?selected=${t === this._layer}>
@@ -40235,17 +40253,17 @@ A("pg-garden-view", class extends O {
         <span>0 h</span>
         <span
           class="bar"
-          style="background: linear-gradient(to right, ${Ds(0, 1)}, ${Ds(.5, 1)}, ${Ds(1, 1)})"
+          style="background: linear-gradient(to right, ${Os(0, 1)}, ${Os(.5, 1)}, ${Os(1, 1)})"
         ></span>
-        <span>${I(e.day_hours, n, 0)} h</span>
+        <span>${L(e.day_hours, n, 0)} h</span>
       </span>
     </div>`;
 	}
 	_toggleGreyBackground() {
-		this._greyBackground = !this._greyBackground, tl(Bc, this._greyBackground);
+		this._greyBackground = !this._greyBackground, nl(Vc, this._greyBackground);
 	}
 	_toggleZones() {
-		this._showZones = !this._showZones, tl(Nc, this._showZones), !this._showZones && this.store.getShape(this._selection?.id ?? "")?.kind === "zone" && (this._selection = null);
+		this._showZones = !this._showZones, nl(Pc, this._showZones), !this._showZones && this.store.getShape(this._selection?.id ?? "")?.kind === "zone" && (this._selection = null);
 	}
 	_selectedGeometry() {
 		let e = this._selection;
@@ -40257,13 +40275,13 @@ A("pg-garden-view", class extends O {
 		let { t: e } = this, t = this._armed, n = this._mode === "edit", r = this._selectedGeometry(), i = "";
 		if (t?.kind === "plant") i = e("plan.place_hint", { name: this.store.getPlant(t.plantId)?.name ?? "" });
 		else if (t?.kind === "place") i = e("planner.pick_hint");
-		else if (t?.kind === "marker") i = e("plan.marker_place_hint", { name: B(this.hass?.states[t.entityId], t.entityId) });
+		else if (t?.kind === "marker") i = e("plan.marker_place_hint", { name: V(this.hass?.states[t.entityId], t.entityId) });
 		else if (n && this._farM > 1e4) return this._renderFarHint();
 		else if (n && this._tool === "sprinkler") i = e("plan.sprinkler_hint");
 		else if (n && this._tool === "sprinkler_full") i = e("plan.sprinkler_full_hint");
 		else if (n && this._tool === "drip_line") i = e("plan.drip_line_hint");
 		else if (n && this._drawingZone) i = e("plan.zone_draw_hint");
-		else if (n && this._areaFor && Lc.includes(this._tool)) i = e("plan.area_for_hint", { name: this.store.getPlant(this._areaFor)?.name ?? "" });
+		else if (n && this._areaFor && Rc.includes(this._tool)) i = e("plan.area_for_hint", { name: this.store.getPlant(this._areaFor)?.name ?? "" });
 		else if (n && this._tool === "freehand") i = e("plan.freehand_hint");
 		else if (n && this._tool === "polygon") i = e("plan.polygon_hint");
 		else if (n && (this._tool === "rect" || this._tool === "circle")) i = e("plan.draw_hint");
@@ -40283,7 +40301,7 @@ A("pg-garden-view", class extends O {
     </div>` : this._renderSunLegend();
 	}
 	_renderFarHint() {
-		let e = $s(this._farM, this.language);
+		let e = ec(this._farM, this.language);
 		return S`<div class="hint" role="status">
       <span>${this.t("plan.far_hint", { distance: e })}</span>
       <button class="button text" @click=${this._openOrigin}>${this.t("plan.far_action")}</button>
@@ -40292,7 +40310,7 @@ A("pg-garden-view", class extends O {
 	_plantAnchor(e) {
 		if (e.position) return e.position;
 		let t = this._shapes.find((t) => t.plant_id === e.id && t.kind !== "zone");
-		return t ? Po(t.geometry) : null;
+		return t ? Fo(t.geometry) : null;
 	}
 	_stagePoint(e) {
 		let t = this.renderRoot.querySelector(".stage")?.getBoundingClientRect();
@@ -40337,12 +40355,12 @@ A("pg-garden-view", class extends O {
 		if (!t) return T;
 		let { plant: n, x: r, y: i, pinned: a } = t, { t: o, language: s } = this, c = [
 			Ui(n.age_months_now, o),
-			n.height_cm === null ? "" : `${o("field.height")} ${R(n.height_cm, s)}`,
-			`Ø ${R(W(n) * 100, s)}`
+			n.height_cm === null ? "" : `${o("field.height")} ${z(n.height_cm, s)}`,
+			`Ø ${z(W(n) * 100, s)}`
 		].filter(Boolean), l = `--x: ${Math.round(r)}px; --y: ${Math.round(i)}px`;
 		return S`<article class="card info ${a ? "pinned" : "hover"}" style=${l}>
       <div class="info-photo">
-        ${n.cover ? S`<img src=${n.cover.urls.medium} alt="" />` : S`<span class="placeholder">${k(_)}</span>`}
+        ${n.cover ? S`<img src=${n.cover.urls.medium} alt="" />` : S`<span class="placeholder">${j(_)}</span>`}
       </div>
       <div class="info-body">
         <div class="info-title">
@@ -40352,7 +40370,7 @@ A("pg-garden-view", class extends O {
                   @click=${() => this._selection = null}
                   aria-label=${o("common.close")}
                 >
-                  ${k(u)}
+                  ${j(u)}
                 </button>` : T}
         </div>
         ${n.scientific_name ? S`<p class="latin">${n.scientific_name}</p>` : T}
@@ -40361,9 +40379,9 @@ A("pg-garden-view", class extends O {
         ${this._renderWaterFacts(n.id)} ${this._renderCareFacts(n.id)}
         ${a ? S`<button
                 class="button secondary"
-                @click=${() => M(J(n, this.prefix))}
+                @click=${() => P(J(n, this.prefix))}
               >
-                ${k(h)} ${o("plan.details")}
+                ${j(h)} ${o("plan.details")}
               </button>` : T}
       </div>
     </article>`;
@@ -40373,16 +40391,16 @@ A("pg-garden-view", class extends O {
 		return S`
       ${n ? S`<p class="small soil-state ${n.needs_water ? "thirsty" : ""}">
               ${r(n.needs_water ? "balance.thirsty" : "balance.fine", {
-			used: I(n.depletion, i, 0),
-			total: I(n.taw, i, 0)
+			used: L(n.depletion, i, 0),
+			total: L(n.taw, i, 0)
 		})}
             </p>` : T}
       ${n?.frost !== null && n?.frost !== void 0 ? S`<p class="small frost-note">
-              ${r("balance.frost", { temp: I(n.frost, i, 0) })}
+              ${r("balance.frost", { temp: L(n.frost, i, 0) })}
             </p>` : T}
       ${t?.last_watering ? S`<p class="muted small water-facts">
-              ${k(De)}
-              ${r("water.last", { time: z(t.last_watering, i) })}
+              ${j(De)}
+              ${r("water.last", { time: B(t.last_watering, i) })}
               ${t.today_l > 0 ? ` · ${r("water.today", { liters: Gi(t.today_l, i) })}` : ""}
             </p>` : T}
     `;
@@ -40393,23 +40411,23 @@ A("pg-garden-view", class extends O {
 		let { t: r } = this;
 		return S`
       ${n.problem ? S`<p class="small care-problem">
-              ${k(e)}
+              ${j(e)}
               ${r("plan.problem", { status: r(`problem_status.${n.problem}`) })}
             </p>` : T}
       ${n.open_tasks ? S`<p class="small care-tasks ${n.overdue ? "overdue" : ""}">
-              ${k(l)}
+              ${j(l)}
               ${r("plan.tasks", { n: n.open_tasks })}${n.overdue ? ` · ${r("plan.overdue", { n: n.overdue })}` : ""}
               ${n.prune_due ? ` · ${r("plan.prune_due")}` : ""}
             </p>` : T}
       ${n.questions ? S`<p class="small care-questions">
-              ${k("M4,2A2,2 0 0,0 2,4V16A2,2 0 0,0 4,18H8V21A1,1 0 0,0 9,22H9.5V22C9.75,22 10,21.9 10.2,21.71L13.9,18H20A2,2 0 0,0 22,16V4C22,2.89 21.1,2 20,2H4M4,4H20V16H13.08L10,19.08V16H4V4M12.19,5.5C11.3,5.5 10.59,5.68 10.05,6.04C9.5,6.4 9.22,7 9.27,7.69C0.21,7.69 6.57,7.69 11.24,7.69C11.24,7.41 11.34,7.2 11.5,7.06C11.7,6.92 11.92,6.85 12.19,6.85C12.5,6.85 12.77,6.93 12.95,7.11C13.13,7.28 13.22,7.5 13.22,7.8C13.22,8.08 13.14,8.33 13,8.54C12.83,8.76 12.62,8.94 12.36,9.08C11.84,9.4 11.5,9.68 11.29,9.92C11.1,10.16 11,10.5 11,11H13C13,10.72 13.05,10.5 13.14,10.32C13.23,10.15 13.4,10 13.66,9.85C14.12,9.64 14.5,9.36 14.79,9C15.08,8.63 15.23,8.24 15.23,7.8C15.23,7.1 14.96,6.54 14.42,6.12C13.88,5.71 13.13,5.5 12.19,5.5M11,12V14H13V12H11Z")} ${r("plan.questions", { n: n.questions })}
+              ${j("M4,2A2,2 0 0,0 2,4V16A2,2 0 0,0 4,18H8V21A1,1 0 0,0 9,22H9.5V22C9.75,22 10,21.9 10.2,21.71L13.9,18H20A2,2 0 0,0 22,16V4C22,2.89 21.1,2 20,2H4M4,4H20V16H13.08L10,19.08V16H4V4M12.19,5.5C11.3,5.5 10.59,5.68 10.05,6.04C9.5,6.4 9.22,7 9.27,7.69C0.21,7.69 6.57,7.69 11.24,7.69C11.24,7.41 11.34,7.2 11.5,7.06C11.7,6.92 11.92,6.85 12.19,6.85C12.5,6.85 12.77,6.93 12.95,7.11C13.13,7.28 13.22,7.5 13.22,7.8C13.22,8.08 13.14,8.33 13,8.54C12.83,8.76 12.62,8.94 12.36,9.08C11.84,9.4 11.5,9.68 11.29,9.92C11.1,10.16 11,10.5 11,11H13C13,10.72 13.05,10.5 13.14,10.32C13.23,10.15 13.4,10 13.66,9.85C14.12,9.64 14.5,9.36 14.79,9C15.08,8.63 15.23,8.24 15.23,7.8C15.23,7.1 14.96,6.54 14.42,6.12C13.88,5.71 13.13,5.5 12.19,5.5M11,12V14H13V12H11Z")} ${r("plan.questions", { n: n.questions })}
             </p>` : T}
     `;
 	}
 	_renderZoneAdvice(e) {
 		let t = this.store.water?.zones?.[e];
 		if (!t || t.reason === "no_plants") return T;
-		let { t: n, language: r } = this, i = t.reason === "dry" ? n("advice.dry", { minutes: I(t.minutes ?? 0, r, 0) }) : n(`advice.${t.reason}`);
+		let { t: n, language: r } = this, i = t.reason === "dry" ? n("advice.dry", { minutes: L(t.minutes ?? 0, r, 0) }) : n(`advice.${t.reason}`);
 		return S`<p class="small zone-advice ${t.recommended ? "recommended" : ""}">
       ${i}
     </p>`;
@@ -40426,38 +40444,38 @@ A("pg-garden-view", class extends O {
             @click=${() => this._selection = null}
             aria-label=${t("common.close")}
           >
-            ${k(u)}
+            ${j(u)}
           </button>
         </div>
         <p class="muted">
-          ${t(`kind.${e.kind}`)} · ${I(No(e.geometry), n, 1)} m²
+          ${t(`kind.${e.kind}`)} · ${L(Po(e.geometry), n, 1)} m²
         </p>
         ${r ? S`<button
                 class="button secondary"
-                @click=${() => M(J(r, this.prefix))}
+                @click=${() => P(J(r, this.prefix))}
               >
-                ${k(_)} ${r.name}
+                ${j(_)} ${r.name}
               </button>` : T}
       </div>
     </article>`;
 	}
 	_renderMarkerCard(e) {
-		let { t, language: n } = this, r = this.hass?.states[e.entity_id], i = this._markerHistory?.entityId === e.entity_id ? this._markerHistory : null, a = i ? yc(i.points, 240, 44) : "";
+		let { t, language: n } = this, r = this.hass?.states[e.entity_id], i = this._markerHistory?.entityId === e.entity_id ? this._markerHistory : null, a = i ? bc(i.points, 240, 44) : "";
 		return S`<article class="card info pinned side-card">
       <div class="info-body">
         <div class="info-title">
-          <h3>${e.label ?? B(r, e.entity_id)}</h3>
+          <h3>${e.label ?? V(r, e.entity_id)}</h3>
           <button
             class="icon-button small"
             @click=${() => this._selection = null}
             aria-label=${t("common.close")}
           >
-            ${k(u)}
+            ${j(u)}
           </button>
         </div>
         <p class="marker-value">${Va(r, n, t)}</p>
         ${r?.last_changed ? S`<p class="muted small">
-                ${t("plan.marker_changed", { time: F(r.last_changed, n) })}
+                ${t("plan.marker_changed", { time: I(r.last_changed, n) })}
                 ${new Date(r.last_changed).toLocaleTimeString(n, {
 			hour: "2-digit",
 			minute: "2-digit"
@@ -40477,7 +40495,7 @@ A("pg-garden-view", class extends O {
           class="button secondary"
           @click=${() => this.fire("hass-more-info", { entityId: e.entity_id })}
         >
-          ${k(h)} ${t("plan.details")}
+          ${j(h)} ${t("plan.details")}
         </button>
       </div>
     </article>`;
@@ -40505,7 +40523,7 @@ A("pg-garden-view", class extends O {
       @click=${() => this._selection = null}
       aria-label=${this.t("common.close")}
     >
-      ${k(u)}
+      ${j(u)}
     </button>`;
 	}
 	_renderPlantProperties(e) {
@@ -40523,7 +40541,7 @@ A("pg-garden-view", class extends O {
           step="0.05"
           inputmode="decimal"
           .value=${e.crown_diameter_m === null ? "" : String(e.crown_diameter_m)}
-          placeholder=${t("plan.crown_auto", { size: R(W({
+          placeholder=${t("plan.crown_auto", { size: z(W({
 			...e,
 			crown_diameter_m: null
 		}) * 100, n) })}
@@ -40540,8 +40558,8 @@ A("pg-garden-view", class extends O {
         />
       </label>
       <div class="props-actions">
-        <button class="button secondary" @click=${() => M(J(e, this.prefix))}>
-          ${k(h)} ${t("plan.details")}
+        <button class="button secondary" @click=${() => P(J(e, this.prefix))}>
+          ${j(h)} ${t("plan.details")}
         </button>
         ${e.position ? S`<button
                 class="button text danger"
@@ -40549,7 +40567,7 @@ A("pg-garden-view", class extends O {
 			this._selection = null, this._movePlant(e.id, e.position, null);
 		}}
               >
-                ${k("M16.6 14.2L15.2 15.6L17.6 18L15.2 20.4L16.6 21.8L19 19.4L21.4 21.8L22.8 20.4L20.4 18L22.8 15.6L21.4 14.2L19 16.6M9 6.5C10.4 6.5 11.5 7.6 11.5 9S10.4 11.5 9 11.5 6.5 10.4 6.5 9 7.6 6.5 9 6.5M9 2C12.9 2 16 5.1 16 9C16 14.2 9 22 9 22S2 14.2 2 9C2 5.1 5.1 2 9 2M9 4C6.2 4 4 6.2 4 9C4 10 4 12 9 18.7C14 12 14 10 14 9C14 6.2 11.8 4 9 4Z")} ${t("plan.unplace")}
+                ${j("M16.6 14.2L15.2 15.6L17.6 18L15.2 20.4L16.6 21.8L19 19.4L21.4 21.8L22.8 20.4L20.4 18L22.8 15.6L21.4 14.2L19 16.6M9 6.5C10.4 6.5 11.5 7.6 11.5 9S10.4 11.5 9 11.5 6.5 10.4 6.5 9 7.6 6.5 9 6.5M9 2C12.9 2 16 5.1 16 9C16 14.2 9 22 9 22S2 14.2 2 9C2 5.1 5.1 2 9 2M9 4C6.2 4 4 6.2 4 9C4 10 4 12 9 18.7C14 12 14 10 14 9C14 6.2 11.8 4 9 4Z")} ${t("plan.unplace")}
               </button>` : T}
       </div>
     </section>`;
@@ -40568,15 +40586,15 @@ A("pg-garden-view", class extends O {
         <span>${t("plan.kind")}</span>
         <select
           @change=${(t) => {
-			let n = t.target.value, i = n === "zone" ? e.irrigation ?? Wc() : null;
+			let n = t.target.value, i = n === "zone" ? e.irrigation ?? Gc() : null;
 			r({
 				kind: n,
-				z: $c[n],
+				z: el[n],
 				irrigation: i
 			});
 		}}
         >
-          ${ji.map((n) => S`<option value=${n} ?selected=${n === e.kind}>
+          ${Ai.map((n) => S`<option value=${n} ?selected=${n === e.kind}>
                 ${t(`kind.${n}`)}
               </option>`)}
         </select>
@@ -40598,10 +40616,10 @@ A("pg-garden-view", class extends O {
         />
         <span>${t("plan.locked")}</span>
       </label>
-      <p class="muted">${t("plan.area")}: ${I(No(e.geometry), n, 1)} m²</p>
+      <p class="muted">${t("plan.area")}: ${L(Po(e.geometry), n, 1)} m²</p>
       <div class="props-actions">
         <button class="button text danger" @click=${this._onDeleteSelection}>
-          ${k(p)} ${t("plan.delete_shape")}
+          ${j(p)} ${t("plan.delete_shape")}
         </button>
       </div>
     </section>`;
@@ -40631,7 +40649,7 @@ A("pg-garden-view", class extends O {
                 max="200"
                 step="0.1"
                 inputmode="decimal"
-                placeholder=${String(Uc[e.kind] ?? 0)}
+                placeholder=${String(Wc[e.kind] ?? 0)}
                 .value=${e.height_m === null || e.height_m === void 0 ? "" : String(e.height_m)}
                 @change=${(e) => {
 			let t = e.target.value.trim().replace(",", "."), n = t === "" ? null : Number(t);
@@ -40646,7 +40664,7 @@ A("pg-garden-view", class extends O {
                 @change=${(e) => r({ soil_type: e.target.value || null })}
               >
                 <option value="" ?selected=${!e.soil_type}>${n("common.not_set")}</option>
-                ${ki.map((t) => S`<option value=${t} ?selected=${t === e.soil_type}>
+                ${Oi.map((t) => S`<option value=${t} ?selected=${t === e.soil_type}>
                       ${n(`soil.${t}`)}
                     </option>`)}
               </select>
@@ -40654,7 +40672,7 @@ A("pg-garden-view", class extends O {
     `;
 	}
 	_entityLabel(e) {
-		return e ? B(this.hass?.states[e], e) : this.t("zone.none");
+		return e ? V(this.hass?.states[e], e) : this.t("zone.none");
 	}
 	_renderEmitterShape(e) {
 		let { t, language: n } = this, r = e.geometry, i = e.irrigation, a = (e, n, r, i, a, o = !1) => S`<label class="field">
@@ -40667,7 +40685,7 @@ A("pg-garden-view", class extends O {
           inputmode="decimal"
           .value=${n === null ? "" : String(n)}
           @change=${(t) => {
-			let n = t.target.value, r = e === "zone.heading" && n.trim() !== "" && Number(n) === 0 ? 0 : Gc(n, a);
+			let n = t.target.value, r = e === "zone.heading" && n.trim() !== "" && Number(n) === 0 ? 0 : Kc(n, a);
 			(r !== null || o && n.trim() === "") && i(r);
 		}}
         />
@@ -40687,10 +40705,10 @@ A("pg-garden-view", class extends O {
 				let n = Math.min(360, Math.max(5, Math.round(e)));
 				t({
 					sweep: n,
-					start: n >= 360 ? 0 : _o(U(i - n / 2))
+					start: n >= 360 ? 0 : vo(U(i - n / 2))
 				});
 			}, 360)}
-        ${n ? T : a("zone.heading", Math.round(i), "5", (e) => e !== null && t({ start: _o(U(e - r.sweep / 2)) }), 360)}
+        ${n ? T : a("zone.heading", Math.round(i), "5", (e) => e !== null && t({ start: vo(U(e - r.sweep / 2)) }), 360)}
       </div>`;
 		}
 		return r.type === "line" && i ? S`<div class="field-row">
@@ -40710,7 +40728,7 @@ A("pg-garden-view", class extends O {
 		}), 500, !0)}
         </div>
         <p class="muted small">
-          ${t("zone.length", { length: I(So(r), n, 1) })}
+          ${t("zone.length", { length: L(Co(r), n, 1) })}
         </p>` : T;
 	}
 	_renderZoneSettings(e, t) {
@@ -40733,11 +40751,11 @@ A("pg-garden-view", class extends O {
                   title=${n("zone.unlink")}
                   @click=${() => i({ [e]: null })}
                 >
-                  ${k(u)}
+                  ${j(u)}
                 </button>` : T}
         </div>
       </div>
-    `, o = t.emitter === "drip", s = rs(t.emitter), c = ns(t, e.geometry), l = this._coverage(e), d = this._plants.filter((e) => l.has(e.id) || t.exclude.includes(e.id)), f = this._plants.filter((e) => !d.includes(e));
+    `, o = t.emitter === "drip", s = is(t.emitter), c = rs(t, e.geometry), l = this._coverage(e), d = this._plants.filter((e) => l.has(e.id) || t.exclude.includes(e.id)), f = this._plants.filter((e) => !d.includes(e));
 		return S`
       ${a("entity_id")} ${this._renderEmitterShape(e)}
       <label class="field">
@@ -40745,7 +40763,7 @@ A("pg-garden-view", class extends O {
         <select
           @change=${(e) => i({ emitter: e.target.value })}
         >
-          ${Mi.map((e) => S`<option value=${e} ?selected=${e === t.emitter}>
+          ${ji.map((e) => S`<option value=${e} ?selected=${e === t.emitter}>
                 ${n(`emitter.${e}`)}
               </option>`)}
         </select>
@@ -40759,7 +40777,7 @@ A("pg-garden-view", class extends O {
             step="0.1"
             inputmode="decimal"
             .value=${t[s] === null ? "" : String(t[s])}
-            @change=${(e) => i({ [s]: Gc(e.target.value, 500) })}
+            @change=${(e) => i({ [s]: Kc(e.target.value, 500) })}
           />
         </label>
         <label class="field">
@@ -40770,12 +40788,12 @@ A("pg-garden-view", class extends O {
             step="0.1"
             inputmode="decimal"
             .value=${t.flow_l_min === null ? "" : String(t.flow_l_min)}
-            @change=${(e) => i({ flow_l_min: Gc(e.target.value, 1e3) })}
+            @change=${(e) => i({ flow_l_min: Kc(e.target.value, 1e3) })}
           />
         </label>
       </div>
       <p class="muted small">
-        ${c === null ? n(o ? "zone.drip_hint" : "zone.rate_hint") : n("zone.rate_result", { rate: I(c, r, 1) })}
+        ${c === null ? n(o ? "zone.drip_hint" : "zone.rate_hint") : n("zone.rate_result", { rate: L(c, r, 1) })}
       </p>
       <label class="field">
         <span>${n("zone.efficiency")}</span>
@@ -40786,9 +40804,9 @@ A("pg-garden-view", class extends O {
           step="5"
           inputmode="numeric"
           .value=${t.efficiency === null ? "" : String(Math.round(t.efficiency * 100))}
-          placeholder=${n("zone.efficiency_default", { percent: Math.round(Ni[t.emitter] * 100) })}
+          placeholder=${n("zone.efficiency_default", { percent: Math.round(Mi[t.emitter] * 100) })}
           @change=${(e) => {
-			let t = Gc(e.target.value, 100);
+			let t = Kc(e.target.value, 100);
 			i({ efficiency: t === null ? null : Math.max(.1, t / 100) });
 		}}
         />
@@ -40847,7 +40865,7 @@ A("pg-garden-view", class extends O {
 		});
 	}
 	_renderZoneCard(e, t) {
-		let { t: n, language: r } = this, i = t.entity_id ? this.hass?.states[t.entity_id] : void 0, a = is(i?.state), o = this.store.irrigation.zones[e.id], s = ns(t, e.geometry), c = [...this._coverage(e).keys()].map((e) => this.store.getPlant(e)?.name).filter(Boolean), l = (o?.runtime_today_s ?? 0) / 60;
+		let { t: n, language: r } = this, i = t.entity_id ? this.hass?.states[t.entity_id] : void 0, a = as(i?.state), o = this.store.irrigation.zones[e.id], s = rs(t, e.geometry), c = [...this._coverage(e).keys()].map((e) => this.store.getPlant(e)?.name).filter(Boolean), l = (o?.runtime_today_s ?? 0) / 60;
 		return S`<article class="card info pinned side-card zone-card">
       <div class="info-body">
         <div class="info-title">
@@ -40857,26 +40875,26 @@ A("pg-garden-view", class extends O {
             @click=${() => this._selection = null}
             aria-label=${n("common.close")}
           >
-            ${k(u)}
+            ${j(u)}
           </button>
         </div>
         <p class="zone-state ${a ? "running" : ""}">
-          ${k(a ? Te : Ee)}
+          ${j(a ? Te : Ee)}
           ${t.entity_id ? `${this._entityLabel(t.entity_id)}: ${i ? Va(i, r, n) : n("zone.missing")}` : n("zone.no_entity")}
         </p>
         <p class="muted small">
           ${n(`emitter.${t.emitter}`)}
-          ${s === null ? "" : ` · ${I(s, r, 1)} mm/h`}
-          ${t.emitter === "drip" && t.drip_l_h !== null ? ` · ${I(t.drip_l_h, r, 1)} L/h` : ""}
+          ${s === null ? "" : ` · ${L(s, r, 1)} mm/h`}
+          ${t.emitter === "drip" && t.drip_l_h !== null ? ` · ${L(t.drip_l_h, r, 1)} L/h` : ""}
         </p>
         <p>
           ${n("zone.today", {
-			minutes: I(l, r, 0),
-			liters: I(o?.liters_today ?? 0, r, 0)
+			minutes: L(l, r, 0),
+			liters: L(o?.liters_today ?? 0, r, 0)
 		})}
         </p>
         ${o?.last_run ? S`<p class="muted small">
-                ${n("zone.last_run", { time: z(o.last_run, r) })}
+                ${n("zone.last_run", { time: B(o.last_run, r) })}
               </p>` : T}
         <p class="muted small">
           ${c.length ? n("zone.covers", { plants: c.join(", ") }) : n("zone.covers_none")}
@@ -40886,7 +40904,7 @@ A("pg-garden-view", class extends O {
                 class="button secondary"
                 @click=${() => this.fire("hass-more-info", { entityId: t.entity_id })}
               >
-                ${k(h)} ${n("plan.details")}
+                ${j(h)} ${n("plan.details")}
               </button>` : T}
       </div>
     </article>`;
@@ -40895,7 +40913,7 @@ A("pg-garden-view", class extends O {
 		let { t, language: n } = this, r = this.hass?.states[e.entity_id];
 		return S`<section class="props">
       <div class="props-title">
-        <h3>${e.label ?? B(r, e.entity_id)}</h3>
+        <h3>${e.label ?? V(r, e.entity_id)}</h3>
         ${this._closeButton()}
       </div>
       <p class="muted">${e.entity_id} · ${Va(r, n, t)}</p>
@@ -40904,7 +40922,7 @@ A("pg-garden-view", class extends O {
         <input
           maxlength="60"
           .value=${e.label ?? ""}
-          placeholder=${B(r, e.entity_id)}
+          placeholder=${V(r, e.entity_id)}
           @change=${(t) => void this._replaceMarker(e, {
 			...e,
 			label: t.target.value.trim() || null
@@ -40913,13 +40931,13 @@ A("pg-garden-view", class extends O {
       </label>
       <div class="props-actions">
         <button class="button text danger" @click=${this._onDeleteSelection}>
-          ${k(p)} ${t("plan.delete_marker")}
+          ${j(p)} ${t("plan.delete_marker")}
         </button>
       </div>
     </section>`;
 	}
 	_renderTray() {
-		let { t: e } = this, t = this._plants.filter((e) => jc(e, this._query)), n = new Set(this._shapes.filter((e) => e.plant_id && e.kind !== "zone").map((e) => e.plant_id)), r = (e) => !!e.position || n.has(e.id), i = t.filter((e) => !r(e)), a = t.filter(r), o = this._armed, s = (t) => {
+		let { t: e } = this, t = this._plants.filter((e) => Mc(e, this._query)), n = new Set(this._shapes.filter((e) => e.plant_id && e.kind !== "zone").map((e) => e.plant_id)), r = (e) => !!e.position || n.has(e.id), i = t.filter((e) => !r(e)), a = t.filter(r), o = this._armed, s = (t) => {
 			let n = o?.kind === "plant" && o.plantId === t.id;
 			return S`<li>
         <button
@@ -40930,7 +40948,7 @@ A("pg-garden-view", class extends O {
 			}}
           aria-pressed=${n}
         >
-          ${t.cover ? S`<img src=${t.cover.urls.thumb} alt="" loading="lazy" draggable="false" />` : S`<span class="thumb-placeholder">${k(_)}</span>`}
+          ${t.cover ? S`<img src=${t.cover.urls.thumb} alt="" loading="lazy" draggable="false" />` : S`<span class="thumb-placeholder">${j(_)}</span>`}
           <span class="tray-name">${t.name}</span>
         </button>
         <button
@@ -40940,7 +40958,7 @@ A("pg-garden-view", class extends O {
           aria-pressed=${this._areaFor === t.id}
           @click=${() => this._drawAreaFor(t)}
         >
-          ${k(ee)}
+          ${j(ee)}
         </button>
       </li>`;
 		};
@@ -40951,11 +40969,11 @@ A("pg-garden-view", class extends O {
           class="button text"
           @click=${() => this.renderRoot.querySelector("pg-plant-form")?.open()}
         >
-          ${k(g)} ${e("plan.new_plant")}
+          ${j(g)} ${e("plan.new_plant")}
         </button>
       </div>
       <label class="search">
-        ${k(re)}
+        ${j(re)}
         <span class="sr-only">${e("plants.search")}</span>
         <input
           type="search"
@@ -40981,11 +40999,11 @@ A("pg-garden-view", class extends O {
 		if (!e?.dragging) return T;
 		let t = this.store.getPlant(e.plantId);
 		return t ? S`<div class="ghost" style="left: ${e.x}px; top: ${e.y}px">
-      ${t.cover ? S`<img src=${t.cover.urls.thumb} alt="" />` : S`<span class="thumb-placeholder">${k(_)}</span>`}
+      ${t.cover ? S`<img src=${t.cover.urls.thumb} alt="" />` : S`<span class="thumb-placeholder">${j(_)}</span>`}
     </div>` : T;
 	}
 	static {
-		this.styles = [j, v`
+		this.styles = [N, v`
       :host {
         display: block;
         height: 100%;
@@ -41496,7 +41514,7 @@ A("pg-garden-view", class extends O {
 	}
 });
 // src/components/camera-crop.ts
-var il = [
+var al = [
 	"nw",
 	"n",
 	"ne",
@@ -41505,8 +41523,8 @@ var il = [
 	"s",
 	"sw",
 	"w"
-], al = .02;
-A("pg-camera-crop", class extends O {
+], ol = .02;
+M("pg-camera-crop", class extends A {
 	static {
 		this.properties = {
 			_plantId: { state: !0 },
@@ -41529,11 +41547,11 @@ A("pg-camera-crop", class extends O {
 	async _load(e) {
 		this._busy = !0;
 		try {
-			let t = await fn(this.hass, e);
+			let t = await dn(this.hass, e);
 			if (e !== this._plantId) return;
-			this._image = t.image, this._ratio = t.width / Math.max(1, t.height), this._box = t.crop ? tc(t.crop) : Y;
+			this._image = t.image, this._ratio = t.width / Math.max(1, t.height), this._box = t.crop ? nc(t.crop) : Y;
 		} catch (e) {
-			this._error = D(e);
+			this._error = O(e);
 		} finally {
 			this._busy = !1;
 		}
@@ -41543,10 +41561,10 @@ A("pg-camera-crop", class extends O {
 		if (e && !this._busy) {
 			this._busy = !0, this._error = "";
 			try {
-				let t = tc(this._box);
-				await pn(this.hass, e, nc(t) ? null : t), this.close(), this.fire("frame-saved", { plantId: e });
+				let t = nc(this._box);
+				await fn(this.hass, e, rc(t) ? null : t), this.close(), this.fire("frame-saved", { plantId: e });
 			} catch (e) {
-				this._error = D(e);
+				this._error = O(e);
 			} finally {
 				this._busy = !1;
 			}
@@ -41571,7 +41589,7 @@ A("pg-camera-crop", class extends O {
 	}
 	_onMove(e) {
 		let t = this._drag;
-		t && e.pointerId === t.pointerId && (this._box = oc(t.box, t.handle, (e.clientX - t.x) / t.width, (e.clientY - t.y) / t.height));
+		t && e.pointerId === t.pointerId && (this._box = sc(t.box, t.handle, (e.clientX - t.x) / t.width, (e.clientY - t.y) / t.height));
 	}
 	_endDrag(e) {
 		this._drag?.pointerId === e.pointerId && (this._drag = void 0);
@@ -41579,11 +41597,11 @@ A("pg-camera-crop", class extends O {
 	_onKey(e) {
 		let t = {
 			ArrowLeft: [-.02, 0],
-			ArrowRight: [al, 0],
+			ArrowRight: [ol, 0],
 			ArrowUp: [0, -.02],
-			ArrowDown: [0, al]
+			ArrowDown: [0, ol]
 		}[e.key];
-		t && (e.preventDefault(), this._box = oc(this._box, e.shiftKey ? "se" : "move", t[0], t[1]));
+		t && (e.preventDefault(), this._box = sc(this._box, e.shiftKey ? "se" : "move", t[0], t[1]));
 	}
 	render() {
 		let { t: e } = this, t = this._box, n = (e) => `${(e * 100).toFixed(3)}%`;
@@ -41609,7 +41627,7 @@ A("pg-camera-crop", class extends O {
                   @pointerdown=${(e) => this._startDrag(e, "move")}
                   @keydown=${this._onKey}
                 >
-                  ${il.map((e) => S`<span
+                  ${al.map((e) => S`<span
                         class="handle ${e}"
                         @pointerdown=${(t) => this._startDrag(t, e)}
                       ></span>`)}
@@ -41620,7 +41638,7 @@ A("pg-camera-crop", class extends O {
         <button
           type="button"
           class="button text whole"
-          ?disabled=${!this._image || nc(t)}
+          ?disabled=${!this._image || rc(t)}
           @click=${() => this._box = Y}
         >
           ${e("crop.full")}
@@ -41641,7 +41659,7 @@ A("pg-camera-crop", class extends O {
     </dialog>`;
 	}
 	static {
-		this.styles = [j, v`
+		this.styles = [N, v`
       dialog {
         width: min(760px, calc(100vw - 24px));
       }
@@ -41733,7 +41751,7 @@ A("pg-camera-crop", class extends O {
       }
     `];
 	}
-}), A("pg-confirm-dialog", class extends O {
+}), M("pg-confirm-dialog", class extends A {
 	static {
 		this.properties = { _request: { state: !0 } };
 	}
@@ -41771,7 +41789,7 @@ A("pg-camera-crop", class extends O {
     `;
 	}
 	static {
-		this.styles = [j, v`
+		this.styles = [N, v`
       dialog {
         width: min(420px, calc(100vw - 24px));
       }
@@ -41783,15 +41801,15 @@ A("pg-camera-crop", class extends O {
 	}
 });
 // src/components/timelapse.ts
-var ol = [
+var sl = [
 	2,
 	5,
 	10
-], sl = "camera";
-function cl(e, t) {
+], cl = "camera";
+function ll(e, t) {
 	return e.filter((e) => !t || e.tags.includes("camera")).sort((e, t) => e.taken_at.localeCompare(t.taken_at));
 }
-A("pg-timelapse", class extends O {
+M("pg-timelapse", class extends A {
 	static {
 		this.properties = {
 			_photos: { state: !0 },
@@ -41805,7 +41823,7 @@ A("pg-timelapse", class extends O {
 		super(), this._photos = [], this._index = 0, this._playing = !1, this._speed = 5, this._cameraOnly = !1;
 	}
 	open(e) {
-		this._photos = e, this._cameraOnly = e.filter((e) => e.tags.includes(sl)).length >= 2, this._index = 0, this.updateComplete.then(() => {
+		this._photos = e, this._cameraOnly = e.filter((e) => e.tags.includes(cl)).length >= 2, this._index = 0, this.updateComplete.then(() => {
 			this.renderRoot.querySelector("dialog")?.showModal(), this._play();
 		});
 	}
@@ -41816,7 +41834,7 @@ A("pg-timelapse", class extends O {
 		super.disconnectedCallback(), this._pause();
 	}
 	get _frames() {
-		return cl(this._photos, this._cameraOnly);
+		return ll(this._photos, this._cameraOnly);
 	}
 	_play() {
 		this._pause(), this._frames.length < 2 || (this._index >= this._frames.length - 1 && (this._index = 0), this._playing = !0, this._timer = setInterval(() => {
@@ -41830,13 +41848,13 @@ A("pg-timelapse", class extends O {
 		this._speed = e, this._playing && this._play();
 	}
 	render() {
-		let { t: e, language: t } = this, n = this._frames, r = n[Math.min(this._index, n.length - 1)], i = this._photos.some((e) => e.tags.includes(sl));
+		let { t: e, language: t } = this, n = this._frames, r = n[Math.min(this._index, n.length - 1)], i = this._photos.some((e) => e.tags.includes(cl));
 		return S`<dialog @close=${() => this._pause()} aria-labelledby="title">
       <div class="dialog-header"><h2 id="title">${e("timelapse.title")}</h2></div>
       <div class="dialog-body">
         ${r ? S`<div class="stage">
                   <img src=${r.urls.medium} alt="" />
-                  <span class="date">${F(r.taken_at, t)}</span>
+                  <span class="date">${I(r.taken_at, t)}</span>
                 </div>
                 <!-- the next pictures load ahead, so playing does not stutter -->
                 <div class="preload" aria-hidden="true">
@@ -41858,11 +41876,11 @@ A("pg-timelapse", class extends O {
                     class="button"
                     @click=${() => this._playing ? this._pause() : this._play()}
                   >
-                    ${k(this._playing ? "M14,19H18V5H14M6,19H10V5H6V19Z" : "M8,5.14V19.14L19,12.14L8,5.14Z")}
+                    ${j(this._playing ? "M14,19H18V5H14M6,19H10V5H6V19Z" : "M8,5.14V19.14L19,12.14L8,5.14Z")}
                     ${e(this._playing ? "timelapse.pause" : "timelapse.play")}
                   </button>
                   <div class="chips" role="group" aria-label=${e("timelapse.speed")}>
-                    ${ol.map((e) => S`<button
+                    ${sl.map((e) => S`<button
                           class="chip"
                           aria-pressed=${this._speed === e}
                           @click=${() => this._setSpeed(e)}
@@ -41896,7 +41914,7 @@ A("pg-timelapse", class extends O {
     </dialog>`;
 	}
 	static {
-		this.styles = [j, v`
+		this.styles = [N, v`
       dialog {
         width: min(720px, calc(100vw - 24px));
       }
@@ -41953,8 +41971,8 @@ A("pg-timelapse", class extends O {
 	}
 });
 // src/components/growth-chart.ts
-var ll = 200;
-A("pg-growth-chart", class extends O {
+var ul = 200;
+M("pg-growth-chart", class extends A {
 	static {
 		this.properties = {
 			measurements: { attribute: !1 },
@@ -41975,29 +41993,29 @@ A("pg-growth-chart", class extends O {
 	}
 	_series(e, t, n) {
 		return e.length ? C`
-      <path class="line ${t}" d=${bc(e)}></path>
+      <path class="line ${t}" d=${xc(e)}></path>
       ${e.map((e) => C`<circle class="dot ${t}" cx=${e.x} cy=${e.y} r="4">
-          <title>${n} ${F(e.date, this.language)}: ${R(e.value, this.language)}</title>
+          <title>${n} ${I(e.date, this.language)}: ${z(e.value, this.language)}</title>
         </circle>`)}
     ` : T;
 	}
 	render() {
-		let { t: e, language: t } = this, n = vc(this.measurements, this._width, ll), r = this._width - Q.right, i = ll - Q.bottom + 18;
+		let { t: e, language: t } = this, n = yc(this.measurements, this._width, ul), r = this._width - Q.right, i = ul - Q.bottom + 18;
 		return S`
       <svg
-        viewBox="0 0 ${this._width} ${ll}"
+        viewBox="0 0 ${this._width} ${ul}"
         width=${this._width}
-        height=${ll}
+        height=${ul}
         role="img"
         aria-label=${e("chart.label")}
       >
         ${n.ticks.map((e) => C`
             <line class="grid" x1=${Q.left} x2=${r} y1=${e.y} y2=${e.y}></line>
             <text class="tick" x=${Q.left - 8} y=${e.y + 4} text-anchor="end">
-              ${R(e.value, t)}
+              ${z(e.value, t)}
             </text>`)}
-        ${n.first ? C`<text class="tick" x=${Q.left} y=${i}>${F(n.first, t)}</text>` : T}
-        ${n.last ? C`<text class="tick" x=${r} y=${i} text-anchor="end">${F(n.last, t)}</text>` : T}
+        ${n.first ? C`<text class="tick" x=${Q.left} y=${i}>${I(n.first, t)}</text>` : T}
+        ${n.last ? C`<text class="tick" x=${r} y=${i} text-anchor="end">${I(n.last, t)}</text>` : T}
         ${this._series(n.width, "width", e("field.width"))}
         ${this._series(n.height, "height", e("field.height"))}
       </svg>
@@ -42075,19 +42093,19 @@ A("pg-growth-chart", class extends O {
 	}
 });
 // src/util/tags.ts
-var ul = [
+var dl = [
 	"development",
 	"problem",
 	"flowering",
 	"harvest"
 ];
-function dl(e, t) {
-	return ul.includes(e) ? t(`tag.${e}`) : e;
-}
 function fl(e, t) {
+	return dl.includes(e) ? t(`tag.${e}`) : e;
+}
+function pl(e, t) {
 	return e.includes(t) ? e.filter((e) => e !== t) : [...e, t];
 }
-A("pg-photo-viewer", class extends O {
+M("pg-photo-viewer", class extends A {
 	static {
 		this.properties = {
 			photos: { attribute: !1 },
@@ -42139,14 +42157,14 @@ A("pg-photo-viewer", class extends O {
 		try {
 			await e(), this.fire("photos-changed");
 		} catch (e) {
-			this._error = D(e);
+			this._error = O(e);
 		} finally {
 			this._busy = !1;
 		}
 	}
 	_save() {
 		let e = this._photo;
-		return e ? this._run(() => gn(this.hass, e.id, {
+		return e ? this._run(() => hn(this.hass, e.id, {
 			tags: this._tags,
 			note: this._note
 		})) : Promise.resolve();
@@ -42154,12 +42172,12 @@ A("pg-photo-viewer", class extends O {
 	_setCover() {
 		let e = this._photo;
 		return e ? this._run(async () => {
-			await Yt(this.hass, this.plantId, e.id), this.coverId = e.id;
+			await Jt(this.hass, this.plantId, e.id), this.coverId = e.id;
 		}) : Promise.resolve();
 	}
 	async _delete() {
 		let e = this._photo, t = this.renderRoot.querySelector("pg-confirm-dialog");
-		e && t && await t.ask(this.t("viewer.delete_confirm"), F(e.taken_at, this.language), this.t("common.delete")) && await this._run(() => vn(this.hass, e.id));
+		e && t && await t.ask(this.t("viewer.delete_confirm"), I(e.taken_at, this.language), this.t("common.delete")) && await this._run(() => _n(this.hass, e.id));
 	}
 	_addTag(e) {
 		e.preventDefault();
@@ -42171,7 +42189,7 @@ A("pg-photo-viewer", class extends O {
 		["INPUT", "TEXTAREA"].includes(t.tagName) || (e.key === "ArrowLeft" && this._show(this._index - 1), e.key === "ArrowRight" && this._show(this._index + 1));
 	}
 	render() {
-		let { t: e } = this, t = this._photo, n = this.photos.length > 1, r = t?.id === this.coverId, i = this._tags.filter((e) => !ul.includes(e));
+		let { t: e } = this, t = this._photo, n = this.photos.length > 1, r = t?.id === this.coverId, i = this._tags.filter((e) => !dl.includes(e));
 		return S`
       <dialog @keydown=${this._onKey} aria-label=${e("detail.photos")}>
         ${t ? S`
@@ -42181,7 +42199,7 @@ A("pg-photo-viewer", class extends O {
                       src=${t.urls.medium}
                       srcset="${t.urls.medium} 1024w, ${t.urls.original} 2560w"
                       sizes="(max-width: 900px) 100vw, 70vw"
-                      alt=${e("viewer.taken", { date: F(t.taken_at, this.language) })}
+                      alt=${e("viewer.taken", { date: I(t.taken_at, this.language) })}
                     />
                     ${n ? S`
                             <button
@@ -42189,14 +42207,14 @@ A("pg-photo-viewer", class extends O {
                               @click=${() => this._show(this._index - 1)}
                               aria-label=${e("viewer.previous")}
                             >
-                              ${k("M15.41,16.58L10.83,12L15.41,7.41L14,6L8,12L14,18L15.41,16.58Z")}
+                              ${j("M15.41,16.58L10.83,12L15.41,7.41L14,6L8,12L14,18L15.41,16.58Z")}
                             </button>
                             <button
                               class="icon-button nav next"
                               @click=${() => this._show(this._index + 1)}
                               aria-label=${e("viewer.next")}
                             >
-                              ${k("M8.59,16.58L13.17,12L8.59,7.41L10,6L16,12L10,18L8.59,16.58Z")}
+                              ${j("M8.59,16.58L13.17,12L8.59,7.41L10,6L16,12L10,18L8.59,16.58Z")}
                             </button>
                             <span class="counter">${this._index + 1} / ${this.photos.length}</span>
                           ` : T}
@@ -42204,32 +42222,32 @@ A("pg-photo-viewer", class extends O {
                   <aside>
                     <div class="aside-header">
                       <h2>
-                        ${e("viewer.taken", { date: F(t.taken_at, this.language) })}
+                        ${e("viewer.taken", { date: I(t.taken_at, this.language) })}
                       </h2>
                       <button
                         class="icon-button"
                         @click=${this.close}
                         aria-label=${e("common.close")}
                       >
-                        ${k(u)}
+                        ${j(u)}
                       </button>
                     </div>
                     <div class="field">
                       <span>${e("viewer.tags")}</span>
                       <div class="chips">
-                        ${ul.map((t) => S`<button
+                        ${dl.map((t) => S`<button
                               class="chip"
                               aria-pressed=${this._tags.includes(t)}
-                              @click=${() => this._tags = fl(this._tags, t)}
+                              @click=${() => this._tags = pl(this._tags, t)}
                             >
-                              ${dl(t, e)}
+                              ${fl(t, e)}
                             </button>`)}
                         ${i.map((e) => S`<button
                               class="chip selected"
-                              @click=${() => this._tags = fl(this._tags, e)}
+                              @click=${() => this._tags = pl(this._tags, e)}
                               aria-label="${e} ✕"
                             >
-                              ${e} ${k(u)}
+                              ${e} ${j(u)}
                             </button>`)}
                       </div>
                       <form class="add-tag" @submit=${this._addTag}>
@@ -42240,7 +42258,7 @@ A("pg-photo-viewer", class extends O {
                           @input=${(e) => this._newTag = e.target.value}
                         />
                         <button class="icon-button" type="submit" aria-label=${e("viewer.add_tag")}>
-                          ${k(g)}
+                          ${j(g)}
                         </button>
                       </form>
                     </div>
@@ -42262,7 +42280,7 @@ A("pg-photo-viewer", class extends O {
                         ?disabled=${this._busy || r}
                         @click=${this._setCover}
                       >
-                        ${k(r ? he : "M12,15.39L8.24,17.66L9.23,13.38L5.91,10.5L10.29,10.13L12,6.09L13.71,10.13L18.09,10.5L14.77,13.38L15.76,17.66M22,9.24L14.81,8.63L12,2L9.19,8.63L2,9.24L7.45,13.97L5.82,21L12,17.27L18.18,21L16.54,13.97L22,9.24Z")}
+                        ${j(r ? he : "M12,15.39L8.24,17.66L9.23,13.38L5.91,10.5L10.29,10.13L12,6.09L13.71,10.13L18.09,10.5L14.77,13.38L15.76,17.66M22,9.24L14.81,8.63L12,2L9.19,8.63L2,9.24L7.45,13.97L5.82,21L12,17.27L18.18,21L16.54,13.97L22,9.24Z")}
                         ${e(r ? "viewer.is_cover" : "viewer.set_cover")}
                       </button>
                       <button
@@ -42270,7 +42288,7 @@ A("pg-photo-viewer", class extends O {
                         ?disabled=${this._busy}
                         @click=${() => this.fire("crop-photo", t)}
                       >
-                        ${k("M7,17V1H5V5H1V7H5V17A2,2 0 0,0 7,19H17V23H19V19H23V17M17,15H19V7C19,5.89 18.1,5 17,5H9V7H17V15Z")} ${e("viewer.crop")}
+                        ${j("M7,17V1H5V5H1V7H5V17A2,2 0 0,0 7,19H17V23H19V19H23V17M17,15H19V7C19,5.89 18.1,5 17,5H9V7H17V15Z")} ${e("viewer.crop")}
                       </button>
                       <a
                         class="button text"
@@ -42278,14 +42296,14 @@ A("pg-photo-viewer", class extends O {
                         target="_blank"
                         rel="noopener"
                       >
-                        ${k(h)} ${e("viewer.open_original")}
+                        ${j(h)} ${e("viewer.open_original")}
                       </a>
                       <button
                         class="button text danger"
                         ?disabled=${this._busy}
                         @click=${this._delete}
                       >
-                        ${k(p)} ${e("viewer.delete")}
+                        ${j(p)} ${e("viewer.delete")}
                       </button>
                     </div>
                   </aside>
@@ -42296,7 +42314,7 @@ A("pg-photo-viewer", class extends O {
     `;
 	}
 	static {
-		this.styles = [j, v`
+		this.styles = [N, v`
       dialog {
         width: min(1200px, calc(100vw - 24px));
         height: min(820px, calc(100vh - 24px));
@@ -42399,8 +42417,8 @@ A("pg-photo-viewer", class extends O {
 	}
 });
 // src/components/water-panel.ts
-var pl = 8;
-function ml(e, t, n) {
+var ml = 8;
+function hl(e, t, n) {
 	if (!e.length) return [];
 	let r = Math.max(5, ...e.map((e) => e.mm)), i = t / e.length;
 	return e.map((e, t) => {
@@ -42414,7 +42432,7 @@ function ml(e, t, n) {
 		};
 	});
 }
-A("pg-water-panel", class extends O {
+M("pg-water-panel", class extends A {
 	static {
 		this.properties = {
 			store: { attribute: !1 },
@@ -42437,38 +42455,38 @@ A("pg-water-panel", class extends O {
 	async _load() {
 		let e = this.plantId;
 		try {
-			let t = await Sn(this.hass, {
+			let t = await xn(this.hass, {
 				plant_id: e,
-				limit: pl
+				limit: ml
 			});
 			e === this.plantId && (this._events = t);
 		} catch (e) {
-			this._error = D(e);
+			this._error = O(e);
 		}
 	}
 	async _log() {
 		let e = await this.renderRoot.querySelector("pg-number-dialog")?.ask(this.t("water.log_title"), this.t("water.liters"), this.t("water.log_hint"));
 		if (e) try {
-			await Cn(this.hass, [{
+			await Sn(this.hass, [{
 				plant_id: this.plantId,
 				liters: e
 			}]), this._error = "", await this._load();
 		} catch (e) {
-			this._error = D(e);
+			this._error = O(e);
 		}
 	}
 	async _delete(e) {
 		if (await this.renderRoot.querySelector("pg-confirm-dialog")?.ask(this.t("water.delete_title"), this.t(e.zone_id ? "water.delete_zone" : "water.delete_manual"), this.t("common.delete"))) try {
-			await wn(this.hass, e.id), this._events = this._events.filter((t) => t.id !== e.id);
+			await Cn(this.hass, e.id), this._events = this._events.filter((t) => t.id !== e.id);
 		} catch (e) {
-			this._error = D(e);
+			this._error = O(e);
 		}
 	}
 	async _setMoisture(e) {
 		try {
-			await qt(this.hass, this.plantId, e), this._error = "";
+			await Kt(this.hass, this.plantId, e), this._error = "";
 		} catch (e) {
-			this._error = D(e);
+			this._error = O(e);
 		}
 	}
 	async _askScale(e, t) {
@@ -42484,17 +42502,17 @@ A("pg-water-panel", class extends O {
           class="button text"
           @click=${() => this.renderRoot.querySelector("pg-entity-picker")?.open()}
         >
-          ${k(Oe)} ${e("moisture.link")}
+          ${j(Oe)} ${e("moisture.link")}
         </button>
       </p>`;
-		let i = this.hass?.states[r], a = i?.attributes.friendly_name ?? r, o = i?.attributes.unit_of_measurement ?? "", s = this.store?.water?.plants?.[this.plantId]?.moisture, c = this.store?.water?.plants?.[this.plantId]?.model_depletion, l = (e) => e === null ? "–" : `${I(e, t, 1)} ${o}`.trim();
+		let i = this.hass?.states[r], a = i?.attributes.friendly_name ?? r, o = i?.attributes.unit_of_measurement ?? "", s = this.store?.water?.plants?.[this.plantId]?.moisture, c = this.store?.water?.plants?.[this.plantId]?.model_depletion, l = (e) => e === null ? "–" : `${L(e, t, 1)} ${o}`.trim();
 		return S`<div class="moisture">
       <p>
-        ${k(Oe)}
+        ${j(Oe)}
         <strong>${a}</strong>
         ${s?.status === "ok" ? S`${l(s.value)}
                 <span class="muted small"
-                  >${c == null ? e("moisture.measured") : e("moisture.measured_model", { mm: I(c, t, 0) })}</span
+                  >${c == null ? e("moisture.measured") : e("moisture.measured_model", { mm: L(c, t, 0) })}</span
                 >` : S`<span class="muted small"
                 >${e(s?.status === "learning" ? "moisture.learning" : "moisture.unavailable")}</span
               >`}
@@ -42526,7 +42544,7 @@ A("pg-water-panel", class extends O {
 			moisture_dry: null
 		})}
         >
-          ${k(ne)}
+          ${j(ne)}
         </button>
       </p>
     </div>`;
@@ -42545,8 +42563,8 @@ A("pg-water-panel", class extends O {
 		return S`<div class="balance">
       <p class=${e.needs_water ? "thirsty" : ""}>
         ${t(e.needs_water ? "balance.thirsty" : "balance.fine", {
-			used: I(e.depletion, n, 0),
-			total: I(e.taw, n, 0)
+			used: L(e.depletion, n, 0),
+			total: L(e.taw, n, 0)
 		})}
       </p>
       <div
@@ -42559,36 +42577,36 @@ A("pg-water-panel", class extends O {
       >
         <span
           class="used"
-          style="width: ${as(e) * 100}%; background: ${os(e)}"
+          style="width: ${os(e) * 100}%; background: ${ss(e)}"
         ></span>
         <span class="threshold" style="left: ${r * 100}%"></span>
       </div>
       <p class="muted small">
         ${t("balance.soil", {
 			soil: t(`soil.${e.soil}`),
-			depth: I(e.root_depth_m * 100, n, 0),
-			raw: I(e.raw, n, 0)
+			depth: L(e.root_depth_m * 100, n, 0),
+			raw: L(e.raw, n, 0)
 		})}
         ${e.sheltered ? ` · ${t("balance.sheltered")}` : ""}
       </p>
       ${e.frost === null ? T : S`<p class="frost">
-              ${t("balance.frost", { temp: I(e.frost, n, 0) })}
+              ${t("balance.frost", { temp: L(e.frost, n, 0) })}
             </p>`}
     </div>`;
 	}
 	render() {
-		let { t: e, language: t } = this, n = this.store?.irrigation.plants[this.plantId], r = ml(n?.days ?? [], 280, 48);
+		let { t: e, language: t } = this, n = this.store?.irrigation.plants[this.plantId], r = hl(n?.days ?? [], 280, 48);
 		return S`
       <div class="block-header">
         <h3>${e("water.title")}</h3>
         <button class="button text" @click=${this._log}>
-          ${k("M18.5 7.47C17.76 8.2 17.57 9.25 17.92 10.15L15 13.07V11C15 10.45 14.55 10 14 10H12.97C13 9.83 13 9.67 13 9.5C13 6.46 10.54 4 7.5 4S2 6.46 2 9.5C2 11.21 2.78 12.73 4 13.74V20C4 20.55 4.45 21 5 21H14C14.55 21 15 20.55 15 20V15.89L19.33 11.56C20.23 11.91 21.28 11.73 22 11L18.5 7.47M4.05 10C4.03 9.83 4 9.67 4 9.5C4 7.57 5.57 6 7.5 6S11 7.57 11 9.5C11 9.67 10.97 9.83 10.95 10M13 19H6V12H13V19Z")} ${e("water.log")}
+          ${j("M18.5 7.47C17.76 8.2 17.57 9.25 17.92 10.15L15 13.07V11C15 10.45 14.55 10 14 10H12.97C13 9.83 13 9.67 13 9.5C13 6.46 10.54 4 7.5 4S2 6.46 2 9.5C2 11.21 2.78 12.73 4 13.74V20C4 20.55 4.45 21 5 21H14C14.55 21 15 20.55 15 20V15.89L19.33 11.56C20.23 11.91 21.28 11.73 22 11L18.5 7.47M4.05 10C4.03 9.83 4 9.67 4 9.5C4 7.57 5.57 6 7.5 6S11 7.57 11 9.5C11 9.67 10.97 9.83 10.95 10M13 19H6V12H13V19Z")} ${e("water.log")}
         </button>
       </div>
       ${n ? S`<p class="summary">
               ${e("water.summary", {
 			today: Gi(n.today_l, t),
-			mm: I(n.today_mm, t, 1),
+			mm: L(n.today_mm, t, 1),
 			total: Gi(n.total_l, t)
 		})}
             </p>` : S`<p class="muted">${e("water.none")}</p>`}
@@ -42601,7 +42619,7 @@ A("pg-water-panel", class extends O {
                 aria-label=${e("water.chart")}
               >
                 ${r.map((e) => C`<rect x=${e.x} y=${e.y} width=${e.w} height=${e.h} rx="1.5">
-                    <title>${e.day.day}: ${I(e.day.mm, t, 1)} mm</title>
+                    <title>${e.day.day}: ${L(e.day.mm, t, 1)} mm</title>
                   </rect>`)}
               </svg>
               <p class="muted small">${e("water.chart")}</p>` : T}
@@ -42611,7 +42629,7 @@ A("pg-water-panel", class extends O {
 			return S`<li>
                   <div>
                     <strong>${this._source(n)}</strong>
-                    <span class="muted small">${z(n.ended_at, t)}</span>
+                    <span class="muted small">${B(n.ended_at, t)}</span>
                     <span class="muted small">${this._flags(n)}</span>
                   </div>
                   <span>${r ? Gi(r.liters, t) : ""}</span>
@@ -42621,7 +42639,7 @@ A("pg-water-panel", class extends O {
                     title=${e("water.delete_title")}
                     @click=${() => this._delete(n)}
                   >
-                    ${k(p)}
+                    ${j(p)}
                   </button>
                 </li>`;
 		})}
@@ -42638,7 +42656,7 @@ A("pg-water-panel", class extends O {
     `;
 	}
 	static {
-		this.styles = [j, v`
+		this.styles = [N, v`
       :host {
         display: block;
       }
@@ -42734,12 +42752,12 @@ A("pg-water-panel", class extends O {
 	}
 });
 // src/components/ai-panel.ts
-var hl = 3, gl = {
+var gl = 3, _l = {
 	category: "category",
 	water_need: "water",
 	light: "light"
 };
-A("pg-ai-panel", class extends O {
+M("pg-ai-panel", class extends A {
 	static {
 		this.properties = {
 			store: { attribute: !1 },
@@ -42767,10 +42785,10 @@ A("pg-ai-panel", class extends O {
 	}
 	async _load() {
 		try {
-			let [e, t] = await Promise.all([Dn(this.hass), kn(this.hass, this.plantId)]);
+			let [e, t] = await Promise.all([En(this.hass), On(this.hass, this.plantId)]);
 			this._status = e, this._record = t;
 		} catch (e) {
-			this._error = D(e);
+			this._error = O(e);
 		}
 	}
 	async _open() {
@@ -42778,46 +42796,46 @@ A("pg-ai-panel", class extends O {
 	}
 	async _updateEstimate() {
 		try {
-			this._estimate = await jn(this.hass, this._chosen.size);
+			this._estimate = await An(this.hass, this._chosen.size);
 		} catch {
 			this._estimate = null;
 		}
 	}
 	_toggle(e) {
 		let t = new Map(this._chosen);
-		t.has(e.id) ? t.delete(e.id) : t.size < hl && t.set(e.id, "auto"), this._chosen = t, this._updateEstimate();
+		t.has(e.id) ? t.delete(e.id) : t.size < gl && t.set(e.id, "auto"), this._chosen = t, this._updateEstimate();
 	}
 	async _start() {
 		this._busy = !0, this._error = "";
 		try {
-			this._record = await On(this.hass, this.plantId, [...this._chosen].map(([e, t]) => ({
+			this._record = await Dn(this.hass, this.plantId, [...this._chosen].map(([e, t]) => ({
 				photo_id: e,
 				organ: t
 			}))), this.renderRoot.querySelector("dialog")?.close();
 		} catch (e) {
-			this._error = D(e);
+			this._error = O(e);
 		} finally {
 			this._busy = !1;
 		}
 	}
 	async _decide(e, t) {
 		try {
-			this._record = await An(this.hass, this.plantId, e.key, t), this._error = "";
+			this._record = await kn(this.hass, this.plantId, e.key, t), this._error = "";
 		} catch (e) {
-			this._error = D(e);
+			this._error = O(e);
 		}
 	}
 	_value(e, t) {
 		let { t: n, language: r } = this;
 		if (t == null || t === "") return "–";
-		let i = gl[e];
+		let i = _l[e];
 		if (i) return n(`${i}.${String(t)}`);
-		if (e === "min_temperature_c") return `${I(Number(t), r, 0)} °C`;
-		if (e === "crown_diameter_m") return `${I(Number(t), r, 1)} m`;
+		if (e === "min_temperature_c") return `${L(Number(t), r, 0)} °C`;
+		if (e === "crown_diameter_m") return `${L(Number(t), r, 1)} m`;
 		if (e === "age") return Ui(Number(t), n);
 		if (e === "size" && typeof t == "object") {
 			let e = t;
-			return [e.height_cm === null ? "" : `${n("field.height")} ${R(e.height_cm, r)}`, e.width_cm === null ? "" : `${n("field.width")} ${R(e.width_cm, r)}`].filter(Boolean).join(", ");
+			return [e.height_cm === null ? "" : `${n("field.height")} ${z(e.height_cm, r)}`, e.width_cm === null ? "" : `${n("field.width")} ${z(e.width_cm, r)}`].filter(Boolean).join(", ");
 		}
 		return String(t);
 	}
@@ -42844,7 +42862,7 @@ A("pg-ai-panel", class extends O {
       <div class="block-header">
         <h3>${e("ai.title")}</h3>
         <button class="button text" ?disabled=${!this.photos.length} @click=${this._open}>
-          ${k(d)} ${e("ai.identify")}
+          ${j(d)} ${e("ai.identify")}
         </button>
       </div>
       ${this.photos.length ? T : S`<p class="muted small">${e("ai.needs_photo")}</p>`}
@@ -42855,7 +42873,7 @@ A("pg-ai-panel", class extends O {
         <div class="block-header">
           <h3>${e("ai.title")}</h3>
           <a class="button text" href="/config/integrations/integration/plant_garden">
-            ${k(h)} ${e("ai.setup_link")}
+            ${j(h)} ${e("ai.setup_link")}
           </a>
         </div>
         <p class="muted small">${e("ai.setup")}</p>
@@ -42866,7 +42884,7 @@ A("pg-ai-panel", class extends O {
 		return S`
       <p class="muted small">
         ${t("ai.from", {
-			date: F(e.created, n),
+			date: I(e.created, n),
 			model: e.provider ?? "Pl@ntNet"
 		})}
       </p>
@@ -42921,7 +42939,7 @@ A("pg-ai-panel", class extends O {
                   aria-label=${t("ai.accept")}
                   @click=${() => this._decide(e, !0)}
                 >
-                  ${k(c)}
+                  ${j(c)}
                 </button>
                 <button
                   class="icon-button small"
@@ -42929,14 +42947,14 @@ A("pg-ai-panel", class extends O {
                   aria-label=${t("ai.reject")}
                   @click=${() => this._decide(e, !1)}
                 >
-                  ${k(u)}
+                  ${j(u)}
                 </button>` : e.state === "differs" ? S`<button
                   class="icon-button small"
                   title=${t("ai.reject")}
                   aria-label=${t("ai.reject")}
                   @click=${() => this._decide(e, !1)}
                 >
-                  ${k(u)}
+                  ${j(u)}
                 </button>` : S`<span class="muted small">${t(`ai.state_${e.state}`)}</span>`}
       </span>
     </li>`;
@@ -42946,7 +42964,7 @@ A("pg-ai-panel", class extends O {
 		return S`<dialog aria-labelledby="ai-title">
       <div class="dialog-header"><h2 id="ai-title">${t("ai.identify")}</h2></div>
       <div class="dialog-body">
-        <p class="small">${t("ai.choose", { max: hl })}</p>
+        <p class="small">${t("ai.choose", { max: gl })}</p>
         <div class="photos">
           ${this.photos.map((e) => {
 			let r = this._chosen.get(e.id);
@@ -42956,7 +42974,7 @@ A("pg-ai-panel", class extends O {
                 aria-pressed=${r !== void 0}
                 @click=${() => this._toggle(e)}
               >
-                <img src=${e.urls.thumb} alt=${F(e.taken_at, n)} />
+                <img src=${e.urls.thumb} alt=${I(e.taken_at, n)} />
               </button>
               ${r ? S`<select
                       aria-label=${t("ai.organ")}
@@ -42965,7 +42983,7 @@ A("pg-ai-panel", class extends O {
 				n.set(e.id, t.target.value), this._chosen = n;
 			}}
                     >
-                      ${Fi.map((e) => S`<option value=${e} ?selected=${e === r}>
+                      ${Pi.map((e) => S`<option value=${e} ?selected=${e === r}>
                             ${t(`organ.${e}`)}
                           </option>`)}
                     </select>` : T}
@@ -42975,7 +42993,7 @@ A("pg-ai-panel", class extends O {
         <p class="muted small">${t("ai.tip_reference")}</p>
         ${e.plantnet ? T : S`<p class="muted small">${t("ai.no_plantnet")}</p>`}
         <p class="small">
-          ${r?.cost === null || r === null ? t("ai.cost_unknown") : t("ai.cost", { cost: L(r.cost, r.currency, n) })}
+          ${r?.cost === null || r === null ? t("ai.cost_unknown") : t("ai.cost", { cost: R(r.cost, r.currency, n) })}
         </p>
         ${this._error ? S`<p class="error-text" role="alert">${this._error}</p>` : T}
       </div>
@@ -42993,7 +43011,7 @@ A("pg-ai-panel", class extends O {
     </dialog>`;
 	}
 	static {
-		this.styles = [j, v`
+		this.styles = [N, v`
       :host {
         display: block;
       }
@@ -43108,8 +43126,8 @@ A("pg-ai-panel", class extends O {
 	}
 });
 // src/util/markdown.ts
-var _l = /(\*\*[^*]+\*\*|__[^_]+__|\*[^*\s][^*]*\*|_[^_\s][^_]*_|`[^`]+`|\[[^\]]+\]\([^)\s]+\))/;
-function vl(e) {
+var vl = /(\*\*[^*]+\*\*|__[^_]+__|\*[^*\s][^*]*\*|_[^_\s][^_]*_|`[^`]+`|\[[^\]]+\]\([^)\s]+\))/;
+function yl(e) {
 	try {
 		let t = new URL(e);
 		return t.protocol === "https:" || t.protocol === "http:" ? t.href : null;
@@ -43120,7 +43138,7 @@ function vl(e) {
 function $(e) {
 	let t = [], n = e;
 	for (; n;) {
-		let e = _l.exec(n);
+		let e = vl.exec(n);
 		if (!e) {
 			t.push(n);
 			break;
@@ -43130,20 +43148,20 @@ function $(e) {
 		if (r.startsWith("**") || r.startsWith("__")) t.push(S`<strong>${$(r.slice(2, -2))}</strong>`);
 		else if (r.startsWith("`")) t.push(S`<code>${r.slice(1, -1)}</code>`);
 		else if (r.startsWith("[")) {
-			let [, e = "", n = ""] = /^\[([^\]]+)\]\(([^)\s]+)\)$/.exec(r) ?? [], i = vl(n);
+			let [, e = "", n = ""] = /^\[([^\]]+)\]\(([^)\s]+)\)$/.exec(r) ?? [], i = yl(n);
 			t.push(i ? S`<a href=${i} target="_blank" rel="noopener noreferrer">${$(e)}</a>` : e);
 		} else t.push(S`<em>${$(r.slice(1, -1))}</em>`);
 		n = n.slice(e.index + r.length);
 	}
 	return t;
 }
-function yl(e) {
+function bl(e) {
 	return e.flatMap((e, t) => t ? [S`<br />`, ...$(e)] : $(e));
 }
-var bl = /^\s*[-*•]\s+(.*)$/, xl = /^\s*\d+[.)]\s+(.*)$/, Sl = /^(#{1,3})\s+(.*)$/;
-function Cl(e) {
+var xl = /^\s*[-*•]\s+(.*)$/, Sl = /^\s*\d+[.)]\s+(.*)$/, Cl = /^(#{1,3})\s+(.*)$/;
+function wl(e) {
 	let t = [], n = e.replace(/\r\n?/g, "\n").split("\n"), r = [], i = null, a = () => {
-		if (r.length && t.push(S`<p>${yl(r)}</p>`), r = [], i) {
+		if (r.length && t.push(S`<p>${bl(r)}</p>`), r = [], i) {
 			let e = i.items.map((e) => S`<li>${$(e)}</li>`);
 			t.push(i.ordered ? S`<ol>
               ${e}
@@ -43154,7 +43172,7 @@ function Cl(e) {
 		i = null;
 	};
 	for (let e of n) {
-		let n = e.trimEnd(), o = Sl.exec(n), s = bl.exec(n), c = xl.exec(n);
+		let n = e.trimEnd(), o = Cl.exec(n), s = xl.exec(n), c = Sl.exec(n);
 		if (!n.trim()) a();
 		else if (o) a(), t.push(S`<h4>${$(o[2] ?? "")}</h4>`);
 		else if (s || c) {
@@ -43167,7 +43185,7 @@ function Cl(e) {
 	}
 	return a(), t.length ? S`${t}` : S`${T}`;
 }
-A("pg-assistant-panel", class extends O {
+M("pg-assistant-panel", class extends A {
 	static {
 		this.properties = {
 			store: { attribute: !1 },
@@ -43198,14 +43216,14 @@ A("pg-assistant-panel", class extends O {
 	async _load() {
 		try {
 			let [e, t, n, r] = await Promise.all([
-				Dn(this.hass),
-				Qn(this.hass, this.plantId ?? void 0),
-				tr(this.hass, this.plantId),
-				xr(this.hass, this.plantId)
+				En(this.hass),
+				Zn(this.hass, this.plantId ?? void 0),
+				er(this.hass, this.plantId),
+				br(this.hass, this.plantId)
 			]);
 			this._status = e, this._questions = t, this._tips = n, this._messages = r;
 		} catch (e) {
-			this._error = D(e);
+			this._error = O(e);
 		}
 	}
 	async _run(e, t) {
@@ -43213,25 +43231,25 @@ A("pg-assistant-panel", class extends O {
 		try {
 			await t();
 		} catch (e) {
-			this._error = D(e);
+			this._error = O(e);
 		} finally {
 			this._busy = "";
 		}
 	}
 	_tipsNow() {
 		return this._run("tips", async () => {
-			this._tips = await yr(this.hass, this.plantId), this._questions = await Qn(this.hass, this.plantId ?? void 0);
+			this._tips = await vr(this.hass, this.plantId), this._questions = await Zn(this.hass, this.plantId ?? void 0);
 		});
 	}
 	_decide(e, t) {
 		return this._run(e.id, async () => {
-			this._tips = await br(this.hass, this.plantId, e.id, t);
+			this._tips = await yr(this.hass, this.plantId, e.id, t);
 		});
 	}
 	_answer(e, t, n = !1) {
 		let r = t ? String(new FormData(t).get("answer") ?? "").trim() : "";
 		return !n && !r ? Promise.resolve() : this._run(e.id, async () => {
-			await $n(this.hass, e.id, n ? { dismiss: !0 } : { answer: r }), this._questions = this._questions.filter((t) => t.id !== e.id);
+			await Qn(this.hass, e.id, n ? { dismiss: !0 } : { answer: r }), this._questions = this._questions.filter((t) => t.id !== e.id);
 		});
 	}
 	async _send(e) {
@@ -43240,7 +43258,7 @@ A("pg-assistant-panel", class extends O {
 		if (n && this._pending === null) {
 			this._pending = n, this._streaming = "", this._error = "", t && (t.value = "");
 			try {
-				let e = await Cr(this.hass, this.plantId, n, (e) => {
+				let e = await Sr(this.hass, this.plantId, n, (e) => {
 					this._streaming += e;
 				}), t = (/* @__PURE__ */ new Date()).toISOString();
 				this._messages = [
@@ -43256,7 +43274,7 @@ A("pg-assistant-panel", class extends O {
 					e
 				];
 			} catch (e) {
-				this._error = D(e), t && !t.value && (t.value = n);
+				this._error = O(e), t && !t.value && (t.value = n);
 			} finally {
 				this._pending = null, this._streaming = "";
 			}
@@ -43274,7 +43292,7 @@ A("pg-assistant-panel", class extends O {
     ` : S`<div class="block-header">
           <h3>${e("assistant.title")}</h3>
           <a class="button text" href="/config/integrations/integration/plant_garden">
-            ${k(h)} ${e("ai.setup_link")}
+            ${j(h)} ${e("ai.setup_link")}
           </a>
         </div>
         <p class="muted small">${e("assistant.setup")}</p>` : T;
@@ -43312,7 +43330,7 @@ A("pg-assistant-panel", class extends O {
                 title=${e("assistant.dismiss")}
                 @click=${() => this._answer(t, null, !0)}
               >
-                ${k(u)}
+                ${j(u)}
               </button>
             </div>
           </form>`)}
@@ -43324,13 +43342,13 @@ A("pg-assistant-panel", class extends O {
       <div class="block-header">
         <h3>${e("assistant.tips")}</h3>
         <button class="button text" ?disabled=${this._busy === "tips"} @click=${this._tipsNow}>
-          ${k(d)}
+          ${j(d)}
           ${this._busy === "tips" ? e("assistant.thinking") : e(n ? "assistant.tips_again" : "assistant.tips_get")}
         </button>
       </div>
       ${n ? S`<p class="muted small">
                 ${e(n.weekly ? "assistant.tips_weekly" : "assistant.tips_from", {
-			date: z(n.created, t),
+			date: B(n.created, t),
 			model: n.model
 		})}
               </p>
@@ -43344,7 +43362,7 @@ A("pg-assistant-panel", class extends O {
 		return S`<li>
       <strong>${e.title}</strong>
       ${n ? S`<a class="muted small" href=${`${this.prefix}/plants/${n.id}`}>${n.name}</a>` : T}
-      <div class="markdown">${Cl(e.text)}</div>
+      <div class="markdown">${wl(e.text)}</div>
       ${e.task ? S`<div class="proposal small">
               <span>
                 ${t("assistant.task_proposal", { title: e.task.title })}
@@ -43355,7 +43373,7 @@ A("pg-assistant-panel", class extends O {
                         ?disabled=${this._busy === e.id}
                         @click=${() => this._decide(e, !0)}
                       >
-                        ${k(c)} ${t("assistant.take_over")}
+                        ${j(c)} ${t("assistant.take_over")}
                       </button>
                       <button
                         class="icon-button small"
@@ -43363,7 +43381,7 @@ A("pg-assistant-panel", class extends O {
                         title=${t("ai.reject")}
                         @click=${() => this._decide(e, !1)}
                       >
-                        ${k(u)}
+                        ${j(u)}
                       </button>` : S`<span class="muted"
                       >${t(e.state === "accepted" ? "assistant.taken_over" : "ai.state_rejected")}</span
                     >`}
@@ -43380,10 +43398,10 @@ A("pg-assistant-panel", class extends O {
                 aria-label=${e("assistant.clear")}
                 title=${e("assistant.clear")}
                 @click=${() => this._run("clear", async () => {
-			await Sr(this.hass, this.plantId), this._messages = [];
+			await xr(this.hass, this.plantId), this._messages = [];
 		})}
               >
-                ${k("M15,16H19V18H15V16M15,8H22V10H15V8M15,12H21V14H15V12M11,10V18H5V10H11M13,8H3V18A2,2 0 0,0 5,20H11A2,2 0 0,0 13,18V8M14,5H11L10,4H6L5,5H2V7H14V5Z")}
+                ${j("M15,16H19V18H15V16M15,8H22V10H15V8M15,12H21V14H15V12M11,10V18H5V10H11M13,8H3V18A2,2 0 0,0 5,20H11A2,2 0 0,0 13,18V8M14,5H11L10,4H6L5,5H2V7H14V5Z")}
               </button>` : T}
       </div>
       <div class="messages" aria-live="polite">
@@ -43406,7 +43424,7 @@ A("pg-assistant-panel", class extends O {
           title=${e("assistant.send")}
           ?disabled=${this._pending !== null}
         >
-          ${k("M2,21L23,12L2,3V10L17,12L2,14V21Z")}
+          ${j("M2,21L23,12L2,3V10L17,12L2,14V21Z")}
         </button>
       </form>
       <p class="muted small">${e("assistant.cost_hint")}</p>
@@ -43414,11 +43432,11 @@ A("pg-assistant-panel", class extends O {
 	}
 	_renderMessage(e, t) {
 		return S`<div class="message ${e}">
-      ${e === "assistant" ? S`<div class="markdown">${Cl(t)}</div>` : t}
+      ${e === "assistant" ? S`<div class="markdown">${wl(t)}</div>` : t}
     </div>`;
 	}
 	static {
-		this.styles = [j, v`
+		this.styles = [N, v`
       :host {
         display: grid;
         gap: 16px;
@@ -43531,11 +43549,11 @@ A("pg-assistant-panel", class extends O {
 	}
 });
 // src/components/knowledge-panel.ts
-function wl(e) {
+function Tl(e) {
 	let t = new Intl.DateTimeFormat(e, { month: "short" });
 	return Array.from({ length: 12 }, (e, n) => t.format(new Date(2026, n, 1)));
 }
-A("pg-knowledge-panel", class extends O {
+M("pg-knowledge-panel", class extends A {
 	static {
 		this.properties = {
 			store: { attribute: !1 },
@@ -43557,7 +43575,7 @@ A("pg-knowledge-panel", class extends O {
 	async _research() {
 		this._busy = !0, this._error = "";
 		try {
-			let e = await Ar(this.hass, this.plantId), t = this.store.research;
+			let e = await kr(this.hass, this.plantId), t = this.store.research;
 			t && this.store.setResearch({
 				...t,
 				plants: {
@@ -43570,7 +43588,7 @@ A("pg-knowledge-panel", class extends O {
 				queue: t.queue.filter((e) => e !== this.plantId)
 			});
 		} catch (e) {
-			this._error = D(e);
+			this._error = O(e);
 		} finally {
 			this._busy = !1;
 		}
@@ -43580,7 +43598,7 @@ A("pg-knowledge-panel", class extends O {
 		try {
 			for (let t of e) {
 				this._taking = t;
-				let e = await Nr(this.hass, this.plantId, t), n = this.store.research;
+				let e = await Mr(this.hass, this.plantId, t), n = this.store.research;
 				if (n) {
 					let t = n.plants[this.plantId];
 					this.store.setResearch({
@@ -43596,7 +43614,7 @@ A("pg-knowledge-panel", class extends O {
 				}
 			}
 		} catch (e) {
-			this._error = D(e);
+			this._error = O(e);
 		} finally {
 			this._taking = null;
 		}
@@ -43604,18 +43622,18 @@ A("pg-knowledge-panel", class extends O {
 	async _delete() {
 		let e = this.renderRoot.querySelector("pg-confirm-dialog"), t = this.store.getPlant(this.plantId);
 		if (e && t && await e.ask(this.t("knowledge.delete_title"), this.t("knowledge.delete_body", { name: t.name }), this.t("common.delete"))) try {
-			await jr(this.hass, this.plantId);
+			await Ar(this.hass, this.plantId);
 		} catch (e) {
-			this._error = D(e);
+			this._error = O(e);
 		}
 	}
 	render() {
 		let { t: e } = this, t = this.store?.research, n = t?.plants[this.plantId], r = this._busy || t?.running === this.plantId;
 		return S`
       <div class="header">
-        <h3>${k(i)} ${e("knowledge.title")}</h3>
+        <h3>${j(i)} ${e("knowledge.title")}</h3>
         ${n && !r ? S`<button class="button text danger" @click=${this._delete}>
-                ${k(p)} ${e("knowledge.delete")}
+                ${j(p)} ${e("knowledge.delete")}
               </button>` : T}
       </div>
       ${r ? S`<p class="muted" role="status">${e("knowledge.researching")}</p>` : n ? this._renderKnowledge(n) : this._renderEmpty()}
@@ -43634,30 +43652,30 @@ A("pg-knowledge-panel", class extends O {
       <p class="muted small">
         ${n.schedule === "off" ? e("knowledge.schedule_off") : a >= 0 && n.next_run ? e("knowledge.queued", {
 			position: a + 1,
-			time: z(n.next_run, t)
+			time: B(n.next_run, t)
 		}) : T}
-        ${n.estimate === null ? T : e("research.cost", { cost: L(n.estimate, n.currency, t) })}
+        ${n.estimate === null ? T : e("research.cost", { cost: R(n.estimate, n.currency, t) })}
       </p>
       <div class="actions">
         <button class="button" ?disabled=${n.running !== null} @click=${this._research}>
-          ${k(i)} ${e("knowledge.research")}
+          ${j(i)} ${e("knowledge.research")}
         </button>
       </div>
     `;
 	}
 	_renderKnowledge(e) {
-		let { t: n, language: r } = this, i = wl(r);
+		let { t: n, language: r } = this, i = Tl(r);
 		return S`
       ${e.summary ? S`<p class="summary">${e.summary}</p>` : T}
       ${e.warnings.length ? S`<ul class="warnings">
-              ${e.warnings.map((e) => S`<li>${k(t)} ${e}</li>`)}
+              ${e.warnings.map((e) => S`<li>${j(t)} ${e}</li>`)}
             </ul>` : T}
       ${e.sections.map((e) => S`<details
             class="topic"
             ?open=${e.topic === "watering" || e.topic === "pruning"}
           >
             <summary>${n(`knowledge.topic_${e.topic}`)}</summary>
-            <div class="text">${Cl(e.text)}</div>
+            <div class="text">${wl(e.text)}</div>
           </details>`)}
       ${e.calendar.length ? S`<h4>${n("knowledge.calendar")}</h4>
               <ul class="calendar">
@@ -43667,13 +43685,13 @@ A("pg-knowledge-panel", class extends O {
                       >
                       <span>${e.task}</span>
                       ${e.task_id ? S`<span class="muted small taken"
-                              >${k(c)} ${n("knowledge.task_taken")}</span
+                              >${j(c)} ${n("knowledge.task_taken")}</span
                             >` : S`<button
                               class="button text small"
                               ?disabled=${this._taking !== null}
                               @click=${() => void this._takeOver([t])}
                             >
-                              ${k(g)} ${n("knowledge.task_take")}
+                              ${j(g)} ${n("knowledge.task_take")}
                             </button>`}
                     </li>`)}
               </ul>
@@ -43683,27 +43701,27 @@ A("pg-knowledge-panel", class extends O {
                         ?disabled=${this._taking !== null}
                         @click=${() => void this._takeOver(e.calendar.flatMap((e, t) => e.task_id ? [] : [t]))}
                       >
-                        ${k("M19 3H18V1H16V3H8V1H6V3H5C3.9 3 3 3.9 3 5V19C3 20.11 3.9 21 5 21H19C20.11 21 21 20.11 21 19V5C21 3.9 20.11 3 19 3M19 19H5V9H19V19M5 7V5H19V7H5M10.56 17.46L16.5 11.53L15.43 10.47L10.56 15.34L8.45 13.23L7.39 14.29L10.56 17.46Z")} ${n("knowledge.tasks_take_all")}
+                        ${j("M19 3H18V1H16V3H8V1H6V3H5C3.9 3 3 3.9 3 5V19C3 20.11 3.9 21 5 21H19C20.11 21 21 20.11 21 19V5C21 3.9 20.11 3 19 3M19 19H5V9H19V19M5 7V5H19V7H5M10.56 17.46L16.5 11.53L15.43 10.47L10.56 15.34L8.45 13.23L7.39 14.29L10.56 17.46Z")} ${n("knowledge.tasks_take_all")}
                       </button>
                     </div>` : T}` : T}
       ${e.sources.length ? S`<h4>${n("knowledge.sources")}</h4>
               <ul class="sources">
                 ${e.sources.map((e) => S`<li>
                       <a href=${e.url} target="_blank" rel="noopener noreferrer">
-                        ${e.title} ${k(h)}
+                        ${e.title} ${j(h)}
                       </a>
                     </li>`)}
               </ul>` : T}
       <p class="muted small meta">
         ${n(`knowledge.method_${e.method}`)} ·
-        ${n("knowledge.researched", { time: z(e.researched_at, r) })} ·
+        ${n("knowledge.researched", { time: B(e.researched_at, r) })} ·
         ${e.model}
-        ${e.cost === null ? T : S` · ${L(e.cost, this.store.research?.currency ?? "USD", r)}`}
+        ${e.cost === null ? T : S` · ${R(e.cost, this.store.research?.currency ?? "USD", r)}`}
       </p>
     `;
 	}
 	static {
-		this.styles = [j, v`
+		this.styles = [N, v`
       :host {
         display: grid;
         gap: 8px;
@@ -43813,13 +43831,13 @@ A("pg-knowledge-panel", class extends O {
 	}
 });
 // src/components/photo-compare.ts
-var Tl = {
+var El = {
 	more: Se,
 	same: xe,
 	less: be,
 	unclear: xe
 };
-A("pg-photo-compare", class extends O {
+M("pg-photo-compare", class extends A {
 	static {
 		this.properties = {
 			store: { attribute: !1 },
@@ -43844,9 +43862,9 @@ A("pg-photo-compare", class extends O {
 	}
 	async _load() {
 		try {
-			this._comparison = await Pr(this.hass, this.plantId);
+			this._comparison = await Nr(this.hass, this.plantId);
 		} catch (e) {
-			this._error = D(e);
+			this._error = O(e);
 		}
 	}
 	async _compare() {
@@ -43854,9 +43872,9 @@ A("pg-photo-compare", class extends O {
 		if (e) {
 			this._busy = !0, this._error = "";
 			try {
-				this._comparison = await Fr(this.hass, e.id);
+				this._comparison = await Pr(this.hass, e.id);
 			} catch (e) {
-				this._error = D(e);
+				this._error = O(e);
 			} finally {
 				this._busy = !1;
 			}
@@ -43866,7 +43884,7 @@ A("pg-photo-compare", class extends O {
 		let { t: e } = this, t = this._comparison, n = this.photos.length >= 2 && (!t || t.photo_id !== this.photos[0]?.id);
 		return S`
       <div class="header">
-        <h3>${k("M9 14H2V16H9V19L13 15L9 11V14M15 13V10H22V8H15V5L11 9L15 13Z")} ${e("compare.title")}</h3>
+        <h3>${j("M9 14H2V16H9V19L13 15L9 11V14M15 13V10H22V8H15V5L11 9L15 13Z")} ${e("compare.title")}</h3>
         ${n ? S`<button class="button text" ?disabled=${this._busy} @click=${this._compare}>
                 ${this._busy ? e("compare.running") : e("compare.run")}
               </button>` : T}
@@ -43882,7 +43900,7 @@ A("pg-photo-compare", class extends O {
 		let n = this.photos.find((t) => t.id === e);
 		return S`<figure>
       ${n ? S`<img src=${n.urls.thumb} alt="" loading="lazy" />` : S`<span class="gone"></span>`}
-      <figcaption class="small">${F(t, this.language)}</figcaption>
+      <figcaption class="small">${I(t, this.language)}</figcaption>
     </figure>`;
 	}
 	_renderComparison(e) {
@@ -43893,7 +43911,7 @@ A("pg-photo-compare", class extends O {
         <span class="arrow" aria-hidden="true">→</span>
         ${this._thumb(e.photo_id, e.taken_at)}
         <span class="growth ${e.growth}">
-          ${k(Tl[e.growth])} ${n(`compare.growth_${e.growth}`)}
+          ${j(El[e.growth])} ${n(`compare.growth_${e.growth}`)}
         </span>
       </div>
       ${e.summary ? S`<p>${e.summary}</p>` : T}
@@ -43902,7 +43920,7 @@ A("pg-photo-compare", class extends O {
             </ul>` : T}
       ${e.concerns.length ? S`<ul class="concerns">
               ${e.concerns.map((e) => S`<li class=${e.severity}>
-                    ${k(t)} ${e.text}
+                    ${j(t)} ${e.text}
                     <span class="muted small">(${n(`compare.severity_${e.severity}`)})</span>
                   </li>`)}
             </ul>` : T}
@@ -43912,7 +43930,7 @@ A("pg-photo-compare", class extends O {
     `;
 	}
 	static {
-		this.styles = [j, v`
+		this.styles = [N, v`
       :host {
         display: grid;
         gap: 8px;
@@ -44006,7 +44024,7 @@ A("pg-photo-compare", class extends O {
       }
     `];
 	}
-}), A("pg-problems-panel", class extends O {
+}), M("pg-problems-panel", class extends A {
 	static {
 		this.properties = {
 			store: { attribute: !1 },
@@ -44027,18 +44045,18 @@ A("pg-photo-compare", class extends O {
 		}, this.photos = [], this._problems = [], this._details = {}, this._status = null, this._busy = "", this._error = "", this._chosen = /* @__PURE__ */ new Set();
 	}
 	connectedCallback() {
-		super.connectedCallback(), this.store?.addEventListener("plant-changed", this._onChange), this._load(), Dn(this.hass).then((e) => this._status = e, () => void 0);
+		super.connectedCallback(), this.store?.addEventListener("plant-changed", this._onChange), this._load(), En(this.hass).then((e) => this._status = e, () => void 0);
 	}
 	disconnectedCallback() {
 		super.disconnectedCallback(), this.store?.removeEventListener("plant-changed", this._onChange);
 	}
 	async _load() {
 		try {
-			this._problems = await Gn(this.hass, { plantId: this.plantId });
-			let e = await Promise.all(this._problems.filter((e) => e.status !== "resolved").map((e) => Kn(this.hass, e.id)));
+			this._problems = await Wn(this.hass, { plantId: this.plantId });
+			let e = await Promise.all(this._problems.filter((e) => e.status !== "resolved").map((e) => Gn(this.hass, e.id)));
 			this._details = Object.fromEntries(e.map((e) => [e.problem.id, e.log]));
 		} catch (e) {
-			this._error = D(e);
+			this._error = O(e);
 		}
 	}
 	_apply(e) {
@@ -44053,7 +44071,7 @@ A("pg-photo-compare", class extends O {
 			let e = await t();
 			e && typeof e == "object" && "problem" in e ? this._apply(e) : await this._load();
 		} catch (e) {
-			this._error = D(e);
+			this._error = O(e);
 		} finally {
 			this._busy = "";
 		}
@@ -44065,7 +44083,7 @@ A("pg-photo-compare", class extends O {
 		e.preventDefault();
 		let t = new FormData(e.target);
 		await this._run("report", async () => {
-			await qn(this.hass, {
+			await Kn(this.hass, {
 				plant_id: this.plantId,
 				title: String(t.get("title") ?? "").trim(),
 				note: String(t.get("note") ?? "").trim(),
@@ -44075,10 +44093,10 @@ A("pg-photo-compare", class extends O {
 	}
 	async _log(e, t) {
 		let n = new FormData(t), r = String(n.get("text") ?? "").trim();
-		r && (await this._run(e.id, () => Yn(this.hass, e.id, n.get("kind"), r)), t.reset());
+		r && (await this._run(e.id, () => Jn(this.hass, e.id, n.get("kind"), r)), t.reset());
 	}
 	async _delete(e) {
-		await this.renderRoot.querySelector("pg-confirm-dialog")?.ask(this.t("problems.delete_title"), this.t("problems.delete_body", { title: e.title }), this.t("common.delete")) && await this._run(e.id, () => Xn(this.hass, e.id));
+		await this.renderRoot.querySelector("pg-confirm-dialog")?.ask(this.t("problems.delete_title"), this.t("problems.delete_body", { title: e.title }), this.t("common.delete")) && await this._run(e.id, () => Yn(this.hass, e.id));
 	}
 	render() {
 		let { t: e } = this, t = this._problems.filter((e) => e.status !== "resolved"), n = this._problems.filter((e) => e.status === "resolved");
@@ -44086,7 +44104,7 @@ A("pg-photo-compare", class extends O {
       <div class="block-header">
         <h3>${e("problems.title")}</h3>
         <button class="button text" @click=${this._openReport}>
-          ${k(g)} ${e("problems.report")}
+          ${j(g)} ${e("problems.report")}
         </button>
       </div>
       ${this._error ? S`<p class="error-text" role="alert">${this._error}</p>` : T}
@@ -44095,11 +44113,11 @@ A("pg-photo-compare", class extends O {
       ${n.length ? S`<details>
               <summary class="small">${e("problems.resolved", { n: n.length })}</summary>
               ${n.map((t) => S`<p class="small muted">
-                    ${t.title} · ${F(t.observed_on, this.language)}
-                    ${t.resolved_at ? S`– ${F(t.resolved_at, this.language)}` : T}
+                    ${t.title} · ${I(t.observed_on, this.language)}
+                    ${t.resolved_at ? S`– ${I(t.resolved_at, this.language)}` : T}
                     <button
                       class="button text small-button"
-                      @click=${() => this._run(t.id, () => Jn(this.hass, t.id, { status: "open" }))}
+                      @click=${() => this._run(t.id, () => qn(this.hass, t.id, { status: "open" }))}
                     >
                       ${e("problems.reopen")}
                     </button>
@@ -44113,12 +44131,12 @@ A("pg-photo-compare", class extends O {
 		let { t: n, language: r } = this, i = t.photo_ids.map((e) => this.photos.find((t) => t.id === e)).filter((e) => !!e), a = this._busy === t.id;
 		return S`<article class="problem">
       <header>
-        <span class="title">${k(e)} ${t.title}</span>
+        <span class="title">${j(e)} ${t.title}</span>
         <select
           aria-label=${n("problems.status")}
-          @change=${(e) => this._run(t.id, () => Jn(this.hass, t.id, { status: e.target.value }))}
+          @change=${(e) => this._run(t.id, () => qn(this.hass, t.id, { status: e.target.value }))}
         >
-          ${Li.map((e) => S`<option value=${e} ?selected=${e === t.status}>
+          ${Ii.map((e) => S`<option value=${e} ?selected=${e === t.status}>
                 ${n(`problem_status.${e}`)}
               </option>`)}
         </select>
@@ -44128,23 +44146,23 @@ A("pg-photo-compare", class extends O {
           title=${n("common.delete")}
           @click=${() => this._delete(t)}
         >
-          ${k(p)}
+          ${j(p)}
         </button>
       </header>
       <p class="muted small">
-        ${n("problems.since", { date: F(t.observed_on, r) })}
+        ${n("problems.since", { date: I(t.observed_on, r) })}
       </p>
       ${i.length ? S`<div class="thumbs">
-              ${i.map((e) => S`<img src=${e.urls.thumb} alt=${F(e.taken_at, r)} />`)}
+              ${i.map((e) => S`<img src=${e.urls.thumb} alt=${I(e.taken_at, r)} />`)}
             </div>` : T}
       ${t.diagnosis ? this._renderDiagnosis(t.diagnosis) : T}
       ${this._status?.available ? S`<button
               class="button secondary"
               ?disabled=${a || !i.length}
               title=${i.length ? "" : n("problems.needs_photo")}
-              @click=${() => this._run(t.id, () => Zn(this.hass, t.id))}
+              @click=${() => this._run(t.id, () => Xn(this.hass, t.id))}
             >
-              ${k(d)}
+              ${j(d)}
               ${a ? n("problems.diagnosing") : t.diagnosis ? n("problems.diagnose_again") : n("problems.diagnose")}
             </button>` : T}
       ${this._renderLog(t)}
@@ -44183,14 +44201,14 @@ A("pg-photo-compare", class extends O {
                       >
                       ${e.text}
                       ${e.warning ? S`<br /><span class="warning small"
-                                >${k(t)} ${e.warning}</span
+                                >${j(t)} ${e.warning}</span
                               >` : T}
                     </li>`)}
               </ul>` : T}
       ${i("problems.monitoring", e.monitoring)} ${i("problems.missing", e.missing_info)}
       <p class="muted small">
         ${n("problems.diagnosed", {
-			date: e.created ? z(e.created, r) : "",
+			date: e.created ? B(e.created, r) : "",
 			model: e.model ?? ""
 		})}
       </p>
@@ -44201,7 +44219,7 @@ A("pg-photo-compare", class extends O {
 		return S`<section class="log">
       ${r.length ? S`<ul>
               ${r.map((e) => S`<li class="small">
-                    <span class="muted">${z(e.ts, n)}</span>
+                    <span class="muted">${B(e.ts, n)}</span>
                     ${t(`log.${e.kind}`)}${e.kind === "status" ? S`: ${t(`problem_status.${e.text}`)}` : S`: ${e.text}`}
                   </li>`)}
             </ul>` : T}
@@ -44251,7 +44269,7 @@ A("pg-photo-compare", class extends O {
 			t.has(e.id) ? t.delete(e.id) : t.add(e.id), this._chosen = t;
 		}}
                         >
-                          <img src=${e.urls.thumb} alt=${F(e.taken_at, t)} />
+                          <img src=${e.urls.thumb} alt=${I(e.taken_at, t)} />
                         </button>`)}
                   </div>
                 </div>` : S`<p class="muted small">${e("problems.photo_hint")}</p>`}
@@ -44272,7 +44290,7 @@ A("pg-photo-compare", class extends O {
     </dialog>`;
 	}
 	static {
-		this.styles = [j, v`
+		this.styles = [N, v`
       :host {
         display: block;
       }
@@ -44402,21 +44420,21 @@ A("pg-photo-compare", class extends O {
 	}
 });
 // src/util/rules.ts
-function El(e, t, n, r, i = P()) {
+function Dl(e, t, n, r, i = F()) {
 	if (r !== "DE" || e.kind !== "prune" || e.status !== "open" || !t || !(t.category === "hedge" || n.some((e) => e.kind === "hedge" && e.plant_id === t.id))) return !1;
-	let a = N(e.due ?? i).getMonth() + 1;
+	let a = Ri(e.due ?? i).getMonth() + 1;
 	return a >= 3 && a <= 9;
 }
 // src/components/task-list.ts
-function Dl(e, t) {
+function Ol(e, t) {
 	if (e.status === "done") return "done";
 	if (!e.due) return "undated";
 	if (e.due < t) return "overdue";
 	if (e.due === t) return "today";
-	let n = N(t);
-	return n.setDate(n.getDate() + 7), N(e.due) <= n ? "week" : "later";
+	let n = Ri(t);
+	return n.setDate(n.getDate() + 7), Ri(e.due) <= n ? "week" : "later";
 }
-var Ol = [
+var kl = [
 	"overdue",
 	"today",
 	"week",
@@ -44424,7 +44442,7 @@ var Ol = [
 	"undated",
 	"done"
 ];
-A("pg-task-list", class extends O {
+M("pg-task-list", class extends A {
 	static {
 		this.properties = {
 			store: { attribute: !1 },
@@ -44449,23 +44467,23 @@ A("pg-task-list", class extends O {
 	}
 	async _load() {
 		try {
-			this._tasks = await zn(this.hass, this.plantId ?? void 0), this._error = "";
+			this._tasks = await Rn(this.hass, this.plantId ?? void 0), this._error = "";
 		} catch (e) {
-			this._error = D(e);
+			this._error = O(e);
 		}
 	}
 	async _run(e) {
 		try {
 			await e(), await this._load();
 		} catch (e) {
-			this._error = D(e);
+			this._error = O(e);
 		}
 	}
 	_toggle(e) {
-		this._run(() => e.status === "done" ? Un(this.hass, e.id) : Hn(this.hass, e.id));
+		this._run(() => e.status === "done" ? Hn(this.hass, e.id) : Vn(this.hass, e.id));
 	}
 	async _delete(e) {
-		await this.renderRoot.querySelector("pg-confirm-dialog")?.ask(this.t("tasks.delete_title"), this.t("tasks.delete_body", { title: e.title }), this.t("common.delete")) && await this._run(() => Wn(this.hass, e.id));
+		await this.renderRoot.querySelector("pg-confirm-dialog")?.ask(this.t("tasks.delete_title"), this.t("tasks.delete_body", { title: e.title }), this.t("common.delete")) && await this._run(() => Un(this.hass, e.id));
 	}
 	_open(e) {
 		this._editing = e, this.updateComplete.then(() => this.renderRoot.querySelector("dialog")?.showModal());
@@ -44487,24 +44505,24 @@ A("pg-task-list", class extends O {
 			months: n.getAll("months").map(Number),
 			plant_id: this.plantId ?? (String(n.get("plant") ?? "") || null)
 		}, o = this._editing;
-		await this._run(() => o && o !== "new" ? Vn(this.hass, o.id, a) : Bn(this.hass, a)), this._error || this._close();
+		await this._run(() => o && o !== "new" ? Bn(this.hass, o.id, a) : zn(this.hass, a)), this._error || this._close();
 	}
 	_due(e) {
 		let { t, language: n } = this;
-		return e.due ? S`<span class=${Dl(e, P()) === "overdue" ? "overdue" : ""}>
-      ${t("tasks.due", { date: F(e.due, n) })}</span
+		return e.due ? S`<span class=${Ol(e, F()) === "overdue" ? "overdue" : ""}>
+      ${t("tasks.due", { date: I(e.due, n) })}</span
     >` : T;
 	}
 	render() {
-		let { t: e } = this, t = this._tasks ?? [], n = P(), r = Ol.map((e) => ({
+		let { t: e } = this, t = this._tasks ?? [], n = F(), r = kl.map((e) => ({
 			group: e,
-			tasks: t.filter((t) => Dl(t, n) === e)
+			tasks: t.filter((t) => Ol(t, n) === e)
 		})).filter((e) => e.tasks.length);
 		return S`
       <div class="block-header">
         <h3>${e("tasks.title")}</h3>
         <button class="button text" @click=${() => this._open("new")}>
-          ${k(g)} ${e("tasks.add")}
+          ${j(g)} ${e("tasks.add")}
         </button>
       </div>
       ${this._error ? S`<p class="error-text" role="alert">${this._error}</p>` : T}
@@ -44527,7 +44545,7 @@ A("pg-task-list", class extends O {
         title=${n(i ? "tasks.reopen" : "tasks.complete")}
         @click=${() => this._toggle(t)}
       >
-        ${k(i ? "M12 2C6.5 2 2 6.5 2 12S6.5 22 12 22 22 17.5 22 12 17.5 2 12 2M10 17L5 12L6.41 10.59L10 14.17L17.59 6.58L19 8L10 17Z" : "M12,20A8,8 0 0,1 4,12A8,8 0 0,1 12,4A8,8 0 0,1 20,12A8,8 0 0,1 12,20M12,2A10,10 0 0,0 2,12A10,10 0 0,0 12,22A10,10 0 0,0 22,12A10,10 0 0,0 12,2Z")}
+        ${j(i ? "M12 2C6.5 2 2 6.5 2 12S6.5 22 12 22 22 17.5 22 12 17.5 2 12 2M10 17L5 12L6.41 10.59L10 14.17L17.59 6.58L19 8L10 17Z" : "M12,20A8,8 0 0,1 4,12A8,8 0 0,1 12,4A8,8 0 0,1 20,12A8,8 0 0,1 12,20M12,2A10,10 0 0,0 2,12A10,10 0 0,0 12,22A10,10 0 0,0 22,12A10,10 0 0,0 12,2Z")}
       </button>
       <div class="task-text">
         <span class="title">${t.title}</span>
@@ -44535,14 +44553,14 @@ A("pg-task-list", class extends O {
           ${n(`task_kind.${t.kind}`)}
           ${r ? S`· <a href=${`${this.prefix}/plants/${r.id}`}>${r.name}</a>` : T}
           ${t.due ? S`· ${this._due(t)}` : T}
-          ${t.repeat ? S`· ${k("M17,17H7V14L3,18L7,22V19H19V13H17M7,7H17V10L21,6L17,2V5H5V11H7V7Z")}
+          ${t.repeat ? S`· ${j("M17,17H7V14L3,18L7,22V19H19V13H17M7,7H17V10L21,6L17,2V5H5V11H7V7Z")}
                 ${n(`tasks.every_${t.repeat.unit}`, { n: t.repeat.every })}` : T}
-          ${t.source === "ai" ? S`· ${k(d)} ${n("tasks.from_ai")}` : T}
-          ${t.problem_id ? S`· ${k(e)}` : T}
+          ${t.source === "ai" ? S`· ${j(d)} ${n("tasks.from_ai")}` : T}
+          ${t.problem_id ? S`· ${j(e)}` : T}
         </span>
         ${t.notes ? S`<span class="small notes">${t.notes}</span>` : T}
-        ${El(t, t.plant_id ? this.store?.getPlant(t.plant_id) : void 0, this.store?.layout?.shapes ?? [], this.hass?.config?.country) ? S`<span class="small legal"
-                >${k("M12,3C10.73,3 9.6,3.8 9.18,5H3V7H4.95L2,14C1.53,16 3,17 5.5,17C8,17 9.56,16 9,14L6.05,7H9.17C9.5,7.85 10.15,8.5 11,8.83V20H2V22H22V20H13V8.82C13.85,8.5 14.5,7.85 14.82,7H17.95L15,14C14.53,16 16,17 18.5,17C21,17 22.56,16 22,14L19.05,7H21V5H14.83C14.4,3.8 13.27,3 12,3M12,5A1,1 0 0,1 13,6A1,1 0 0,1 12,7A1,1 0 0,1 11,6A1,1 0 0,1 12,5M5.5,10.25L7,14H4L5.5,10.25M18.5,10.25L20,14H17L18.5,10.25Z")} ${n("tasks.hedge_season")}</span
+        ${Dl(t, t.plant_id ? this.store?.getPlant(t.plant_id) : void 0, this.store?.layout?.shapes ?? [], this.hass?.config?.country) ? S`<span class="small legal"
+                >${j("M12,3C10.73,3 9.6,3.8 9.18,5H3V7H4.95L2,14C1.53,16 3,17 5.5,17C8,17 9.56,16 9,14L6.05,7H9.17C9.5,7.85 10.15,8.5 11,8.83V20H2V22H22V20H13V8.82C13.85,8.5 14.5,7.85 14.82,7H17.95L15,14C14.53,16 16,17 18.5,17C21,17 22.56,16 22,14L19.05,7H21V5H14.83C14.4,3.8 13.27,3 12,3M12,5A1,1 0 0,1 13,6A1,1 0 0,1 12,7A1,1 0 0,1 11,6A1,1 0 0,1 12,5M5.5,10.25L7,14H4L5.5,10.25M18.5,10.25L20,14H17L18.5,10.25Z")} ${n("tasks.hedge_season")}</span
               >` : T}
       </div>
       <button
@@ -44551,7 +44569,7 @@ A("pg-task-list", class extends O {
         title=${n("common.edit")}
         @click=${() => this._open(t)}
       >
-        ${k(oe)}
+        ${j(oe)}
       </button>
       <button
         class="icon-button small"
@@ -44559,7 +44577,7 @@ A("pg-task-list", class extends O {
         title=${n("common.delete")}
         @click=${() => this._delete(t)}
       >
-        ${k(p)}
+        ${j(p)}
       </button>
     </li>`;
 	}
@@ -44578,7 +44596,7 @@ A("pg-task-list", class extends O {
           <label class="field">
             <span>${t("tasks.field_kind")}</span>
             <select name="kind">
-              ${Ii.map((e) => S`<option value=${e} ?selected=${(r?.kind ?? "other") === e}>
+              ${Fi.map((e) => S`<option value=${e} ?selected=${(r?.kind ?? "other") === e}>
                     ${t(`task_kind.${e}`)}
                   </option>`)}
             </select>
@@ -44647,7 +44665,7 @@ A("pg-task-list", class extends O {
     </dialog>`;
 	}
 	static {
-		this.styles = [j, v`
+		this.styles = [N, v`
       :host {
         display: block;
       }
@@ -44764,7 +44782,7 @@ A("pg-task-list", class extends O {
 	}
 });
 // src/views/plant-detail.ts
-function kl(e) {
+function Al(e) {
 	let t = [];
 	for (let n of e) {
 		let e = Hi(n.taken_at), r = t[t.length - 1];
@@ -44775,7 +44793,7 @@ function kl(e) {
 	}
 	return t;
 }
-A("pg-plant-detail", class extends O {
+M("pg-plant-detail", class extends A {
 	static {
 		this.properties = {
 			store: { attribute: !1 },
@@ -44802,7 +44820,7 @@ A("pg-plant-detail", class extends O {
 			t.plant_id === this.plantId && (t.kind === "plant_removed" ? this._notFound = !0 : (clearTimeout(this._reloadTimer), this._reloadTimer = setTimeout(() => void this._load(), 150)));
 		}, this._onStoreChange = () => {
 			Date.now() - this._loadedAt > 36e5 && this._load();
-		}, this.prefix = "/plant-garden", this._error = "", this._notFound = !1, this._uploading = "", this._uploadErrors = [], this._dragging = !1, this._mDate = P(), this._mHeight = "", this._mWidth = "", this._mError = "", this._gpsSuggestion = null, this._sun = null, this._snapping = !1;
+		}, this.prefix = "/plant-garden", this._error = "", this._notFound = !1, this._uploading = "", this._uploadErrors = [], this._dragging = !1, this._mDate = F(), this._mHeight = "", this._mWidth = "", this._mError = "", this._gpsSuggestion = null, this._sun = null, this._snapping = !1;
 	}
 	connectedCallback() {
 		super.connectedCallback(), this.store?.addEventListener("plant-changed", this._onPlantChanged), this.store?.addEventListener("change", this._onStoreChange);
@@ -44816,16 +44834,16 @@ A("pg-plant-detail", class extends O {
 	async _load() {
 		let e = this.plantId;
 		try {
-			let t = await Gt(this.hass, e);
+			let t = await Wt(this.hass, e);
 			if (e !== this.plantId) return;
 			this._detail = t, this._error = "", this._loadedAt = Date.now(), this._loadSun(e);
 		} catch (e) {
-			e.code === "not_found" ? this._notFound = !0 : this._error = D(e);
+			e.code === "not_found" ? this._notFound = !0 : this._error = O(e);
 		}
 	}
 	async _loadSun(e) {
 		try {
-			let t = await Zt(this.hass);
+			let t = await Xt(this.hass);
 			e === this.plantId && (this._sun = t.plants[e] ?? null);
 		} catch {
 			this._sun = null;
@@ -44833,9 +44851,9 @@ A("pg-plant-detail", class extends O {
 	}
 	async _takeLight(e) {
 		try {
-			await qt(this.hass, this.plantId, { light: e }), await this._load();
+			await Kt(this.hass, this.plantId, { light: e }), await this._load();
 		} catch (e) {
-			this._error = D(e);
+			this._error = O(e);
 		}
 	}
 	_edit() {
@@ -44845,9 +44863,9 @@ A("pg-plant-detail", class extends O {
 	async _delete() {
 		let e = this._detail?.plant, t = this.renderRoot.querySelector("pg-confirm-dialog");
 		if (e && t && await t.ask(this.t("detail.delete_title", { name: e.name }), this.t("detail.delete_body"), this.t("common.delete"))) try {
-			await Jt(this.hass, e.id), this.store.refresh(), M(this.prefix, { replace: !0 });
+			await qt(this.hass, e.id), this.store.refresh(), P(this.prefix, { replace: !0 });
 		} catch (e) {
-			this._error = D(e);
+			this._error = O(e);
 		}
 	}
 	_pickFiles() {
@@ -44873,12 +44891,12 @@ A("pg-plant-detail", class extends O {
 	async _acceptGps() {
 		let e = this._gpsSuggestion;
 		if (this._gpsSuggestion = null, e) try {
-			await Xt(this.hass, [{
+			await Yt(this.hass, [{
 				plant_id: this.plantId,
 				position: e
 			}]), this.store.refresh(), await this._load();
 		} catch (e) {
-			this._error = D(e);
+			this._error = O(e);
 		}
 	}
 	_onFileInput(e) {
@@ -44900,20 +44918,20 @@ A("pg-plant-detail", class extends O {
 		let t = q(this._mHeight), n = q(this._mWidth);
 		if (t === null && n === null) this._mError = this.t("detail.measurement_needs_value");
 		else try {
-			await yn(this.hass, this.plantId, {
-				measured_on: this._mDate || P(),
+			await vn(this.hass, this.plantId, {
+				measured_on: this._mDate || F(),
 				height_cm: t,
 				width_cm: n
 			}), this._mHeight = "", this._mWidth = "", this._mError = "", await this._load();
 		} catch (e) {
-			this._mError = D(e);
+			this._mError = O(e);
 		}
 	}
 	async _deleteMeasurement(e) {
 		try {
-			await bn(this.hass, e), await this._load();
+			await yn(this.hass, e), await this._load();
 		} catch (e) {
-			this._mError = D(e);
+			this._mError = O(e);
 		}
 	}
 	_facts(e) {
@@ -44951,25 +44969,25 @@ A("pg-plant-detail", class extends O {
 			},
 			e.planted_on ? {
 				label: "field.planted_on",
-				value: F(e.planted_on, n),
+				value: I(e.planted_on, n),
 				source: r("planted_on")
 			} : null,
 			e.height_cm === null ? null : {
 				label: "field.height",
-				value: R(e.height_cm, n)
+				value: z(e.height_cm, n)
 			},
 			e.width_cm === null ? null : {
 				label: "field.width",
-				value: R(e.width_cm, n)
+				value: z(e.width_cm, n)
 			},
 			e.min_temperature_c === null ? null : {
 				label: "field.min_temperature_c",
-				value: t("detail.frost_to", { temp: I(e.min_temperature_c, n) }),
+				value: t("detail.frost_to", { temp: L(e.min_temperature_c, n) }),
 				source: r("min_temperature_c")
 			},
 			e.root_depth_cm === null ? null : {
 				label: "field.root_depth_cm",
-				value: R(e.root_depth_cm, n),
+				value: z(e.root_depth_cm, n),
 				source: r("root_depth_cm")
 			}
 		].filter((e) => e !== null);
@@ -44978,14 +44996,14 @@ A("pg-plant-detail", class extends O {
 		let { t: n } = this, r = e.camera_entity_id, i = r ? this.hass?.states[r]?.attributes.friendly_name ?? r : "";
 		return S`<div class="camera">
       ${r ? S`<span class="camera-name">
-                ${k(s)} <strong>${i}</strong>
+                ${j(s)} <strong>${i}</strong>
                 <span class="muted small">${n("camera.daily")}</span>
               </span>
               <button class="button text" ?disabled=${this._snapping} @click=${this._snapshot}>
-                ${k(a)} ${n(this._snapping ? "camera.taking" : "camera.now")}
+                ${j(a)} ${n(this._snapping ? "camera.taking" : "camera.now")}
               </button>
               <button class="button text frame" @click=${() => this._frame()}>
-                ${k(f)}
+                ${j(f)}
                 ${n(e.camera_crop ? "camera.frame_change" : "camera.frame_set")}
               </button>
               <button
@@ -44994,18 +45012,18 @@ A("pg-plant-detail", class extends O {
                 title=${n("camera.unlink")}
                 @click=${() => this._setCamera(null)}
               >
-                ${k(ne)}
+                ${j(ne)}
               </button>` : S`<button
               class="button text"
               @click=${() => this.renderRoot.querySelector("pg-entity-picker.camera")?.open()}
             >
-              ${k(s)} ${n("camera.link")}
+              ${j(s)} ${n("camera.link")}
             </button>`}
       ${t.length >= 2 ? S`<button
               class="button text timelapse"
               @click=${() => this.renderRoot.querySelector("pg-timelapse")?.open(t)}
             >
-              ${k("M12,20C7.59,20 4,16.41 4,12C4,7.59 7.59,4 12,4C16.41,4 20,7.59 20,12C20,16.41 16.41,20 12,20M12,2A10,10 0 0,0 2,12A10,10 0 0,0 12,22A10,10 0 0,0 22,12A10,10 0 0,0 12,2M10,16.5L16,12L10,7.5V16.5Z")} ${n("timelapse.title")}
+              ${j("M12,20C7.59,20 4,16.41 4,12C4,7.59 7.59,4 12,4C16.41,4 20,7.59 20,12C20,16.41 16.41,20 12,20M12,2A10,10 0 0,0 2,12A10,10 0 0,0 12,22A10,10 0 0,0 22,12A10,10 0 0,0 12,2M10,16.5L16,12L10,7.5V16.5Z")} ${n("timelapse.title")}
             </button>` : T}
     </div>`;
 	}
@@ -45014,17 +45032,17 @@ A("pg-plant-detail", class extends O {
 	}
 	async _setCamera(e) {
 		try {
-			await qt(this.hass, this.plantId, { camera_entity_id: e }), await this._load(), e && this._frame();
+			await Kt(this.hass, this.plantId, { camera_entity_id: e }), await this._load(), e && this._frame();
 		} catch (e) {
-			this._error = D(e);
+			this._error = O(e);
 		}
 	}
 	async _snapshot() {
 		this._snapping = !0, this._uploadErrors = [];
 		try {
-			await mn(this.hass, this.plantId), await this._load();
+			await pn(this.hass, this.plantId), await this._load();
 		} catch (e) {
-			this._uploadErrors = [`${this.t("camera.failed")}: ${D(e)}`];
+			this._uploadErrors = [`${this.t("camera.failed")}: ${O(e)}`];
 		} finally {
 			this._snapping = !1;
 		}
@@ -45047,14 +45065,14 @@ A("pg-plant-detail", class extends O {
 		if (!e) return T;
 		let { t } = this, n = e.source === "ai" ? e.confidence === null ? t("source.ai") : t("source.ai_confidence", { confidence: Math.round(e.confidence * 100) }) : t(`source.${e.source}`), r = e.source === "user" ? "M2 17V20H10V18.11H3.9V17C3.9 16.36 7.03 14.9 10 14.9C10.96 14.91 11.91 15.04 12.83 15.28L14.35 13.76C12.95 13.29 11.5 13.03 10 13C7.33 13 2 14.33 2 17M10 4C7.79 4 6 5.79 6 8S7.79 12 10 12 14 10.21 14 8 12.21 4 10 4M10 10C8.9 10 8 9.11 8 8S8.9 6 10 6 12 6.9 12 8 11.11 10 10 10M21.7 13.35L20.7 14.35L18.65 12.35L19.65 11.35C19.86 11.14 20.21 11.14 20.42 11.35L21.7 12.63C21.91 12.84 21.91 13.19 21.7 13.4M12 18.94L18.06 12.88L20.11 14.88L14.11 20.95H12V18.94" : d;
 		return S`<span class="source source-${e.source}" title=${n}
-      >${k(r, n)}</span
+      >${j(r, n)}</span
     >`;
 	}
 	render() {
 		let { t: e } = this;
 		if (this._notFound) return S`<section class="card message">
         <p>${e("detail.not_found")}</p>
-        <button class="button" @click=${() => M(this.prefix, { replace: !0 })}>
+        <button class="button" @click=${() => P(this.prefix, { replace: !0 })}>
           ${e("detail.back_to_list")}
         </button>
       </section>`;
@@ -45072,7 +45090,7 @@ A("pg-plant-detail", class extends O {
 		}}
           aria-label=${e("detail.cover")}
         >
-          ${i ? S`<img src=${i.urls.medium} alt="" />` : S`<span class="placeholder">${k(_)}</span>`}
+          ${i ? S`<img src=${i.urls.medium} alt="" />` : S`<span class="placeholder">${j(_)}</span>`}
         </button>
         <div class="summary">
           <div class="title-row">
@@ -45093,7 +45111,7 @@ A("pg-plant-detail", class extends O {
                     <dt>${e("sun.computed")}</dt>
                     <dd>
                       ${e("sun.value", {
-			hours: I(this._sun.season_hours, this.language, 1),
+			hours: L(this._sun.season_hours, this.language, 1),
 			light: e(`light.${this._sun.light}`)
 		})}
                       ${t.light === this._sun.light ? T : S`<button
@@ -45107,19 +45125,19 @@ A("pg-plant-detail", class extends O {
           </dl>
           <div class="actions">
             <button class="button" @click=${this._pickFiles} ?disabled=${!!this._uploading}>
-              ${k(te)} ${e("detail.add_photos")}
+              ${j(te)} ${e("detail.add_photos")}
             </button>
             <button class="button secondary" @click=${this._edit}>
-              ${k(oe)} ${e("detail.edit")}
+              ${j(oe)} ${e("detail.edit")}
             </button>
             ${t.position ? S`<button
                     class="button secondary"
-                    @click=${() => M(`${this.prefix}/plan/${t.id}`)}
+                    @click=${() => P(`${this.prefix}/plan/${t.id}`)}
                   >
-                    ${k(ie)} ${e("plan.show_on_plan")}
+                    ${j(ie)} ${e("plan.show_on_plan")}
                   </button>` : T}
             <button class="button text danger" @click=${this._delete}>
-              ${k(p)} ${e("detail.delete")}
+              ${j(p)} ${e("detail.delete")}
             </button>
           </div>
         </div>
@@ -45246,7 +45264,7 @@ A("pg-plant-detail", class extends O {
             @click=${this._pickFiles}
             ?disabled=${!!this._uploading}
           >
-            ${k(te)} ${e("detail.add_photos")}
+            ${j(te)} ${e("detail.add_photos")}
           </button>
         </div>
         ${a ? T : S`<p class="muted small one-at-a-time">${e("detail.one_photo_at_a_time")}</p>`}
@@ -45311,9 +45329,9 @@ A("pg-plant-detail", class extends O {
       </thead>
       <tbody>
         ${n.map((n) => S`<tr>
-              <td>${F(n.measured_on, t)}</td>
-              <td>${R(n.height_cm, t) || "–"}</td>
-              <td>${R(n.width_cm, t) || "–"}</td>
+              <td>${I(n.measured_on, t)}</td>
+              <td>${z(n.height_cm, t) || "–"}</td>
+              <td>${z(n.width_cm, t) || "–"}</td>
               <td class="row-action">
                 <button
                   class="icon-button"
@@ -45321,7 +45339,7 @@ A("pg-plant-detail", class extends O {
                   aria-label=${e("detail.delete_measurement")}
                   title=${e("detail.delete_measurement")}
                 >
-                  ${k(p)}
+                  ${j(p)}
                 </button>
               </td>
             </tr>`)}
@@ -45330,19 +45348,19 @@ A("pg-plant-detail", class extends O {
 	}
 	_renderTimeline(e, t) {
 		let { t: n, language: r } = this;
-		return kl(e).map((e) => S`<div class="month">
+		return Al(e).map((e) => S`<div class="month">
           <h4>${Vi(e.photos[0]?.taken_at ?? "", r)}</h4>
           <div class="thumbs">
             ${e.photos.map((e) => S`<button
                   class="thumb"
                   @click=${() => this._openPhoto(e)}
-                  aria-label=${n("viewer.taken", { date: F(e.taken_at, r) })}
+                  aria-label=${n("viewer.taken", { date: I(e.taken_at, r) })}
                 >
                   <img src=${e.urls.thumb} alt="" loading="lazy" decoding="async" />
-                  ${e.id === t ? S`<span class="star">${k(he)}</span>` : T}
+                  ${e.id === t ? S`<span class="star">${j(he)}</span>` : T}
                   ${e.tags.length ? S`<span class="tags">
                           ${e.tags.map((e) => S`<span class="tag ${e === "problem" ? "problem" : ""}"
-                                >${dl(e, n)}</span
+                                >${fl(e, n)}</span
                               >`)}
                         </span>` : T}
                 </button>`)}
@@ -45350,7 +45368,7 @@ A("pg-plant-detail", class extends O {
         </div>`);
 	}
 	static {
-		this.styles = [j, v`
+		this.styles = [N, v`
       :host {
         display: grid;
         gap: 16px;
@@ -45659,7 +45677,7 @@ A("pg-plant-detail", class extends O {
 	}
 });
 // src/components/agent-chat.ts
-var Al = "plant-garden.agent-wide.v1", jl = [
+var jl = "plant-garden.agent-wide.v1", Ml = [
 	"garden_overview",
 	"list_plants",
 	"plant_info",
@@ -45674,16 +45692,16 @@ var Al = "plant-garden.agent-wide.v1", jl = [
 	"help",
 	"web_search"
 ];
-function Ml(e) {
-	let t = jl.find((t) => t === e);
+function Nl(e) {
+	let t = Ml.find((t) => t === e);
 	return t ? `agent.step.${t}` : "agent.thinking";
 }
-var Nl = [
+var Pl = [
 	"agent.ask_today",
 	"agent.ask_water",
 	"agent.ask_setup"
 ];
-A("pg-agent-chat", class extends O {
+M("pg-agent-chat", class extends A {
 	static {
 		this.properties = {
 			store: { attribute: !1 },
@@ -45707,7 +45725,7 @@ A("pg-agent-chat", class extends O {
 	constructor() {
 		super(), this.view = "", this.plantId = null, this._open = !1, this._state = null, this._chats = [], this._chatId = null, this._listing = !1, this._messages = [], this._steps = [], this._pending = [], this._asked = "", this._busy = !1, this._input = "", this._error = "";
 		try {
-			this._wide = localStorage.getItem(Al) === "true";
+			this._wide = localStorage.getItem(jl) === "true";
 		} catch {
 			this._wide = !1;
 		}
@@ -45721,10 +45739,10 @@ A("pg-agent-chat", class extends O {
 	async _toggle() {
 		if (this._open = !this._open, this._open) {
 			try {
-				let e = await nr(this.hass);
+				let e = await tr(this.hass);
 				this._state = e, this._chats = e.chats, this._error = "";
 			} catch (e) {
-				this._error = D(e);
+				this._error = O(e);
 			}
 			await this.updateComplete, this.renderRoot.querySelector("textarea")?.focus();
 		}
@@ -45732,7 +45750,7 @@ A("pg-agent-chat", class extends O {
 	_setWide(e) {
 		this._wide = e;
 		try {
-			localStorage.setItem(Al, String(e));
+			localStorage.setItem(jl, String(e));
 		} catch {}
 	}
 	_newChat() {
@@ -45740,17 +45758,17 @@ A("pg-agent-chat", class extends O {
 	}
 	async _openChat(e) {
 		if (!this._busy) try {
-			let t = await rr(this.hass, e.id);
+			let t = await nr(this.hass, e.id);
 			this._chatId = t.id, this._messages = t.messages, this._listing = !1, this._error = "";
 		} catch (e) {
-			this._error = D(e);
+			this._error = O(e);
 		}
 	}
 	async _deleteChat(e) {
 		if (await this.renderRoot.querySelector("pg-confirm-dialog")?.ask(this.t("agent.delete_title"), this.t("agent.delete_text", { title: e.title || this.t("agent.untitled") }), this.t("common.delete"))) try {
-			await or(this.hass, e.id), this._chats = this._chats.filter((t) => t.id !== e.id), this._chatId === e.id && (this._chatId = null, this._messages = []);
+			await ar(this.hass, e.id), this._chats = this._chats.filter((t) => t.id !== e.id), this._chatId === e.id && (this._chatId = null, this._messages = []);
 		} catch (e) {
-			this._error = D(e);
+			this._error = O(e);
 		}
 	}
 	get _title() {
@@ -45761,7 +45779,7 @@ A("pg-agent-chat", class extends O {
 		if (t && !this._busy) {
 			this._busy = !0, this._error = "", this._input = "", this._asked = t, this._steps = [], this._pending = [];
 			try {
-				let { message: e, chat: n } = await ir(this.hass, t, {
+				let { message: e, chat: n } = await rr(this.hass, t, {
 					chatId: this._chatId,
 					view: this.view,
 					plantId: this.plantId
@@ -45779,7 +45797,7 @@ A("pg-agent-chat", class extends O {
 					e
 				], this._chatId = n.id, this._chats = [n, ...this._chats.filter((e) => e.id !== n.id)], e.actions?.length && this.store?.refresh();
 			} catch (e) {
-				this._error = D(e), this._input = t, this._pending.length && this.store?.refresh();
+				this._error = O(e), this._input = t, this._pending.length && this.store?.refresh();
 			} finally {
 				this._busy = !1, this._asked = "", this._steps = [], this._pending = [];
 			}
@@ -45787,10 +45805,10 @@ A("pg-agent-chat", class extends O {
 	}
 	async _undo(e) {
 		try {
-			let t = await ar(this.hass, e.id);
+			let t = await ir(this.hass, e.id);
 			this._messages = this._messages.map((e) => e.id === t.id ? t : e), this.store?.refresh();
 		} catch (e) {
-			this._error = D(e);
+			this._error = O(e);
 		}
 	}
 	_onKey(e) {
@@ -45799,7 +45817,7 @@ A("pg-agent-chat", class extends O {
 	_renderAction(e, t) {
 		let { t: n } = this;
 		return S`<li class="action ${e.undone ? "undone" : ""}">
-      ${k(e.undone ? "M13.5,7A6.5,6.5 0 0,1 20,13.5A6.5,6.5 0 0,1 13.5,20H10V18H13.5C16,18 18,16 18,13.5C18,11 16,9 13.5,9H7.83L10.91,12.09L9.5,13.5L4,8L9.5,2.5L10.92,3.91L7.83,7H13.5M6,18H8V20H6V18Z" : c)}
+      ${j(e.undone ? "M13.5,7A6.5,6.5 0 0,1 20,13.5A6.5,6.5 0 0,1 13.5,20H10V18H13.5C16,18 18,16 18,13.5C18,11 16,9 13.5,9H7.83L10.91,12.09L9.5,13.5L4,8L9.5,2.5L10.92,3.91L7.83,7H13.5M6,18H8V20H6V18Z" : c)}
       <span>${n(`agent.action.${e.kind}`, { label: e.label })}</span>
       ${e.undone ? S`<span class="muted small">${n("agent.undone")}</span>` : t ? S`<button class="button text undo" @click=${() => this._undo(e)}>
                 ${n("agent.undo")}
@@ -45809,9 +45827,9 @@ A("pg-agent-chat", class extends O {
 	_renderMessage(e) {
 		let { t, language: n } = this;
 		if (e.role === "user") return S`<div class="message user"><p>${e.text}</p></div>`;
-		let r = e.cost !== null && e.cost !== void 0 ? L(e.cost, this._state?.currency ?? "EUR", n) : "";
+		let r = e.cost !== null && e.cost !== void 0 ? R(e.cost, this._state?.currency ?? "EUR", n) : "";
 		return S`<div class="message assistant">
-      <div class="text">${Cl(e.text)}</div>
+      <div class="text">${wl(e.text)}</div>
       ${e.actions?.length ? S`<ul class="actions">
               ${e.actions.map((e) => this._renderAction(e, !0))}
             </ul>` : T}
@@ -45830,7 +45848,7 @@ A("pg-agent-chat", class extends O {
       <div class="message assistant running" aria-live="polite">
         <p class="muted">
           <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
-          ${e(Ml(this._steps.at(-1)))}
+          ${e(Nl(this._steps.at(-1)))}
         </p>
         ${this._pending.length ? S`<ul class="actions">
                 ${this._pending.map((e) => this._renderAction(e, !1))}
@@ -45841,7 +45859,7 @@ A("pg-agent-chat", class extends O {
 		let { t: e, language: t } = this;
 		return S`<div class="log list">
       <button class="button secondary new" @click=${() => this._newChat()}>
-        ${k(g)} ${e("agent.new")}
+        ${j(g)} ${e("agent.new")}
       </button>
       ${this._error ? S`<p class="error-text" role="alert">${this._error}</p>` : T}
       ${this._chats.length ? S`<ul class="chats">
@@ -45849,7 +45867,7 @@ A("pg-agent-chat", class extends O {
                     <button class="chat" @click=${() => this._openChat(n)}>
                       <strong>${n.title || e("agent.untitled")}</strong>
                       <span class="muted small">
-                        ${F(n.updated, t)} ·
+                        ${I(n.updated, t)} ·
                         ${e("agent.count", { count: n.messages })}
                       </span>
                     </button>
@@ -45859,7 +45877,7 @@ A("pg-agent-chat", class extends O {
                       title=${e("agent.delete_title")}
                       @click=${() => this._deleteChat(n)}
                     >
-                      ${k(p)}
+                      ${j(p)}
                     </button>
                   </li>`)}
             </ul>` : S`<p class="empty muted">${e("agent.no_chats")}</p>`}
@@ -45871,7 +45889,7 @@ A("pg-agent-chat", class extends O {
         ${!this._messages.length && !this._busy ? S`<div class="empty">
                 <p>${e("agent.welcome")}</p>
                 <div class="chips">
-                  ${Nl.map((t) => S`<button class="chip" @click=${() => this._ask(e(t))}>
+                  ${Pl.map((t) => S`<button class="chip" @click=${() => this._ask(e(t))}>
                         ${e(t)}
                       </button>`)}
                 </div>
@@ -45903,7 +45921,7 @@ A("pg-agent-chat", class extends O {
           aria-label=${e("agent.send")}
           title=${e("agent.send")}
         >
-          ${k("M4 6.03L11.5 9.25L4 8.25L4 6.03M11.5 14.75L4 17.97V15.75L11.5 14.75M2 3L2 10L17 12L2 14L2 21L23 12L2 3Z")}
+          ${j("M4 6.03L11.5 9.25L4 8.25L4 6.03M11.5 14.75L4 17.97V15.75L11.5 14.75M2 3L2 10L17 12L2 14L2 21L23 12L2 3Z")}
         </button>
       </form>`;
 	}
@@ -45917,11 +45935,11 @@ A("pg-agent-chat", class extends O {
         title=${e("agent.title")}
         @click=${this._toggle}
       >
-        ${k(le)}
+        ${j(le)}
       </button>
       ${this._open ? S`<aside class="drawer ${this._wide ? "wide" : ""}" aria-label=${e("agent.title")}>
               <header>
-                ${k(le)}
+                ${j(le)}
                 <h2>${this._listing ? e("agent.chats") : this._title}</h2>
                 <button
                   class="icon-button new-chat"
@@ -45930,7 +45948,7 @@ A("pg-agent-chat", class extends O {
                   title=${e("agent.new")}
                   @click=${() => this._newChat()}
                 >
-                  ${k(g)}
+                  ${j(g)}
                 </button>
                 <button
                   class="icon-button history"
@@ -45940,7 +45958,7 @@ A("pg-agent-chat", class extends O {
                   title=${e("agent.chats")}
                   @click=${() => this._listing = !this._listing}
                 >
-                  ${k("M13.5,8H12V13L16.28,15.54L17,14.33L13.5,12.25V8M13,3A9,9 0 0,0 4,12H1L4.96,16.03L9,12H6A7,7 0 0,1 13,5A7,7 0 0,1 20,12A7,7 0 0,1 13,19C11.07,19 9.32,18.21 8.06,16.94L6.64,18.36C8.27,20 10.5,21 13,21A9,9 0 0,0 22,12A9,9 0 0,0 13,3")}
+                  ${j("M13.5,8H12V13L16.28,15.54L17,14.33L13.5,12.25V8M13,3A9,9 0 0,0 4,12H1L4.96,16.03L9,12H6A7,7 0 0,1 13,5A7,7 0 0,1 20,12A7,7 0 0,1 13,19C11.07,19 9.32,18.21 8.06,16.94L6.64,18.36C8.27,20 10.5,21 13,21A9,9 0 0,0 22,12A9,9 0 0,0 13,3")}
                 </button>
                 <button
                   class="icon-button size"
@@ -45948,7 +45966,7 @@ A("pg-agent-chat", class extends O {
                   title=${e(this._wide ? "agent.smaller" : "agent.larger")}
                   @click=${() => this._setWide(!this._wide)}
                 >
-                  ${k(this._wide ? "M13,20V4H15.03V20H13M10,20V4H12.03V20H10M5,8L9.03,12L5,16V13H2V11H5V8M20,16L16,12L20,8V11H23V13H20V16Z" : "M9,11H15V8L19,12L15,16V13H9V16L5,12L9,8V11M2,20V4H4V20H2M20,20V4H22V20H20Z")}
+                  ${j(this._wide ? "M13,20V4H15.03V20H13M10,20V4H12.03V20H10M5,8L9.03,12L5,16V13H2V11H5V8M20,16L16,12L20,8V11H23V13H20V16Z" : "M9,11H15V8L19,12L15,16V13H9V16L5,12L9,8V11M2,20V4H4V20H2M20,20V4H22V20H20Z")}
                 </button>
                 <button
                   class="icon-button close"
@@ -45956,7 +45974,7 @@ A("pg-agent-chat", class extends O {
                   title=${e("common.close")}
                   @click=${() => this._open = !1}
                 >
-                  ${k(u)}
+                  ${j(u)}
                 </button>
               </header>
               ${this._renderBody()}
@@ -45965,7 +45983,7 @@ A("pg-agent-chat", class extends O {
     `;
 	}
 	static {
-		this.styles = [j, v`
+		this.styles = [N, v`
       :host {
         display: inline-flex;
         flex: none;
@@ -46216,12 +46234,12 @@ A("pg-agent-chat", class extends O {
 	}
 });
 // src/views/dream-view.ts
-var Pl = [
+var Fl = [
 	"gentle",
 	"medium",
 	"bold"
 ];
-A("pg-dream-view", class extends O {
+M("pg-dream-view", class extends A {
 	static {
 		this.properties = {
 			store: { attribute: !1 },
@@ -46251,10 +46269,10 @@ A("pg-dream-view", class extends O {
 	}
 	async _load() {
 		try {
-			let e = await cr(this.hass);
+			let e = await sr(this.hass);
 			this._designs = e.designs, this._image = e.image, this._styles = e.styles;
 		} catch (e) {
-			this._error = D(e), this._designs = [];
+			this._error = O(e), this._designs = [];
 		}
 	}
 	get _design() {
@@ -46276,7 +46294,7 @@ A("pg-dream-view", class extends O {
 				let n = await t();
 				this._take(n), e === "concept" && (this._chosen = new Set((n.concept?.plants ?? []).map((e) => e.id))), e === "picture" && (this._shown = n.pictures.at(-1)?.id ?? null, this._reveal = 50, this._instruction = "");
 			} catch (e) {
-				this._error = D(e);
+				this._error = O(e);
 			} finally {
 				this._busy = "";
 			}
@@ -46287,7 +46305,7 @@ A("pg-dream-view", class extends O {
 		if (t.value = "", n && !this._busy) {
 			this._busy = "upload", this._error = "";
 			try {
-				let e = await ma(n), t = await lr(this.hass, e.blob, e.filename);
+				let e = await ma(n), t = await cr(this.hass, e.blob, e.filename);
 				this._take(t), this._open(t);
 			} catch (e) {
 				this._error = Ma(e, this.t);
@@ -46297,10 +46315,10 @@ A("pg-dream-view", class extends O {
 		}
 	}
 	_look(e) {
-		return this._run("look", () => ur(this.hass, e.id));
+		return this._run("look", () => lr(this.hass, e.id));
 	}
 	_concept(e) {
-		return this._run("concept", () => dr(this.hass, e.id, {
+		return this._run("concept", () => ur(this.hass, e.id, {
 			wish: this._wish.trim(),
 			style: this._style,
 			strength: this._strength,
@@ -46315,7 +46333,7 @@ A("pg-dream-view", class extends O {
 		let { t: n } = this;
 		if (!await this.renderRoot.querySelector("pg-confirm-dialog")?.ask(n("dream.picture_confirm_title"), `${this._costText()} ${n("dream.picture_confirm")}`, n("dream.picture_go"))) return;
 		let r = this._instruction.trim();
-		await this._run("picture", () => fr(this.hass, e.id, {
+		await this._run("picture", () => dr(this.hass, e.id, {
 			plants: [...this._chosen],
 			...t && this._shown ? { base: this._shown } : {},
 			...r ? { instruction: r } : {}
@@ -46328,17 +46346,17 @@ A("pg-dream-view", class extends O {
 			provider: n.provider ?? "",
 			model: n.model ?? ""
 		});
-		return n.cost === null || !n.cost_known ? `${e("dream.cost_unknown")} ${r}` : `${e("dream.cost", { cost: L(n.cost, n.currency, t) })} ${r}`;
+		return n.cost === null || !n.cost_known ? `${e("dream.cost_unknown")} ${r}` : `${e("dream.cost", { cost: R(n.cost, n.currency, t) })} ${r}`;
 	}
 	async _plant(e) {
 		let t = (e.concept?.plants ?? []).filter((t) => this._chosen.has(t.id) && !e.planted.includes(t.id)).map((e) => e.id);
 		if (t.length && !this._busy) {
 			this._busy = "plant", this._error = "";
 			try {
-				let n = await mr(this.hass, e.id, t);
+				let n = await pr(this.hass, e.id, t);
 				this._take(n.design), this.store?.refresh();
 			} catch (e) {
-				this._error = D(e);
+				this._error = O(e);
 			} finally {
 				this._busy = "";
 			}
@@ -46346,17 +46364,17 @@ A("pg-dream-view", class extends O {
 	}
 	async _delete(e) {
 		if (await this.renderRoot.querySelector("pg-confirm-dialog")?.ask(this.t("dream.delete_title"), this.t("dream.delete_text"), this.t("common.delete"))) try {
-			await hr(this.hass, e.id), this._designs = (this._designs ?? []).filter((t) => t.id !== e.id), this._openId = null;
+			await mr(this.hass, e.id), this._designs = (this._designs ?? []).filter((t) => t.id !== e.id), this._openId = null;
 		} catch (e) {
-			this._error = D(e);
+			this._error = O(e);
 		}
 	}
 	async _deletePicture(e, t) {
 		try {
-			let n = await pr(this.hass, e.id, t);
+			let n = await fr(this.hass, e.id, t);
 			this._take(n), this._shown === t && (this._shown = n.pictures.at(-1)?.id ?? null);
 		} catch (e) {
-			this._error = D(e);
+			this._error = O(e);
 		}
 	}
 	_toggle(e, t) {
@@ -46371,12 +46389,12 @@ A("pg-dream-view", class extends O {
         <p>${t("dream.intro")}</p>
         <div class="actions">
           <label class="button upload">
-            ${k(te)}
+            ${j(te)}
             ${t(this._busy === "upload" ? "dream.uploading" : "dream.new")}
             <input type="file" accept="image/*" @change=${this._onFile} />
           </label>
           <label class="button secondary upload">
-            ${k(a)} ${t("walk.take_photo")}
+            ${j(a)} ${t("walk.take_photo")}
             <input type="file" accept="image/*" capture="environment" @change=${this._onFile} />
           </label>
         </div>
@@ -46393,7 +46411,7 @@ A("pg-dream-view", class extends O {
                       >${e.concept?.summary || e.look?.description || t("dream.untitled")}</strong
                     >
                     <span class="muted small">
-                      ${F(e.created, n)} · ${t(i)}
+                      ${I(e.created, n)} · ${t(i)}
                     </span>
                   </span>
                 </button>`;
@@ -46449,7 +46467,7 @@ A("pg-dream-view", class extends O {
           ?disabled=${!!this._busy}
           @click=${() => this._look(e)}
         >
-          ${k(d)} ${t(this._busy === "look" ? "dream.looking" : "dream.look")}
+          ${j(d)} ${t(this._busy === "look" ? "dream.looking" : "dream.look")}
         </button>
       </section>`;
 	}
@@ -46482,7 +46500,7 @@ A("pg-dream-view", class extends O {
       </div>
       <p class="label">${t("dream.strength")}</p>
       <div class="chips" role="group" aria-label=${t("dream.strength")}>
-        ${Pl.map((e) => S`<button
+        ${Fl.map((e) => S`<button
               class="chip"
               aria-pressed=${this._strength === e}
               @click=${() => this._strength = e}
@@ -46495,7 +46513,7 @@ A("pg-dream-view", class extends O {
         ?disabled=${!!this._busy}
         @click=${() => this._concept(e)}
       >
-        ${k(d)} ${t(r)}
+        ${j(d)} ${t(r)}
       </button>
       <p class="muted small">${t("dream.concept_hint")}</p>
     </section>`;
@@ -46503,8 +46521,8 @@ A("pg-dream-view", class extends O {
 	_plantFacts(e) {
 		let { t, language: n } = this;
 		return [
-			e.height_cm ? `${t("field.height")} ${R(e.height_cm, n)}` : "",
-			e.spacing_cm ? t("dream.spacing", { spacing: R(e.spacing_cm, n) }) : "",
+			e.height_cm ? `${t("field.height")} ${z(e.height_cm, n)}` : "",
+			e.spacing_cm ? t("dream.spacing", { spacing: z(e.spacing_cm, n) }) : "",
 			e.light ? t(`light.${e.light}`) : "",
 			e.water_need ? t(`water.${e.water_need}`) : ""
 		].filter(Boolean).join(" · ");
@@ -46533,11 +46551,11 @@ A("pg-dream-view", class extends O {
               <span>
                 <strong>${r.quantity} × ${r.name}</strong>
                 ${r.scientific_name ? S`<em>${r.scientific_name}</em>` : T}
-                ${i ? S`<span class="taken">${k(c)} ${n("planner.taken")}</span>` : T}
+                ${i ? S`<span class="taken">${j(c)} ${n("planner.taken")}</span>` : T}
                 ${r.reason ? S`<span class="reason">${r.reason}</span>` : T}
                 <span class="muted small">${this._plantFacts(r)}</span>
                 ${r.caution ? S`<span class="small caution"
-                        >${k(t)} ${r.caution}</span
+                        >${j(t)} ${r.caution}</span
                       >` : T}
               </span>
             </label>
@@ -46557,7 +46575,7 @@ A("pg-dream-view", class extends O {
 	_renderPicture(e) {
 		let { t: n, language: r } = this;
 		if (!e.concept) return T;
-		let i = e.pictures.find((e) => e.id === this._shown) ?? null, a = !!this._image?.available, o = this._busy === "picture" ? "dream.painting" : i ? "dream.picture_again" : "dream.picture", s = i && i.cost !== null && this._image ? ` · ${n("dream.cost_was", { cost: L(i.cost, this._image.currency, r) })}` : "";
+		let i = e.pictures.find((e) => e.id === this._shown) ?? null, a = !!this._image?.available, o = this._busy === "picture" ? "dream.painting" : i ? "dream.picture_again" : "dream.picture", s = i && i.cost !== null && this._image ? ` · ${n("dream.cost_was", { cost: R(i.cost, this._image.currency, r) })}` : "";
 		return S`<section class="card step">
       <h3>${n("dream.step_picture")}</h3>
       ${i ? S`<div class="compare" style="--reveal: ${this._reveal}%">
@@ -46590,11 +46608,11 @@ A("pg-dream-view", class extends O {
                       title=${n("common.delete")}
                       @click=${() => this._deletePicture(e, t.id)}
                     >
-                      ${k(p)}
+                      ${j(p)}
                     </button>
                   </span>`)}
             </div>` : T}
-      <p class="cost ${a ? "" : "error-text"}">${k(t)} ${this._costText()}</p>
+      <p class="cost ${a ? "" : "error-text"}">${j(t)} ${this._costText()}</p>
       ${i ? S`<label class="field">
               <span>${n("dream.refine")}</span>
               <input
@@ -46611,7 +46629,7 @@ A("pg-dream-view", class extends O {
           ?disabled=${!a || !!this._busy}
           @click=${() => this._picture(e, !1)}
         >
-          ${k(d)} ${n(o)}
+          ${j(d)} ${n(o)}
         </button>
         ${i ? S`<button
                 class="button secondary refine"
@@ -46628,7 +46646,7 @@ A("pg-dream-view", class extends O {
 		return S`
       <div class="bar">
         <button class="button text back" @click=${() => this._openId = null}>
-          ${k(n)} ${t("dream.back")}
+          ${j(n)} ${t("dream.back")}
         </button>
         <button
           class="icon-button"
@@ -46636,7 +46654,7 @@ A("pg-dream-view", class extends O {
           title=${t("dream.delete_title")}
           @click=${() => this._delete(e)}
         >
-          ${k(p)}
+          ${j(p)}
         </button>
       </div>
       <section class="card photo">
@@ -46656,7 +46674,7 @@ A("pg-dream-view", class extends O {
     `;
 	}
 	static {
-		this.styles = [j, v`
+		this.styles = [N, v`
       :host {
         display: block;
         max-width: 860px;
@@ -46879,7 +46897,7 @@ A("pg-dream-view", class extends O {
       }
     `];
 	}
-}), A("pg-tasks-view", class extends O {
+}), M("pg-tasks-view", class extends A {
 	static {
 		this.properties = {
 			store: { attribute: !1 },
@@ -46902,9 +46920,9 @@ A("pg-dream-view", class extends O {
 	}
 	async _load() {
 		try {
-			this._problems = await Gn(this.hass, { activeOnly: !0 }), this._error = "";
+			this._problems = await Wn(this.hass, { activeOnly: !0 }), this._error = "";
 		} catch (e) {
-			this._error = D(e);
+			this._error = O(e);
 		}
 	}
 	render() {
@@ -46920,13 +46938,13 @@ A("pg-dream-view", class extends O {
                 ${this._problems.map((r) => {
 			let i = this.store?.getPlant(r.plant_id);
 			return S`<li>
-                    ${k(e)}
+                    ${j(e)}
                     <a href=${`${this.prefix}/plants/${r.plant_id}`}>
                       <strong>${i?.name ?? ""}</strong>: ${r.title}
                     </a>
                     <span class="muted small">
                       ${t(`problem_status.${r.status}`)} ·
-                      ${t("problems.since", { date: F(r.observed_on, n) })}
+                      ${t("problems.since", { date: I(r.observed_on, n) })}
                     </span>
                     ${r.diagnosis ? S`<span class="small diagnosis">${r.diagnosis.summary}</span>` : T}
                   </li>`;
@@ -46936,7 +46954,7 @@ A("pg-dream-view", class extends O {
     `;
 	}
 	static {
-		this.styles = [j, v`
+		this.styles = [N, v`
       :host {
         display: grid;
         gap: 16px;
@@ -46971,7 +46989,7 @@ A("pg-dream-view", class extends O {
       }
     `];
 	}
-}), A("pg-research-schedule", class extends O {
+}), M("pg-research-schedule", class extends A {
 	static {
 		this.properties = {
 			store: { attribute: !1 },
@@ -46992,9 +47010,9 @@ A("pg-dream-view", class extends O {
 		let t = e.target.value;
 		this._busy = !0;
 		try {
-			this.store.setResearch(await Mr(this.hass, t)), this._error = "";
+			this.store.setResearch(await jr(this.hass, t)), this._error = "";
 		} catch (e) {
-			this._error = D(e);
+			this._error = O(e);
 		} finally {
 			this._busy = !1;
 		}
@@ -47008,13 +47026,13 @@ A("pg-dream-view", class extends O {
       <label class="field">
         <span>${e("research.schedule")}</span>
         <select ?disabled=${!r || this._busy} @change=${this._set}>
-          ${Ri.map((t) => S`<option value=${t} ?selected=${t === n.schedule}>
+          ${Li.map((t) => S`<option value=${t} ?selected=${t === n.schedule}>
                 ${e(`research.schedule_${t}`)}
               </option>`)}
         </select>
       </label>
       <p class="muted small">
-        ${n.estimate === null ? e("research.cost_unknown") : e("research.cost", { cost: L(n.estimate, n.currency, t) })}
+        ${n.estimate === null ? e("research.cost_unknown") : e("research.cost", { cost: R(n.estimate, n.currency, t) })}
         ${n.web ? e("research.web") : e("research.no_web")}
         ${r ? T : e("research.admin_only")}
       </p>
@@ -47023,13 +47041,13 @@ A("pg-dream-view", class extends O {
 			done: a,
 			total: i
 		})}
-        ${n.next_run ? S` · ${e("research.next", { time: z(n.next_run, t) })}` : T}
+        ${n.next_run ? S` · ${e("research.next", { time: B(n.next_run, t) })}` : T}
       </p>
       ${this._error ? S`<p class="error-text small" role="alert">${this._error}</p>` : T}
     `;
 	}
 	static {
-		this.styles = [j, v`
+		this.styles = [N, v`
       :host {
         display: grid;
         gap: 4px;
@@ -47044,14 +47062,14 @@ A("pg-dream-view", class extends O {
 	}
 });
 // src/views/tech-view.ts
-var Fl = 100, Il = [
+var Il = 100, Ll = [
 	"input",
 	"cached_input",
 	"cache_write",
 	"output",
 	"per_image",
 	"per_request"
-], Ll = 600, Rl = 110, zl = [
+], Rl = 600, zl = 110, Bl = [
 	"#2e7d32",
 	"#1565c0",
 	"#ef6c00",
@@ -47060,7 +47078,7 @@ var Fl = 100, Il = [
 	"#c62828",
 	"#827717"
 ];
-function Bl(e) {
+function Vl(e) {
 	let t = [
 		"ts",
 		"feature",
@@ -47084,7 +47102,7 @@ function Bl(e) {
 	};
 	return [t.join(","), ...e.map((e) => t.map((t) => n(e[t])).join(","))].join("\n");
 }
-function Vl(e, t, n) {
+function Hl(e, t, n) {
 	let r = [...new Set(e.map((e) => e.day))].sort(), i = [...new Set(e.map((e) => e.model))], a = r.map((t) => e.filter((e) => e.day === t).reduce((e, t) => e + (t.cost ?? 0), 0)), o = Math.max(...a, .01), s = r.length ? t / r.length : t, c = [];
 	for (let [t, i] of r.entries()) {
 		let r = n;
@@ -47107,7 +47125,7 @@ function Vl(e, t, n) {
 		bars: c
 	};
 }
-function Hl(e, t) {
+function Ul(e, t) {
 	let n = t, r = n?.layout?.origin;
 	if (n?.format !== "plant_garden.garden" || typeof r?.latitude != "number" || typeof r?.longitude != "number") throw Error("not an export");
 	let i = n.layout?.shapes ?? [];
@@ -47123,7 +47141,7 @@ function Hl(e, t) {
 		longitude: r.longitude
 	};
 }
-A("pg-tech-view", class extends O {
+M("pg-tech-view", class extends A {
 	static {
 		this.properties = {
 			store: { attribute: !1 },
@@ -47152,19 +47170,19 @@ A("pg-tech-view", class extends O {
 	async _load() {
 		try {
 			let [e, t, n, r] = await Promise.all([
-				Mn(this.hass),
+				jn(this.hass),
 				this._fetchLog(0),
-				Pn(this.hass),
-				Ln(this.hass)
+				Nn(this.hass),
+				In(this.hass)
 			]);
 			this._summary = e, this._rows = t, this._pricing = n, this._info = r, this._error = "";
 		} catch (e) {
-			this._error = D(e);
+			this._error = O(e);
 		}
 	}
 	_fetchLog(e) {
-		return Nn(this.hass, {
-			limit: Fl,
+		return Mn(this.hass, {
+			limit: Il,
 			offset: e,
 			...this._feature ? { feature: this._feature } : {},
 			...this._status ? { status: this._status } : {}
@@ -47174,22 +47192,22 @@ A("pg-tech-view", class extends O {
 		try {
 			this._rows = await this._fetchLog(0);
 		} catch (e) {
-			this._error = D(e);
+			this._error = O(e);
 		}
 	}
 	async _more() {
 		this._rows = [...this._rows, ...await this._fetchLog(this._rows.length)];
 	}
 	_download() {
-		let e = new Blob([Bl(this._rows)], { type: "text/csv" }), t = document.createElement("a");
+		let e = new Blob([Vl(this._rows)], { type: "text/csv" }), t = document.createElement("a");
 		t.href = URL.createObjectURL(e), t.download = "plant-garden-ai-log.csv", t.click(), URL.revokeObjectURL(t.href);
 	}
 	async _test(e) {
 		this._testing = e;
 		try {
-			await In(this.hass, e), this._info = await Ln(this.hass);
+			await Fn(this.hass, e), this._info = await In(this.hass);
 		} catch (e) {
-			this._error = D(e);
+			this._error = O(e);
 		} finally {
 			this._testing = "";
 		}
@@ -47201,16 +47219,16 @@ A("pg-tech-view", class extends O {
 			t !== "" && (r[e.dataset.key] = Number(t));
 		}
 		try {
-			this._pricing = await Fn(this.hass, e, t, r);
+			this._pricing = await Pn(this.hass, e, t, r);
 		} catch (e) {
-			this._error = D(e);
+			this._error = O(e);
 		}
 	}
 	async _resetPrice(e, t) {
-		this._pricing = await Fn(this.hass, e, t, null);
+		this._pricing = await Pn(this.hass, e, t, null);
 	}
 	_money(e) {
-		return e == null ? this.t("tech.unknown") : L(e * (this._summary?.rate ?? 1), this._summary?.currency ?? "USD", this.language);
+		return e == null ? this.t("tech.unknown") : R(e * (this._summary?.rate ?? 1), this._summary?.currency ?? "USD", this.language);
 	}
 	_tokens(e) {
 		return e.input + e.cached_input + e.cache_write + e.output;
@@ -47221,7 +47239,7 @@ A("pg-tech-view", class extends O {
       <div class="toolbar">
         <h2>${e("tech.title")}</h2>
         <button class="button text" @click=${this._load}>
-          ${k(ce)} ${e("weather.refresh")}
+          ${j(ce)} ${e("weather.refresh")}
         </button>
       </div>
       ${this._error ? S`<p class="error-text" role="alert">${this._error}</p>` : T}
@@ -47243,20 +47261,20 @@ A("pg-tech-view", class extends O {
         <p class="big">${this._money(r.requests ? r.cost : 0)}</p>
         <p class="small">
           ${t("tech.requests", { n: r.requests })} ·
-          ${t("tech.tokens", { n: I(this._tokens(r), n, 0) })}
+          ${t("tech.tokens", { n: L(this._tokens(r), n, 0) })}
         </p>
         <p class="small muted">
           ${t("tech.detail", {
-			input: I(r.input, n, 0),
-			cached: I(r.cached_input + r.cache_write, n, 0),
-			output: I(r.output, n, 0),
+			input: L(r.input, n, 0),
+			cached: L(r.cached_input + r.cache_write, n, 0),
+			output: L(r.output, n, 0),
 			images: r.images
 		})}
         </p>
         <p class="small muted">
           ${t("tech.quality", {
 			errors: r.requests ? Math.round(r.errors / r.requests * 100) : 0,
-			latency: r.requests ? I(r.latency_ms / r.requests / 1e3, n, 1) : 0
+			latency: r.requests ? L(r.latency_ms / r.requests / 1e3, n, 1) : 0
 		})}
           ${r.unknown_cost ? ` · ${t("tech.unknown_calls", { n: r.unknown_cost })}` : ""}
         </p>
@@ -47269,8 +47287,8 @@ A("pg-tech-view", class extends O {
       ${e.budget > 0 ? S`<div class="budget">
               <span class="small">
                 ${t("tech.budget", {
-			spent: L(i, e.currency, n),
-			budget: L(e.budget, e.currency, n)
+			spent: R(i, e.currency, n),
+			budget: R(e.budget, e.currency, n)
 		})}
                 ${e.budget_stop ? ` · ${t("tech.budget_stop")}` : ""}
               </span>
@@ -47281,14 +47299,14 @@ A("pg-tech-view", class extends O {
     </section>`;
 	}
 	_renderChart(e) {
-		let { t } = this, n = Vl(e.daily, Ll, Rl);
+		let { t } = this, n = Hl(e.daily, Rl, zl);
 		if (!n.bars.length) return T;
-		let r = (e) => zl[n.models.indexOf(e) % zl.length];
+		let r = (e) => Bl[n.models.indexOf(e) % Bl.length];
 		return S`<section class="card block">
       <h3>${t("tech.per_day")}</h3>
       <svg
         class="chart"
-        viewBox="0 0 ${Ll} ${Rl}"
+        viewBox="0 0 ${Rl} ${zl}"
         preserveAspectRatio="none"
         role="img"
         aria-label=${t("tech.per_day")}
@@ -47366,7 +47384,7 @@ A("pg-tech-view", class extends O {
             <option value="invalid_json">invalid_json</option>
           </select>
           <button class="button text" ?disabled=${!this._rows.length} @click=${this._download}>
-            ${k(m)} CSV
+            ${j(m)} CSV
           </button>
         </div>
       </div>
@@ -47385,20 +47403,20 @@ A("pg-tech-view", class extends O {
                   </thead>
                   <tbody>
                     ${this._rows.map((n) => S`<tr class=${n.status === "ok" ? "" : "failed"}>
-                          <td>${z(n.ts, t)}</td>
+                          <td>${B(n.ts, t)}</td>
                           <td>${e(`feature.${n.feature}`)}</td>
                           <td>
                             ${n.provider_title}<br /><span class="muted small">${n.model}</span>
                           </td>
                           <td class="num">
-                            ${I(n.input + n.cached_input + n.cache_write, t, 0)}
+                            ${L(n.input + n.cached_input + n.cache_write, t, 0)}
                             /
-                            ${I(n.output, t, 0)}${n.images ? ` · ${n.images} 🖼` : ""}
+                            ${L(n.output, t, 0)}${n.images ? ` · ${n.images} 🖼` : ""}
                           </td>
                           <td class="num">
                             ${this._money(n.cost)}${n.cost_source === "provider" ? " *" : ""}
                           </td>
-                          <td class="num">${I(n.latency_ms / 1e3, t, 1)} s</td>
+                          <td class="num">${L(n.latency_ms / 1e3, t, 1)} s</td>
                           <td>
                             ${n.status}${n.error ? S`<br /><span class="muted small">${n.error}</span>` : T}
                           </td>
@@ -47406,7 +47424,7 @@ A("pg-tech-view", class extends O {
                   </tbody>
                 </table>
               </div>
-              ${this._rows.length % Fl === 0 ? S`<button class="button text" @click=${this._more}>${e("tech.more")}</button>` : T}
+              ${this._rows.length % Il === 0 ? S`<button class="button text" @click=${this._more}>${e("tech.more")}</button>` : T}
               <p class="muted small">${e("tech.log_hint")}</p>` : S`<p class="muted">${e("tech.no_calls")}</p>`}
     </section>`;
 	}
@@ -47423,7 +47441,7 @@ A("pg-tech-view", class extends O {
                       >
                       ${e.status ? S`<span class="small ${e.status.ok ? "" : "error-text"}">
                               ${e.status.ok ? t("tech.ok") : e.status.error ?? ""} ·
-                              ${z(e.status.checked, n)}
+                              ${B(e.status.checked, n)}
                               ${e.status.remaining !== void 0 && e.status.remaining !== null ? ` · ${t("tech.remaining", { n: e.status.remaining })}` : ""}
                             </span>` : T}
                     </div>
@@ -47456,7 +47474,7 @@ A("pg-tech-view", class extends O {
                   <thead>
                     <tr>
                       <th>${t("tech.col_model")}</th>
-                      ${Il.map((e) => S`<th>${t(`price.${e}`)}</th>`)}
+                      ${Ll.map((e) => S`<th>${t(`price.${e}`)}</th>`)}
                       <th></th>
                     </tr>
                   </thead>
@@ -47465,7 +47483,7 @@ A("pg-tech-view", class extends O {
                           <td>
                             ${r}${e.overrides[n]?.[r] ? S` <span class="muted small">(${t("tech.own_price")})</span>` : T}
                           </td>
-                          ${Il.map((e) => S`<td>
+                          ${Ll.map((e) => S`<td>
                                 <input
                                   data-key=${e}
                                   inputmode="decimal"
@@ -47495,7 +47513,7 @@ A("pg-tech-view", class extends O {
 			done: null
 		};
 		try {
-			let e = await Dr(this.hass), t = document.createElement("a");
+			let e = await Er(this.hass), t = document.createElement("a");
 			t.href = URL.createObjectURL(e), t.download = `plant-garden-${(/* @__PURE__ */ new Date()).toISOString().slice(0, 10)}.json`, t.click(), URL.revokeObjectURL(t.href), this._transfer = {
 				busy: !1,
 				error: "",
@@ -47504,7 +47522,7 @@ A("pg-tech-view", class extends O {
 		} catch (e) {
 			this._transfer = {
 				busy: !1,
-				error: D(e),
+				error: O(e),
 				done: null
 			};
 		}
@@ -47518,7 +47536,7 @@ A("pg-tech-view", class extends O {
 				done: null
 			};
 			try {
-				this._preview = Hl(n, JSON.parse(await n.text()));
+				this._preview = Ul(n, JSON.parse(await n.text()));
 			} catch {
 				this._preview = null, this._transfer = {
 					busy: !1,
@@ -47537,7 +47555,7 @@ A("pg-tech-view", class extends O {
 				done: null
 			};
 			try {
-				let t = await Or(this.hass, e.file);
+				let t = await Dr(this.hass, e.file);
 				this._preview = null, this._transfer = {
 					busy: !1,
 					error: "",
@@ -47546,7 +47564,7 @@ A("pg-tech-view", class extends O {
 			} catch (e) {
 				this._transfer = {
 					busy: !1,
-					error: D(e),
+					error: O(e),
 					done: null
 				};
 			}
@@ -47559,10 +47577,10 @@ A("pg-tech-view", class extends O {
       <p class="muted small">${e("transfer.hint")}</p>
       <div class="transfer-actions">
         <button class="button" ?disabled=${this._transfer.busy} @click=${this._export}>
-          ${k(m)} ${e("transfer.export")}
+          ${j(m)} ${e("transfer.export")}
         </button>
         <label class="button secondary">
-          ${k(Ce)} ${e("transfer.choose")}
+          ${j(Ce)} ${e("transfer.choose")}
           <input
             class="sr-only"
             type="file"
@@ -47574,7 +47592,7 @@ A("pg-tech-view", class extends O {
       ${n ? S`<div class="preview" role="group" aria-label=${e("transfer.preview")}>
               <p>
                 <strong>${n.name ?? e("transfer.unnamed")}</strong>
-                ${n.exportedAt ? S`· ${z(n.exportedAt, t)}` : T}
+                ${n.exportedAt ? S`· ${B(n.exportedAt, t)}` : T}
               </p>
               <p class="small">
                 ${e("transfer.counts", {
@@ -47586,8 +47604,8 @@ A("pg-tech-view", class extends O {
               </p>
               <p class="small">
                 ${e("transfer.place", {
-			lat: I(n.latitude, t, 4),
-			lon: I(n.longitude, t, 4)
+			lat: L(n.latitude, t, 4),
+			lon: L(n.longitude, t, 4)
 		})}
               </p>
               ${i ? S`<p class="error-text small">${e("transfer.not_empty")}</p>` : T}
@@ -47635,14 +47653,14 @@ A("pg-tech-view", class extends O {
         <dt>${t("weather.sources")}</dt>
         <dd>
           ${e.weather.sources.length ? S`${e.weather.sources.map((e) => S`${e.title}: ${e.ok ? t("weather.source_days", { days: e.days }) : e.error ?? ""}<br />`)}
-                ${e.weather.updated ? t("weather.updated", { time: z(e.weather.updated, n) }) : t("tech.never")}` : t("tech.no_weather")}
+                ${e.weather.updated ? t("weather.updated", { time: B(e.weather.updated, n) }) : t("tech.never")}` : t("tech.no_weather")}
           ${e.weather.last_error ? S`<br /><span class="error-text">${e.weather.last_error}</span>` : T}
         </dd>
       </dl>
     </section>`;
 	}
 	static {
-		this.styles = [j, v`
+		this.styles = [N, v`
       :host {
         display: grid;
         gap: 16px;
@@ -47810,7 +47828,7 @@ A("pg-tech-view", class extends O {
 	}
 });
 // src/components/weather-alerts.ts
-var Ul = {
+var Wl = {
 	frost: fe,
 	heat: ve,
 	storm: Me,
@@ -47818,7 +47836,7 @@ var Ul = {
 	fungal: ae,
 	slugs: de
 };
-A("pg-weather-alerts", class extends O {
+M("pg-weather-alerts", class extends A {
 	static {
 		this.properties = {
 			store: { attribute: !1 },
@@ -47844,9 +47862,9 @@ A("pg-weather-alerts", class extends O {
     </section>` : T;
 	}
 	_renderAlert(e) {
-		let { t, language: n } = this, r = e.plants.map((e) => this.store.getPlant(e)).filter((e) => e !== void 0), i = `${zi(e.day, n)} ${Bi(e.day, n)}`, a = e.value === null ? "" : I(e.value, n, 0);
+		let { t, language: n } = this, r = e.plants.map((e) => this.store.getPlant(e)).filter((e) => e !== void 0), i = `${zi(e.day, n)} ${Bi(e.day, n)}`, a = e.value === null ? "" : L(e.value, n, 0);
 		return S`<li class="alert ${e.kind}">
-      ${k(Ul[e.kind])}
+      ${j(Wl[e.kind])}
       <div>
         <strong>${t(`alert.${e.kind}`, {
 			day: i,
@@ -47860,7 +47878,7 @@ A("pg-weather-alerts", class extends O {
 			return S`${t ? ", " : ""}<a
                       href=${n}
                       @click=${(e) => {
-				e.preventDefault(), M(n);
+				e.preventDefault(), P(n);
 			}}
                       >${e.name}</a
                     >`;
@@ -47870,7 +47888,7 @@ A("pg-weather-alerts", class extends O {
     </li>`;
 	}
 	static {
-		this.styles = [j, v`
+		this.styles = [N, v`
       :host {
         display: block;
       }
@@ -47919,11 +47937,11 @@ A("pg-weather-alerts", class extends O {
 	}
 });
 // src/views/water-view.ts
-var Wl = 600, Gl = 120, Kl = 7, ql = 1.55;
-function Jl(e) {
-	return [...e.filter((e) => !e.forecast).slice(-8), ...e.filter((e) => e.forecast).slice(0, Kl)];
+var Gl = 600, Kl = 120, ql = 7, Jl = 1.55;
+function Yl(e) {
+	return [...e.filter((e) => !e.forecast).slice(-8), ...e.filter((e) => e.forecast).slice(0, ql)];
 }
-A("pg-water-view", class extends O {
+M("pg-water-view", class extends A {
 	static {
 		this.properties = {
 			store: { attribute: !1 },
@@ -47944,9 +47962,9 @@ A("pg-water-view", class extends O {
 	async _refresh() {
 		this._busy = !0;
 		try {
-			this.store.setWater(await En(this.hass)), this._error = "";
+			this.store.setWater(await Tn(this.hass)), this._error = "";
 		} catch (e) {
-			this._error = D(e);
+			this._error = O(e);
 		} finally {
 			this._busy = !1;
 		}
@@ -47964,27 +47982,27 @@ A("pg-water-view", class extends O {
         <div class="block-header">
           <h3>${t("weather.sources")}</h3>
           <button class="button text" ?disabled=${this._busy} @click=${this._refresh}>
-            ${k(ce)} ${t("weather.refresh")}
+            ${j(ce)} ${t("weather.refresh")}
           </button>
         </div>
         <ul>
           ${n.sources.map((n) => S`<li class=${n.ok ? "" : "error-text"}>
-                ${n.ok ? T : k(e)}
+                ${n.ok ? T : j(e)}
                 <strong>${n.title}</strong>
                 ${n.ok ? t("weather.source_days", { days: n.days }) : n.error ?? t("weather.source_failed")}
               </li>`)}
         </ul>
         ${n.updated ? S`<p class="muted small">
-                ${t("weather.updated", { time: z(n.updated, this.language) })}
+                ${t("weather.updated", { time: B(n.updated, this.language) })}
               </p>` : T}
         ${this._error ? S`<p class="error-text" role="alert">${this._error}</p>` : T}
       </section>
     ` : S`<section class="card state">
-        ${k(Te)}
+        ${j(Te)}
         <h2>${t("weather.setup_title")}</h2>
         <p class="muted">${t("weather.setup_body")}</p>
         <a class="button" href="/config/integrations/integration/plant_garden">
-          ${k(h)} ${t("weather.setup_action")}
+          ${j(h)} ${t("weather.setup_action")}
         </a>
       </section>`;
 	}
@@ -47993,16 +48011,16 @@ A("pg-water-view", class extends O {
 		if (!e.length) return S`<section class="card block">
         <p class="muted">${t("weather.no_data")}</p>
       </section>`;
-		let r = Jl(e), i = ss(r, Wl, Gl), a = r.filter((e) => !e.forecast).at(-1), o = r.find((e) => e.forecast), s = cs(this.store.water?.plants ?? {}), c = `grid-template-columns: repeat(${r.length}, minmax(0, 1fr))`, l = a ? r.indexOf(a) : -1, u = Wl / r.length, d = fs(Math.max(3, ...r.map((e) => s.get(e.day)?.length ?? 0))).radius + ql - 1;
+		let r = Yl(e), i = cs(r, Gl, Kl), a = r.filter((e) => !e.forecast).at(-1), o = r.find((e) => e.forecast), s = ls(this.store.water?.plants ?? {}), c = `grid-template-columns: repeat(${r.length}, minmax(0, 1fr))`, l = a ? r.indexOf(a) : -1, u = Gl / r.length, d = ps(Math.max(3, ...r.map((e) => s.get(e.day)?.length ?? 0))).radius + Jl - 1;
 		return S`<section class="card block">
       <h3>${t("weather.title")}</h3>
       <p class="today">
         ${a ? t("weather.today", {
-			rain: I(a.precip_mm ?? 0, n, 1),
-			et0: I(a.et0_mm ?? 0, n, 1)
+			rain: L(a.precip_mm ?? 0, n, 1),
+			et0: L(a.et0_mm ?? 0, n, 1)
 		}) : T}
         ${o ? S` ·
-              ${t("weather.tomorrow", { rain: I(o.precip_mm ?? 0, n, 1) })}` : T}
+              ${t("weather.tomorrow", { rain: L(o.precip_mm ?? 0, n, 1) })}` : T}
       </p>
       <svg class="defs" aria-hidden="true">
         <clipPath id="pg-dot-clip" clipPathUnits="objectBoundingBox">
@@ -48015,16 +48033,16 @@ A("pg-water-view", class extends O {
         </div>
         <svg
           class="chart"
-          viewBox="0 0 ${Wl} ${Gl}"
+          viewBox="0 0 ${Gl} ${Kl}"
           preserveAspectRatio="none"
           role="img"
           aria-label=${t("weather.chart")}
         >
           ${i.forecastX === null ? T : C`<rect class="forecast" x=${i.forecastX} y="0"
-                  width=${Wl - i.forecastX} height=${Gl}></rect>`}
-          ${l >= 0 ? C`<rect class="today" x=${l * u} y="0" width=${u} height=${Gl}></rect>` : T}
+                  width=${Gl - i.forecastX} height=${Kl}></rect>`}
+          ${l >= 0 ? C`<rect class="today" x=${l * u} y="0" width=${u} height=${Kl}></rect>` : T}
           ${i.rain.map((e) => C`<rect class="rain" x=${e.x} y=${e.y} width=${e.w} height=${e.h}>
-              <title>${F(e.day.day, n)}: ${I(e.day.precip_mm ?? 0, n, 1)} mm</title>
+              <title>${I(e.day.day, n)}: ${L(e.day.precip_mm ?? 0, n, 1)} mm</title>
             </rect>`)}
           ${i.et0 ? C`<path class="et0" d=${i.et0}></path>` : T}
         </svg>
@@ -48048,10 +48066,10 @@ A("pg-water-view", class extends O {
 	_renderCloud(e, t, n) {
 		let r = t.map((e) => this.store.getPlant(e)).filter((e) => e !== void 0).sort((e, t) => e.name.localeCompare(t.name));
 		if (!r.length) return S`<span class="cloud"></span>`;
-		let { language: i } = this, { points: a, radius: o } = fs(r.length), s = o + ql - 1, c = `${-n} ${s - 2 * n} ${2 * n} ${2 * n}`, l = this.t("weather.cloud", {
+		let { language: i } = this, { points: a, radius: o } = ps(r.length), s = o + Jl - 1, c = `${-n} ${s - 2 * n} ${2 * n} ${2 * n}`, l = this.t("weather.cloud", {
 			day: `${zi(e, i)} ${Bi(e, i)}`,
 			plants: r.map((e) => e.name).join(", ")
-		}), u = a.map((e) => C`<circle cx=${e.x} cy=${e.y} r=${ql}></circle>`);
+		}), u = a.map((e) => C`<circle cx=${e.x} cy=${e.y} r=${Jl}></circle>`);
 		return S`<span class="cloud" role="group" aria-label=${l} title=${l}>
       <svg viewBox=${c} preserveAspectRatio="xMidYMax meet">
         <g class="puffs">${u}</g>
@@ -48062,7 +48080,7 @@ A("pg-water-view", class extends O {
 				y: 0
 			}, r = J(e, this.prefix);
 			return C`<a href=${r} @click=${(e) => {
-				e.preventDefault(), M(r);
+				e.preventDefault(), P(r);
 			}}>
             <title>${e.name}</title>
             <circle class="dot" cx=${n.x} cy=${n.y} r="1"></circle>
@@ -48076,18 +48094,18 @@ A("pg-water-view", class extends O {
     </span>`;
 	}
 	_renderPlants() {
-		let { t: e, language: t } = this, n = this.store.water?.plants ?? {}, r = this.store.plants.map((e) => [e, n[e.id]]).filter((e) => e[1] !== void 0).sort((e, t) => as(t[1]) - as(e[1]));
+		let { t: e, language: t } = this, n = this.store.water?.plants ?? {}, r = this.store.plants.map((e) => [e, n[e.id]]).filter((e) => e[1] !== void 0).sort((e, t) => os(t[1]) - os(e[1]));
 		return r.length ? S`<section class="card block">
       <h3>${e("balance.title")}</h3>
       <p class="muted small">${e("balance.explain")}</p>
       <ul class="plants">
         ${r.map(([n, r]) => {
-			let i = as(r), a = r.taw > 0 ? r.raw / r.taw : .5;
+			let i = os(r), a = r.taw > 0 ? r.raw / r.taw : .5;
 			return S`<li>
             <a
               href=${J(n, this.prefix)}
               @click=${(e) => {
-				e.preventDefault(), M(J(n, this.prefix));
+				e.preventDefault(), P(J(n, this.prefix));
 			}}
               >${n.name}</a
             >
@@ -48101,20 +48119,20 @@ A("pg-water-view", class extends O {
             >
               <span
                 class="used"
-                style="width: ${i * 100}%; background: ${os(r)}"
+                style="width: ${i * 100}%; background: ${ss(r)}"
               ></span>
               <span class="threshold" style="left: ${a * 100}%"></span>
             </div>
             <span class="numbers small">
-              ${I(r.depletion, t, 0)} /
-              ${I(r.taw, t, 0)} mm
+              ${L(r.depletion, t, 0)} /
+              ${L(r.taw, t, 0)} mm
             </span>
             <span class="badges">
               ${this._renderNext(r)}
               ${r.frost === null ? T : S`<span
                       class="badge frost"
-                      title=${e("balance.frost", { temp: I(r.frost, t, 0) })}
-                      >${k(fe)}</span
+                      title=${e("balance.frost", { temp: L(r.frost, t, 0) })}
+                      >${j(fe)}</span
                     >`}
             </span>
           </li>`;
@@ -48123,7 +48141,7 @@ A("pg-water-view", class extends O {
     </section>` : T;
 	}
 	_renderNext(e) {
-		let { t, language: n } = this, r = ls(e), i = e.outlook?.[0]?.day;
+		let { t, language: n } = this, r = us(e), i = e.outlook?.[0]?.day;
 		return e.needs_water ? r === i || !e.outlook ? S`<span class="badge thirsty">${t("balance.needs")}</span>` : S`<span class="badge rain" title=${t("balance.rain_expected_hint")}
             >${t("balance.rain_expected")}</span
           >` : r ? S`<span class="next muted small">
@@ -48138,7 +48156,7 @@ A("pg-water-view", class extends O {
         ${r.map((r) => {
 			let i = n[r.id];
 			if (!i) return T;
-			let a = i.reason === "dry" ? e("advice.dry", { minutes: I(i.minutes ?? 0, t, 0) }) : e(`advice.${i.reason}`);
+			let a = i.reason === "dry" ? e("advice.dry", { minutes: L(i.minutes ?? 0, t, 0) }) : e(`advice.${i.reason}`);
 			return S`<li class=${i.recommended ? "recommended" : ""}>
             <strong>${r.label ?? e("kind.zone")}</strong> ${a}
           </li>`;
@@ -48148,7 +48166,7 @@ A("pg-water-view", class extends O {
     </section>` : T;
 	}
 	static {
-		this.styles = [j, v`
+		this.styles = [N, v`
       :host {
         display: grid;
         gap: 16px;
@@ -48403,8 +48421,8 @@ A("pg-water-view", class extends O {
 	}
 });
 // src/panel.ts
-var Yl = 9e5;
-function Xl(e) {
+var Xl = 9e5;
+function Zl(e) {
 	let t = e ?? "", n = /^\/plants\/([0-9A-Za-z]+)\/?$/.exec(t);
 	return n?.[1] ? {
 		name: "plant",
@@ -48414,9 +48432,9 @@ function Xl(e) {
 		focusPlantId: /^\/plan\/([0-9A-Za-z]+)\/?$/.exec(t)?.[1] ?? null
 	};
 }
-var Zl = class extends zt {
+var Ql = class extends Rt {
 	constructor(...e) {
-		super(...e), this._store = new Ci(() => this.hass), this._started = !1, this._localize = bi("en"), this._language = "", this._lastList = "plan", this._onStoreChange = () => this.requestUpdate(), this._refreshIfStale = () => {
+		super(...e), this._store = new Si(() => this.hass), this._started = !1, this._localize = yi("en"), this._language = "", this._lastList = "plan", this._onStoreChange = () => this.requestUpdate(), this._refreshIfStale = () => {
 			document.visibilityState === "visible" && this._store.stale && this._store.refresh();
 		};
 	}
@@ -48431,28 +48449,28 @@ var Zl = class extends zt {
 		};
 	}
 	connectedCallback() {
-		super.connectedCallback(), this._store.addEventListener("change", this._onStoreChange), document.addEventListener("visibilitychange", this._refreshIfStale), this._freshnessTimer = setInterval(this._refreshIfStale, Yl), this.hass && this._start();
+		super.connectedCallback(), this._store.addEventListener("change", this._onStoreChange), document.addEventListener("visibilitychange", this._refreshIfStale), this._freshnessTimer = setInterval(this._refreshIfStale, Xl), this.hass && this._start();
 	}
 	disconnectedCallback() {
 		super.disconnectedCallback(), this._store.removeEventListener("change", this._onStoreChange), document.removeEventListener("visibilitychange", this._refreshIfStale), clearInterval(this._freshnessTimer), this._store.disconnect(), this._started = !1;
 	}
 	willUpdate(e) {
 		if (e.has("route")) {
-			let e = Xl(this.route?.path);
+			let e = Zl(this.route?.path);
 			e.name !== "plant" && (this._lastList = e.name);
 		}
 		if (!e.has("hass") || !this.hass) return;
 		let t = this.hass.locale?.language ?? this.hass.language;
-		t !== this._language && (this._language = t, this._localize = bi(t)), this.toggleAttribute("dark", !!this.hass.themes?.darkMode), !this._started && this.isConnected && this._start();
+		t !== this._language && (this._language = t, this._localize = yi(t)), this.toggleAttribute("dark", !!this.hass.themes?.darkMode), !this._started && this.isConnected && this._start();
 	}
 	_start() {
 		this._started = !0, this._loadInfo(), this._store.connect();
 	}
 	async _loadInfo() {
 		try {
-			this._info = await Ut(this.hass), this._infoError = void 0;
+			this._info = await Ht(this.hass), this._infoError = void 0;
 		} catch (e) {
-			this._infoError = D(e);
+			this._infoError = O(e);
 		}
 	}
 	_retry() {
@@ -48468,23 +48486,23 @@ var Zl = class extends zt {
 		}));
 	}
 	render() {
-		let e = this._localize, t = Xl(this.route?.path), r = this._info?.garden_name ?? this.panel?.title ?? e("panel.brand"), i = t.name === "plant" ? this._store.getPlant(t.plantId)?.name ?? r : "";
+		let e = this._localize, t = Zl(this.route?.path), r = this._info?.garden_name ?? this.panel?.title ?? e("panel.brand"), i = t.name === "plant" ? this._store.getPlant(t.plantId)?.name ?? r : "";
 		return S`
       <header class="toolbar">
         ${t.name === "plant" ? S`<button
                 class="icon-button"
-                @click=${() => M(this._lastList === "plan" ? this._prefix : `${this._prefix}/${this._lastList}`)}
+                @click=${() => P(this._lastList === "plan" ? this._prefix : `${this._prefix}/${this._lastList}`)}
                 aria-label=${e("panel.back")}
                 title=${e("panel.back")}
               >
-                ${k(n)}
+                ${j(n)}
               </button>` : this.narrow ? S`<button
                   class="icon-button"
                   @click=${this._toggleSidebar}
                   aria-label=${e("panel.open_sidebar")}
                   title=${e("panel.open_sidebar")}
                 >
-                  ${k("M3,6H21V8H3V6M3,11H21V13H3V11M3,16H21V18H3V16Z")}
+                  ${j("M3,6H21V8H3V6M3,11H21V13H3V11M3,16H21V18H3V16Z")}
                 </button>` : T}
         <h1>${t.name === "plant" ? i : r}</h1>
         ${t.name === "plant" ? T : S`<nav class="tabs">
@@ -48543,18 +48561,18 @@ var Zl = class extends zt {
 		return e ? S`<span class="badge" title=${this._localize("tasks.group_overdue")}>${e}</span>` : T;
 	}
 	_go(e, t) {
-		e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || (e.preventDefault(), M(t));
+		e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || (e.preventDefault(), P(t));
 	}
 	_renderBody(t, n, r) {
 		let i = this._infoError ?? (this._store.loaded ? void 0 : this._store.error);
 		if (i) return S`
         <section class="card state" role="alert">
-          ${k(e)}
+          ${j(e)}
           <h2>${t("panel.error_title")}</h2>
           <p class="muted">${i}</p>
           <p class="muted">${t("panel.error_hint")}</p>
           <button class="button" @click=${this._retry}>
-            ${k(ce)} ${t("panel.retry")}
+            ${j(ce)} ${t("panel.retry")}
           </button>
         </section>
       `;
@@ -48598,8 +48616,8 @@ var Zl = class extends zt {
 	}
 	static {
 		this.styles = [
-			wi,
-			j,
+			Ci,
+			N,
 			v`
       :host {
         display: flex;
@@ -48737,4 +48755,4 @@ var Zl = class extends zt {
 	}
 };
 // src/main.ts
-customElements.get("plant-garden-panel") || customElements.define("plant-garden-panel", Zl);
+customElements.get("plant-garden-panel") || customElements.define("plant-garden-panel", Ql);

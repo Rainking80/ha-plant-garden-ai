@@ -5,6 +5,7 @@ from pathlib import Path
 
 import pytest
 
+from custom_components.plant_garden.ai.prompts import research as research_prompts
 from custom_components.plant_garden.languages import (
     CATALOG_LANGUAGES,
     LANGUAGE_NAMES,
@@ -13,6 +14,7 @@ from custom_components.plant_garden.languages import (
     localized_system,
     resolve_ai_language,
     resolve_catalog,
+    resolve_request_language,
     template_language,
 )
 from custom_components.plant_garden.localized_text import (
@@ -58,6 +60,26 @@ def test_template_language_and_instruction():
     other = localized_system(templates, "ru")
     assert other.startswith("Answer in English.")
     assert "Russian (ru)" in other
+
+
+def test_resolve_request_language_prefers_the_caller():
+    assert resolve_request_language("ru", "de") == "ru"
+    assert resolve_request_language("pt-BR", "de") == "pt"
+    assert resolve_request_language(None, "de") == "de"
+    assert resolve_request_language(None, None) == "en"
+
+
+@pytest.mark.parametrize("code", SUPPORTED_LANGUAGES)
+def test_research_prompts_work_in_every_language(code):
+    # Regression: TIDY_EXTRA / LABELS only know de and en; every other
+    # language must fall back to the English template, not raise KeyError.
+    plant = {"name": "Rose", "scientific_name": "Rosa", "category": "shrub"}
+    assert research_prompts.tidy_system(code, web=True)
+    assert research_prompts.tidy_system(code, web=False)
+    assert research_prompts.research_text(code, plant, "summer")
+    assert research_prompts.tidy_text(code, plant, "summer", "notes")
+    if code not in ("de", "en"):
+        assert f"({code})" in research_prompts.tidy_system(code, web=True)
 
 
 def test_every_language_has_a_name():

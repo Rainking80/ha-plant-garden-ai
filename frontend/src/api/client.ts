@@ -456,6 +456,7 @@ export function identifyPlant(
     plant_id: plantId,
     photos,
     ...(adopt ? { adopt: true } : {}),
+    language: uiLanguage(hass),
   });
 }
 
@@ -623,6 +624,7 @@ export function diagnoseProblem(hass: HomeAssistant, problemId: string): Promise
   return hass.callWS<ProblemDetail>({
     type: `${WS_PREFIX}/problems/diagnose`,
     problem_id: problemId,
+    language: uiLanguage(hass),
   });
 }
 
@@ -697,6 +699,7 @@ export async function askAgent(
             ...(page.chatId ? { chat_id: page.chatId } : {}),
             ...(page.view ? { view: page.view } : {}),
             ...(page.plantId ? { plant_id: page.plantId } : {}),
+            language: uiLanguage(hass),
           },
         )
         .then((unsub) => {
@@ -754,7 +757,11 @@ export async function createDream(
 
 /** Step 1: the AI describes the photo and asks back. */
 export function dreamLook(hass: HomeAssistant, designId: string): Promise<DreamDesign> {
-  return hass.callWS<DreamDesign>({ type: `${WS_PREFIX}/dream/look`, design_id: designId });
+  return hass.callWS<DreamDesign>({
+    type: `${WS_PREFIX}/dream/look`,
+    design_id: designId,
+    language: uiLanguage(hass),
+  });
 }
 
 /** Step 2: the planting concept for the wishes and the site. */
@@ -767,6 +774,7 @@ export function dreamConcept(
     type: `${WS_PREFIX}/dream/concept`,
     design_id: designId,
     ...brief,
+    language: uiLanguage(hass),
   });
 }
 
@@ -780,6 +788,7 @@ export function dreamPicture(
     type: `${WS_PREFIX}/dream/picture`,
     design_id: designId,
     ...options,
+    language: uiLanguage(hass),
   });
 }
 
@@ -810,7 +819,10 @@ export async function deleteDream(hass: HomeAssistant, designId: string): Promis
 
 /** Areas the AI sees in the plan's background picture (an AI call with costs; nothing is saved). */
 export function sketchPlan(hass: HomeAssistant): Promise<SketchResult> {
-  return hass.callWS<SketchResult>({ type: `${WS_PREFIX}/assistant/sketch` });
+  return hass.callWS<SketchResult>({
+    type: `${WS_PREFIX}/assistant/sketch`,
+    language: uiLanguage(hass),
+  });
 }
 
 /** Plants the AI proposes for a place on the plan (an AI call with costs). */
@@ -820,6 +832,7 @@ export function planPlace(hass: HomeAssistant, at: Point, wish: string | null): 
     x: at.x,
     y: at.y,
     ...(wish ? { wish } : {}),
+    language: uiLanguage(hass),
   });
 }
 
@@ -833,6 +846,7 @@ export function acceptPlan(
     type: `${WS_PREFIX}/assistant/plan/accept`,
     plan_id: planId,
     suggestion_id: suggestionId,
+    language: uiLanguage(hass),
   });
 }
 
@@ -840,6 +854,7 @@ export function createTips(hass: HomeAssistant, plantId?: string | null): Promis
   return hass.callWS<TipsRecord>({
     type: `${WS_PREFIX}/assistant/tips/create`,
     ...plantArg(plantId),
+    language: uiLanguage(hass),
   });
 }
 
@@ -895,7 +910,12 @@ export async function askAssistant(
             else if ("done" in event) resolve(event.message);
             else reject(Object.assign(new Error(event.error), { code: event.code }));
           },
-          { type: `${WS_PREFIX}/assistant/chat`, ...plantArg(plantId), text },
+          {
+            type: `${WS_PREFIX}/assistant/chat`,
+            ...plantArg(plantId),
+            text,
+            language: uiLanguage(hass),
+          },
         )
         .then((unsub) => {
           unsubscribe = unsub;
@@ -953,8 +973,20 @@ export function researchSummary(hass: HomeAssistant): Promise<ResearchSummary> {
 }
 
 /** Research one plant now (an AI call with costs); answers with what was found. */
+/** The panel's UI language (the per-user HA language), sent with AI calls.
+ *
+ * Without it the backend falls back to the system language; with it the AI
+ * answers in the language the user is looking at. */
+export function uiLanguage(hass: HomeAssistant): string | undefined {
+  return hass.locale?.language ?? hass.language;
+}
+
 export function researchPlant(hass: HomeAssistant, plantId: string): Promise<PlantKnowledge> {
-  return hass.callWS<PlantKnowledge>({ type: `${WS_PREFIX}/research/run`, plant_id: plantId });
+  return hass.callWS<PlantKnowledge>({
+    type: `${WS_PREFIX}/research/run`,
+    plant_id: plantId,
+    language: uiLanguage(hass),
+  });
 }
 
 /** Forget a plant's knowledge: it will be researched again. */
@@ -999,5 +1031,6 @@ export function comparePhoto(hass: HomeAssistant, photoId: string): Promise<Phot
   return hass.callWS<PhotoComparison>({
     type: `${WS_PREFIX}/assistant/compare`,
     photo_id: photoId,
+    language: uiLanguage(hass),
   });
 }

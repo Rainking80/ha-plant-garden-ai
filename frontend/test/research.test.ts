@@ -99,6 +99,7 @@ describe("plant knowledge on the plant page", () => {
     expect(backend.callWS).toHaveBeenCalledWith({
       type: "plant_garden/research/run",
       plant_id: "R",
+      language: "de",
     });
   });
 

@@ -6,7 +6,7 @@ weekly check, which is opt-in (option `weekly_check`, default off).
 """
 
 from __future__ import annotations
-from ..languages import resolve_ai_language
+from ..languages import resolve_request_language
 from ..localized_text import plant_task_title
 from ..languages import localized_system
 
@@ -132,8 +132,9 @@ class Assistant:
         self._store.async_delay_save(lambda: self._data, 1)
 
     # ------------------------------------------------------------ helpers
-    def _language(self) -> str:
-        return resolve_ai_language(self.hass.config.language)
+    def _language(self, override: str | None = None) -> str:
+        """The caller's UI language if given, else the system language."""
+        return resolve_request_language(override, self.hass.config.language)
 
     def _budget(self, feature: str) -> int:
         value = self._entry.options.get(CONF_CONTEXT_TOKENS + feature)
@@ -154,11 +155,13 @@ class Assistant:
         )
 
     # ------------------------------------------------------------ diagnosis
-    async def async_diagnose(self, problem_id: str) -> Problem:
+    async def async_diagnose(
+        self, problem_id: str, language: str | None = None
+    ) -> Problem:
         """Symptoms, causes, measures from the problem's photos and the garden data."""
         problem = await self._care.async_get_problem(problem_id)
         plant = self._manager.get_plant(problem.plant_id)
-        language = self._language()
+        language = self._language(language)
         photos = await self._manager.async_list_photos(plant.id)  # newest first
         by_id = {p.id: p for p in photos}
         chosen = [by_id[i] for i in reversed(problem.photo_ids) if i in by_id][:2]
@@ -261,7 +264,9 @@ class Assistant:
             self.hass, compare(), f"plant_garden compare {photo.id}"
         )
 
-    async def async_compare(self, photo_id: str) -> dict[str, Any]:
+    async def async_compare(
+        self, photo_id: str, language: str | None = None
+    ) -> dict[str, Any]:
         """Compare a photo with an earlier one of the plant; open a problem if needed.
 
         The earlier photo is the newest one taken at least two weeks before, else
@@ -278,7 +283,7 @@ class Assistant:
             raise AIError("There is no earlier photo of this plant to compare with")
         gap = photo.taken_at - timedelta(days=COMPARE_GAP_DAYS)
         earlier = next((p for p in older if p.taken_at <= gap), older[-1])
-        language = self._language()
+        language = self._language(language)
         images = await self._ai.async_images(
             [(photo.id, "auto"), (earlier.id, "auto")], plant.id, PhotoVariant.MEDIUM
         )
@@ -340,12 +345,16 @@ class Assistant:
         return record
 
     async def async_tips(
-        self, plant_id: str | None = None, *, weekly: bool = False
+        self,
+        plant_id: str | None = None,
+        *,
+        weekly: bool = False,
+        language: str | None = None,
     ) -> dict[str, Any]:
         """A few tips for a plant or the garden; jobs among them can become tasks."""
         if plant_id is not None:
             self._manager.get_plant(plant_id)
-        language = self._language()
+        language = self._language(language)
         feature = Feature.DIGEST if weekly else Feature.TIPS
         context, refs = await self._context(plant_id, "tips")
         request = AIRequest(
@@ -412,10 +421,16 @@ class Assistant:
         return record
 
     # ------------------------------------------------------------ plants for a place
-    async def async_plan_place(self, x: float, y: float, wish: str | None = None) -> dict[str, Any]:
+    async def async_plan_place(
+        self,
+        x: float,
+        y: float,
+        wish: str | None = None,
+        language: str | None = None,
+    ) -> dict[str, Any]:
         """Plants that fit a place on the plan: its sun, soil, room and neighbours."""
         manager = self._manager
-        language = self._language()
+        language = self._language(language)
         origin = manager.layout.origin
         latitude = origin.latitude if origin else self.hass.config.latitude
         today = dt_util.now().date()
@@ -465,7 +480,9 @@ class Assistant:
             del self._plans[old]
         return record
 
-    async def async_accept_plan(self, plan_id: str, suggestion_id: str) -> dict[str, Any]:
+    async def async_accept_plan(
+        self, plan_id: str, suggestion_id: str, language: str | None = None
+    ) -> dict[str, Any]:
         """Take a proposed plant over: it is placed there, with a task to plant it."""
         record = self._plans.get(plan_id)
         chosen = next(
@@ -475,7 +492,7 @@ class Assistant:
             raise NotFoundError(suggestion_id)
         from ..localized_text import planned_tag
 
-        planned = planned_tag(self._language())
+        planned = planned_tag(self._language(language))
         plant = await self._manager.async_create_plant(
             {
                 "name": chosen["name"],
@@ -497,7 +514,7 @@ class Assistant:
         task = await self._care.async_create_task(
             {
                 "kind": "other",
-                "title": plant_task_title(self._language(), chosen["name"]),
+                "title": plant_task_title(self._language(language), chosen["name"]),
                 "plant_id": plant.id,
                 "due": planner.planting_day(chosen["planting_months"], today),
             },
@@ -507,7 +524,7 @@ class Assistant:
         return {"plant_id": plant.id, "task_id": task.id}
 
     # ------------------------------------------------------------ a plan from a picture
-    async def async_sketch_plan(self) -> dict[str, Any]:
+    async def async_sketch_plan(self, language: str | None = None) -> dict[str, Any]:
         """Areas the AI sees in the uploaded plan background, in plan metres.
 
         Nothing is saved: the panel shows them and the user takes over what fits.
@@ -515,7 +532,7 @@ class Assistant:
         background = self._manager.layout.background
         if not background or background.get("type") != "image":
             raise ValueError("the plan has no uploaded picture as background")
-        language = self._language()
+        language = self._language(language)
         path = await self._manager.async_background_path(background["image_id"])
 
         def load() -> bytes:
@@ -552,6 +569,7 @@ class Assistant:
         plant_id: str | None,
         text: str,
         on_delta: Callable[[str], None] | None = None,
+        language: str | None = None,
     ) -> ChatMessage:
         """Answer a question about a plant or the garden; both sides land in the history."""
         text = text.strip()
@@ -560,7 +578,7 @@ class Assistant:
         history = await self._care.async_chat(plant_id, CHAT_HISTORY)
         await self._care.async_add_chat(plant_id, "user", text[:4000])
         self._manager.notify_care(plant_id)
-        language = self._language()
+        language = self._language(language)
         context, _refs = await self._context(plant_id, "chat")
         messages = _alternating(
             [
