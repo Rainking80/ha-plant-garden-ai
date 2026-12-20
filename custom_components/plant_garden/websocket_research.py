@@ -71,19 +71,26 @@ async def ws_research_calendar_task(
 
 
 @websocket_api.websocket_command(
-    {probatio.Required("type"): f"{DOMAIN}/research/run", probatio.Required("plant_id"): str}
+    {
+        probatio.Required("type"): f"{DOMAIN}/research/run",
+        probatio.Required("plant_id"): str,
+        probatio.Optional("language"): probatio.Any(None, str),
+    }
 )
 @websocket_api.async_response
 async def ws_research_run(
     hass: HomeAssistant, connection: websocket_api.ActiveConnection, msg: dict[str, Any]
 ) -> None:
-    """Research one plant now (a user action, whatever the schedule says)."""
+    """Research one plant now (a user action, whatever the schedule says).
+
+    The panel sends its UI language; without one the system language decides.
+    """
     researcher = get_researcher(hass)
     if researcher is None:
         connection.send_error(msg["id"], "not_loaded", "Autogarden is not set up")
         return
     try:
-        info = await researcher.async_research(msg["plant_id"])
+        info = await researcher.async_research(msg["plant_id"], msg.get("language"))
     except NotFoundError as err:
         connection.send_error(msg["id"], websocket_api.ERR_NOT_FOUND, f"Not found: {err}")
     except BudgetExceededError as err:

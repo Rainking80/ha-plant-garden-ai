@@ -1,0 +1,454 @@
+{
+  "title": "Autogarden",
+  "config": {
+    "step": {
+      "user": {
+        "title": "Configura il tuo giardino",
+        "description": "Autogarden aggiunge un pianificatore di giardini alla barra laterale. Fornitori AI e fonti meteo possono essere aggiunti in seguito.",
+        "data": {
+          "garden_name": "Nome del giardino"
+        },
+        "data_description": {
+          "garden_name": "Visualizzato nella barra laterale e sul dispositivo giardino."
+        }
+      }
+    },
+    "error": {
+      "name_required": "Inserisci un nome."
+    },
+    "abort": {
+      "single_instance_allowed": "Autogarden è già configurato."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Impostazioni",
+        "data": {
+          "max_runtime_hours": "Avvisa dopo il tempo di esecuzione",
+          "ai_identify": "AI per foto (identificazione)",
+          "ai_text": "AI per testo (consigli, chat)",
+          "ai_budget": "Budget AI mensile (0 = nessuno)",
+          "ai_budget_stop": "Ferma le chiamate AI quando il budget è esaurito",
+          "usd_eur": "Tasso fisso dollaro USA a euro (0 = mostra dollari)",
+          "ai_debug": "Archivia prompt e risposte nel log AI",
+          "ai_retention_days": "Conserva le singole chiamate AI per",
+          "weekly_check": "Controllo settimanale del giardino tramite AI",
+          "context_tokens_diagnose": "Dimensione del contesto per le diagnosi",
+          "context_tokens_tips": "Dimensione del contesto per i consigli",
+          "context_tokens_chat": "Dimensione del contesto per la chat",
+          "ai_auto_identify": "Identifica nuove piante dopo il caricamento di una foto",
+          "research_schedule": "Ricerca autonomamente le piante",
+          "weather_alerts": "Avvisi meteo",
+          "photo_compare": "Confronta le nuove foto con quelle precedenti",
+          "camera_check": "Controllo settimanale delle foto della telecamera",
+          "ai_image": "Fornitore AI per le foto (giardino dei sogni)",
+          "ai_image_model": "Modello per le foto"
+        },
+        "data_description": {
+          "max_runtime_hours": "Se una zona di irrigazione funziona più a lungo, appare un avviso sotto Riparazioni (es. valvola bloccata).",
+          "ai_budget": "In euro se è impostato un tasso, altrimenti in dollari USA. Appare un avviso all'80%.",
+          "ai_debug": "Solo per la risoluzione dei problemi; i prompt possono contenere dettagli sulle piante.",
+          "ai_retention_days": "Le chiamate più vecchie vengono conservate come somme giornaliere.",
+          "weekly_check": "Ogni lunedì alle 8:00 l'AI analizza il giardino e fornisce consigli. Ha un costo; si applica il budget.",
+          "context_tokens_diagnose": "Quanti token di dati del giardino potrebbe ricevere l'AI (meteo, bilancio idrico, attività, problemi). Più contesto costa di più.",
+          "ai_auto_identify": "Solo per piante senza ancora nome botanico. Ogni identificazione è una chiamata AI con costi; si applica il budget.",
+          "research_schedule": "L'assistente cerca cure, parassiti, tossicità e altro per una pianta senza conoscenza alla volta - su web con Claude, Gemini o OpenRouter, altrimenti su Wikipedia - e la memorizza. Ogni ricerca ha un costo; si applica il budget. Le piante con conoscenza non vengono ricercate di nuovo.",
+          "weather_alerts": "Notifica su cosa fare in caso di gelo sotto il limite della pianta, caldo, tempesta, pioggia forte o previsioni per malattie e lumache. Nessuna AI, nessun costo.",
+          "photo_compare": "Dopo il caricamento di una foto, l'AI la confronta con una foto precedente della pianta (crescita, scolorimento, parassiti) e apre un problema se qualcosa non va. Ogni confronto è una chiamata AI con costi; si applica il budget.",
+          "camera_check": "Le piante con telecamera ricevono una foto ogni giorno a mezzogiorno (gratuito, senza AI). Con questa opzione l'AI confronta la foto più recente con una precedente ogni lunedì e apre un problema se qualcosa non va. Ogni controllo è una chiamata AI con costi; si applica il budget.",
+          "ai_image": "Crea le foto del giardino dei sogni. Solo OpenAI, Google Gemini e OpenRouter possono farlo; in assenza di scelta viene usato il primo. Una foto costa pochi centesimi - il pannello mostra la stima prima di ogni foto.",
+          "ai_image_model": "Lascia vuoto per il predefinito (gpt-image-2, gemini-nano-banana-2.1 o openai/gpt-image-2 su OpenRouter). Un modello senza prezzo sulla pagina Tech mostra un costo sconosciuto."
+        }
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "water_total": {
+        "name": "Acqua ricevuta"
+      },
+      "water_today": {
+        "name": "Acqua oggi"
+      },
+      "last_watering": {
+        "name": "Ultima irrigazione"
+      },
+      "runtime_today": {
+        "name": "Tempo di funzionamento oggi"
+      },
+      "zone_water_today": {
+        "name": "Acqua oggi"
+      },
+      "deficit": {
+        "name": "Deficit idrico del suolo"
+      },
+      "recommended_runtime": {
+        "name": "Tempo di funzionamento consigliato"
+      },
+      "et0_today": {
+        "name": "Evaporazione ET₀ oggi"
+      },
+      "rain_today": {
+        "name": "Pioggia oggi"
+      },
+      "rain_forecast": {
+        "name": "Pioggia domani"
+      },
+      "ai_cost_month": {
+        "name": "Costi AI questo mese"
+      },
+      "ai_tokens_month": {
+        "name": "Token AI questo mese"
+      },
+      "ai_requests_today": {
+        "name": "Richieste AI oggi"
+      },
+      "open_tasks": {
+        "name": "Attività aperte"
+      },
+      "health": {
+        "name": "Stato",
+        "state": {
+          "healthy": "Sano",
+          "watch": "Attenzione",
+          "problem": "Problema",
+          "dead": "Morto",
+          "removed": "Rimosso"
+        }
+      }
+    },
+    "binary_sensor": {
+      "needs_water": {
+        "name": "Ha bisogno d'acqua"
+      },
+      "irrigation_recommended": {
+        "name": "Irrigazione consigliata"
+      },
+      "problem": {
+        "name": "Problema"
+      }
+    },
+    "todo": {
+      "tasks": {
+        "name": "Attività giardino"
+      }
+    }
+  },
+  "issues": {
+    "long_run": {
+      "title": "La zona di irrigazione {zone} è attiva da {hours} h",
+      "description": "{entity} è attivo da {hours} ore. Controlla se la valvola è bloccata. Autogarden non commuta nulla da solo. Questo avviso scompare quando la zona si spegne di nuovo."
+    },
+    "budget_warning": {
+      "title": "80 % del budget AI mensile utilizzato",
+      "description": "Autogarden ha speso {spent} di {budget} {currency} per l'AI questo mese."
+    },
+    "budget_exceeded": {
+      "title": "Budget AI mensile esaurito",
+      "description": "Autogarden ha speso {spent} di {budget} {currency} per l'AI questo mese. Con l'opzione di stop attiva, non verranno fatte altre chiamate AI fino al mese prossimo."
+    },
+    "ai_auth": {
+      "title": "Provider AI {provider}: chiave rifiutata",
+      "description": "Il provider non ha accettato la chiave. Apri Autogarden in Impostazioni → Dispositivi e servizi, scegli il provider e \"Nuova chiave o modello\". L'avviso scompare dopo la prossima chiamata riuscita o test di connessione."
+    },
+    "missing_entity": {
+      "title": "Zona di irrigazione {zone}: entità mancante",
+      "description": "La zona è collegata a {entities}, che non esiste più. Non vengono registrati i cicli di questa zona. Apri il progetto del giardino in modalità modifica e collega nuovamente la zona (o rimuovila)."
+    }
+  },
+  "exceptions": {
+    "not_loaded": {
+      "message": "Autogarden non è configurato."
+    },
+    "not_plant_or_zone": {
+      "message": "{device_id} non è né una pianta né una zona di irrigazione di Autogarden."
+    },
+    "liters_needed": {
+      "message": "Inserisci i litri per le piante."
+    },
+    "minutes_needed": {
+      "message": "Inserisci i minuti per le zone di irrigazione."
+    },
+    "no_photos": {
+      "message": "Questa pianta non ha ancora foto."
+    },
+    "ai_failed": {
+      "message": "La chiamata all'AI è fallita: {error}"
+    },
+    "photo_source": {
+      "message": "Inserisci un percorso file o una telecamera, non entrambi."
+    },
+    "path_not_allowed": {
+      "message": "{path} non si trova in una cartella che Home Assistant può leggere (allowlist_external_dirs)."
+    }
+  },
+  "services": {
+    "log_watering": {
+      "name": "Registra irrigazione",
+      "description": "Registra l'acqua che Autogarden non ha rilevato: litri per pianta (annaffiatoio) o minuti per una zona (es. con il tubo).",
+      "fields": {
+        "device_id": {
+          "name": "Piante o zone",
+          "description": "Dispositivi Autogarden: piante e/o zone di irrigazione."
+        },
+        "liters": {
+          "name": "Litri per pianta",
+          "description": "Per ogni pianta selezionata."
+        },
+        "minutes": {
+          "name": "Minuti",
+          "description": "Tempo di funzionamento per ogni zona selezionata; la quantità deriva dal tasso di precipitazione della zona."
+        },
+        "note": {
+          "name": "Nota",
+          "description": "Opzionale."
+        }
+      }
+    },
+    "refresh_weather": {
+      "name": "Aggiorna meteo",
+      "description": "Recupera il meteo attuale (altrimenti orario) e ricalcola il bilancio idrico."
+    },
+    "identify_plant": {
+      "name": "Identifica pianta",
+      "description": "Identifica una pianta dalle sue foto più recenti con l'AI configurata (consuma token). I suggerimenti appaiono sulla pagina della pianta.",
+      "fields": {
+        "device_id": {
+          "name": "Pianta",
+          "description": "Una pianta di Autogarden."
+        },
+        "photos": {
+          "name": "Foto",
+          "description": "Quante delle foto più recenti (1-3)."
+        }
+      }
+    },
+    "ask_assistant": {
+      "name": "Chiedi all'assistente del giardino",
+      "description": "Fa una domanda all'IA sul giardino o su una pianta specifica. La risposta viene restituita e salvata nella cronologia della chat. Ha un costo; si applica il budget.",
+      "fields": {
+        "question": {
+          "name": "Domanda",
+          "description": "Cosa vuoi sapere."
+        },
+        "device_id": {
+          "name": "Pianta",
+          "description": "Chiedi di questa pianta (altrimenti del giardino intero)."
+        }
+      }
+    },
+    "create_task": {
+      "name": "Crea attività",
+      "description": "Aggiunge un compito per il giardino; appare anche nella lista delle attività del giardino.",
+      "fields": {
+        "title": {
+          "name": "Titolo",
+          "description": "Cosa deve essere fatto."
+        },
+        "kind": {
+          "name": "Tipo",
+          "description": "Tipo di lavoro."
+        },
+        "device_id": {
+          "name": "Pianta",
+          "description": "La pianta a cui si riferisce."
+        },
+        "due": {
+          "name": "Scadenza",
+          "description": "Giorno di scadenza."
+        },
+        "repeat_every": {
+          "name": "Ripeti ogni",
+          "description": "Ripeti dopo questo numero di giorni o settimane (calcolato da quando è stata completata)."
+        },
+        "repeat_unit": {
+          "name": "Unità",
+          "description": "Giorni o settimane."
+        },
+        "notes": {
+          "name": "Note",
+          "description": "Dettagli."
+        }
+      }
+    },
+    "add_photo": {
+      "name": "Aggiungi foto",
+      "description": "Aggiunge una foto a una pianta da un file o da uno scatto della fotocamera. Etichettala con 'problema' per aprire un problema.",
+      "fields": {
+        "device_id": {
+          "name": "Pianta",
+          "description": "La pianta mostrata nella foto."
+        },
+        "file_path": {
+          "name": "File",
+          "description": "Percorso di un file JPEG, PNG, WebP o HEIC in una cartella che Home Assistant può leggere."
+        },
+        "camera_entity_id": {
+          "name": "Telecamera",
+          "description": "Scatta uno scatto da questa telecamera invece."
+        },
+        "tags": {
+          "name": "Tag",
+          "description": "es. problema, fiore."
+        },
+        "note": {
+          "name": "Nota",
+          "description": "Una breve nota."
+        }
+      }
+    }
+  },
+  "config_subentries": {
+    "weather": {
+      "entry_type": "Fonte meteo",
+      "initiate_flow": {
+        "user": "Aggiungi fonte meteo",
+        "reconfigure": "Cambia sensori"
+      },
+      "step": {
+        "user": {
+          "title": "Fonte meteo",
+          "description": "Pioggia ed evaporazione determinano il bilancio idrico delle tue piante. I tuoi sensori sono più precisi dei servizi meteo; i servizi colmano le lacune e forniscono le previsioni.",
+          "data": {
+            "source": "Fonte"
+          }
+        },
+        "service": {
+          "title": "{service}",
+          "description": "{service} riceve la posizione approssimativa del giardino ({latitude}, {longitude}, circa 1 km) ogni ora, nient'altro. Invia per testare la connessione."
+        },
+        "sensors": {
+          "title": "I tuoi sensori",
+          "description": "I giorni passati provengono dalle statistiche a lungo termine, quindi i sensori necessitano di una classe di stato. Pioggia ed ET₀ possono essere contatori o valori giornalieri. Scegli almeno uno.",
+          "data": {
+            "rain_entity": "Pioggia (mm)",
+            "et0_entity": "Evapotraspirazione ET₀ (mm)",
+            "temperature_entity": "Temperatura",
+            "humidity_entity": "Umidità",
+            "wind_entity": "Velocità del vento (a circa 2 m)",
+            "radiation_entity": "Radiazione solare (W/m²)",
+            "weather_entity": "Entità meteo per le previsioni"
+          }
+        }
+      },
+      "error": {
+        "cannot_connect": "Il servizio non ha risposto con dati meteo per questa località.",
+        "no_sensor": "Seleziona almeno un sensore o un'entità meteo."
+      },
+      "abort": {
+        "already_configured": "Questo servizio meteo è già aggiunto.",
+        "nothing_to_configure": "I servizi meteo non hanno impostazioni.",
+        "reconfigure_successful": "Sensori aggiornati."
+      }
+    },
+    "ai": {
+      "entry_type": "Fornitore AI",
+      "initiate_flow": {
+        "user": "Aggiungi fornitore AI",
+        "reconfigure": "Nuova chiave o modello"
+      },
+      "step": {
+        "user": {
+          "title": "Fornitore AI",
+          "description": "L'AI identifica le piante dalle foto e suggerisce la cura. Viene chiamata solo quando la avvii. Cosa viene inviato: le foto scelte, i dettagli della pianta (nome, categoria, le tue note non sono incluse) e la stagione con l'emisfero. Mai la tua posizione esatta, nomi di persone o ID di entità di Home Assistant. Ogni chiamata è registrata con token e costi nella pagina tecnica.",
+          "data": {
+            "kind": "Fornitore"
+          }
+        },
+        "ai_task": {
+          "title": "Task AI di Home Assistant",
+          "description": "Utilizza un'AI già configurata in Home Assistant (senza chiave propria). Non riporta token, quindi i costi sono sconosciuti.",
+          "data": {
+            "entity_id": "Entità Task AI"
+          }
+        },
+        "openai": {
+          "title": "Servizio compatibile con OpenAI",
+          "description": "OpenAI, OpenRouter (riporta il costo di ogni chiamata), Ollama o LM Studio sulla tua rete, o qualsiasi altro server compatibile con OpenAI.",
+          "data": {
+            "preset": "Servizio",
+            "base_url": "URL di base (solo per altri server)",
+            "api_key": "Chiave API (non necessaria per server locali)"
+          }
+        },
+        "key": {
+          "title": "{provider}",
+          "description": "La chiave è salvata in Home Assistant e non verrà più mostrata. Viene verificata con una chiamata che non ha costi.",
+          "data": {
+            "api_key": "Chiave API"
+          }
+        },
+        "model": {
+          "title": "Modello",
+          "description": "Scegli un modello che capisca le foto. Puoi assegnare provider a funzionalità nelle opzioni di integrazione.",
+          "data": {
+            "model": "Modello"
+          }
+        }
+      },
+      "error": {
+        "invalid_auth": "Chiave rifiutata.",
+        "cannot_connect": "Il servizio non è raggiungibile o ha risposto con un errore.",
+        "invalid_url": "Inserisci un indirizzo http:// o https://."
+      },
+      "abort": {
+        "reconfigure_successful": "Provider aggiornato."
+      }
+    }
+  },
+  "selector": {
+    "weather_source": {
+      "options": {
+        "open_meteo": "Open-Meteo (mondiale, senza chiave)",
+        "bright_sky": "Bright Sky – Servizio Meteo Tedesco DWD (Germania, senza chiave)",
+        "home_assistant": "I miei sensori in Home Assistant"
+      }
+    },
+    "ai_kind": {
+      "options": {
+        "ha_ai_task": "Task AI di Home Assistant (usa un'integrazione AI già presente)",
+        "openai_compatible": "Compatibile con OpenAI (OpenAI, OpenRouter, Ollama, LM Studio …)",
+        "anthropic": "Anthropic Claude",
+        "gemini": "Google Gemini",
+        "plantnet": "Pl@ntNet (solo identificazione specie, 500 gratuite al giorno)"
+      }
+    },
+    "ai_preset": {
+      "options": {
+        "openai": "OpenAI",
+        "openrouter": "OpenRouter",
+        "ollama": "Ollama (locale)",
+        "lmstudio": "LM Studio (locale)",
+        "custom": "Altro server"
+      }
+    },
+    "task_kind": {
+      "options": {
+        "water": "Annaffiare",
+        "fertilize": "Concimare",
+        "prune": "Potare",
+        "repot": "Rimpicciolare",
+        "pest_check": "Controllare parassiti",
+        "harvest": "Raccolta",
+        "photo": "Scattare foto",
+        "other": "Altro"
+      }
+    },
+    "repeat_unit": {
+      "options": {
+        "days": "Giorni",
+        "weeks": "Settimane"
+      }
+    },
+    "research_schedule": {
+      "options": {
+        "off": "Spento (solo se chiedo)",
+        "weekly": "Una pianta a settimana",
+        "daily": "Una pianta al giorno",
+        "three_daily": "Tre piante al giorno",
+        "hourly": "Una pianta all'ora"
+      }
+    }
+  }
+}

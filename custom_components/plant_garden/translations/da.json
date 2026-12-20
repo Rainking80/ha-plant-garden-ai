@@ -1,0 +1,454 @@
+{
+  "title": "Autogarden",
+  "config": {
+    "step": {
+      "user": {
+        "title": "Opsæt din have",
+        "description": "Autogarden tilføjer en haveplanlægger til sidepanelet. AI-udbydere og vejr-kilder kan tilføjes senere.",
+        "data": {
+          "garden_name": "Navn på have"
+        },
+        "data_description": {
+          "garden_name": "Vises i sidepanelet og på haveenheden."
+        }
+      }
+    },
+    "error": {
+      "name_required": "Indtast venligst et navn."
+    },
+    "abort": {
+      "single_instance_allowed": "Autogarden er allerede opsat."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Indstillinger",
+        "data": {
+          "max_runtime_hours": "Advarsel efter kørselstid",
+          "ai_identify": "AI til billeder (identifikation)",
+          "ai_text": "AI til tekst (tips, chat)",
+          "ai_budget": "Månedligt AI-budget (0 = ingen)",
+          "ai_budget_stop": "Stop AI-kald, når budgettet er brugt op",
+          "usd_eur": "Fast kurs USD til euro (0 = vis dollars)",
+          "ai_debug": "Gem prompts og svar i AI-loggen",
+          "ai_retention_days": "Gem enkelte AI-kald i",
+          "weekly_check": "Ugentlig havekontrol af AI'en",
+          "context_tokens_diagnose": "Kontekststørrelse til diagnoser",
+          "context_tokens_tips": "Kontekststørrelse til tips",
+          "context_tokens_chat": "Kontekststørrelse til chat",
+          "ai_auto_identify": "Identificer nye planter efter billedupload",
+          "research_schedule": "Undersøg planter selv",
+          "weather_alerts": "Vejradvarsler",
+          "photo_compare": "Sammenlign nye billeder med tidligere",
+          "camera_check": "Ugentligt kig på billeder fra kameraet",
+          "ai_image": "AI-udbyder til billeder (drømmehave)",
+          "ai_image_model": "Billedmodel"
+        },
+        "data_description": {
+          "max_runtime_hours": "Hvis en vandingszone kører længere tid, vises en meddelelse under Reparationer (f.eks. en fastlåst ventil).",
+          "ai_budget": "I euro, hvis en sats er sat, ellers i amerikanske dollars. En meddelelse vises ved 80 %.",
+          "ai_debug": "Kun til fejlfinding; prompts kan indeholde plantedetaljer.",
+          "ai_retention_days": "Ældre forespørgsler gemmes som daglige summer.",
+          "weekly_check": "Hver mandag kl. 8:00 kigger AI'en på haven og giver tips. Det koster penge; budgettet gælder.",
+          "context_tokens_diagnose": "Cirka hvor mange tokens af havedata AI'en kan modtage (vejr, vandbalance, opgaver, problemer). Mere kontekst koster mere.",
+          "ai_auto_identify": "Kun for planter uden botanisk navn endnu. Hver identifikation er et AI-kald med omkostninger; budgettet gælder.",
+          "research_schedule": "Assistenten slår pleje, skadedyr, toksicitet og mere op for én plante uden viden ad gangen – på nettet med Claude, Gemini eller OpenRouter, ellers fra Wikipedia – og gemmer det. Hver research koster penge; budgettet gælder. Planter med viden forskes ikke igen.",
+          "weather_alerts": "En notifikation om, hvad man skal gøre ved frost under plantens grænse, varme, storm, kraftig regn eller vejret for plantesygdomme og snegle. Ingen AI, ingen omkostninger.",
+          "photo_compare": "Efter billedupload sammenligner AI'en det med et tidligere billede af planten (vækst, misfarvning, skadedyr) og opretter et problem, hvis noget er galt. Hver sammenligning er et AI-kald med omkostninger; budgettet gælder.",
+          "camera_check": "Planter med kamera får et billede hver dag midt på dagen (gratis, ingen AI). Med dette valg sammenligner AI'en det nyeste kamerabillede med et tidligere hver mandag og opretter et problem, hvis noget er galt. Hvert kig er et AI-kald med omkostninger; budgettet gælder.",
+          "ai_image": "Opretter billeder af drømmehaven. Kun OpenAI, Google Gemini og OpenRouter kan; uden valg bruges den første. Et billede koster få cent – panelet viser estimatet før hvert billede.",
+          "ai_image_model": "Lad stå tomt for standarden (gpt-image-2, gemini-nano-banana-2.1 eller openai/gpt-image-2 på OpenRouter). En model uden pris på Tech-siden viser en ukendt omkostning."
+        }
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "water_total": {
+        "name": "Modtaget vand"
+      },
+      "water_today": {
+        "name": "Vand i dag"
+      },
+      "last_watering": {
+        "name": "Sidste vanding"
+      },
+      "runtime_today": {
+        "name": "Kørselstid i dag"
+      },
+      "zone_water_today": {
+        "name": "Vand i dag"
+      },
+      "deficit": {
+        "name": "Jordvandmangel"
+      },
+      "recommended_runtime": {
+        "name": "Anbefalet kørselstid"
+      },
+      "et0_today": {
+        "name": "Fordampning ET₀ i dag"
+      },
+      "rain_today": {
+        "name": "Regn i dag"
+      },
+      "rain_forecast": {
+        "name": "Regn i morgen"
+      },
+      "ai_cost_month": {
+        "name": "AI omkostninger i denne måned"
+      },
+      "ai_tokens_month": {
+        "name": "AI tokens i denne måned"
+      },
+      "ai_requests_today": {
+        "name": "AI anmodninger i dag"
+      },
+      "open_tasks": {
+        "name": "Åbne opgaver"
+      },
+      "health": {
+        "name": "Sundhed",
+        "state": {
+          "healthy": "Sund",
+          "watch": "Overvåg",
+          "problem": "Problem",
+          "dead": "Død",
+          "removed": "Fjernet"
+        }
+      }
+    },
+    "binary_sensor": {
+      "needs_water": {
+        "name": "Har brug for vand"
+      },
+      "irrigation_recommended": {
+        "name": "Vanding anbefales"
+      },
+      "problem": {
+        "name": "Problem"
+      }
+    },
+    "todo": {
+      "tasks": {
+        "name": "Haveopgaver"
+      }
+    }
+  },
+  "issues": {
+    "long_run": {
+      "title": "Vandingszone {zone} har kørt i {hours} timer",
+      "description": "{entity} har været tændt i {hours} timer. Tjek om ventilen sidder fast. Autogarden skifter aldrig noget selv. Denne meddelelse forsvinder, når zonen er slukket igen."
+    },
+    "budget_warning": {
+      "title": "80 % af månedens AI-budget brugt",
+      "description": "Autogarden har brugt {spent} af {budget} {currency} på AI i denne måned."
+    },
+    "budget_exceeded": {
+      "title": "Månedligt AI-budget brugt op",
+      "description": "Autogarden har brugt {spent} af {budget} {currency} på AI i denne måned. Med stop-muligheden aktiveret foretages der ingen yderligere AI-kald før næste måned."
+    },
+    "ai_auth": {
+      "title": "AI-udbyder {provider}: nøgle afvist",
+      "description": "Udbyderen accepterede ikke nøglen. Åbn Autogarden under Indstillinger → Enheder & tjenester, vælg udbyderen og \"Ny nøgle eller model\". Meddelelsen forsvinder efter det næste succesfulde kald eller forbindelsestest."
+    },
+    "missing_entity": {
+      "title": "Vandingszone {zone}: enhed mangler",
+      "description": "Zonen er forbundet til {entities}, som ikke længere eksisterer. Kørsel af denne zone registreres ikke. Åbn haveplanen i redigeringsmode og genforbind zonen (eller fjern den)."
+    }
+  },
+  "exceptions": {
+    "not_loaded": {
+      "message": "Autogarden er ikke opsat."
+    },
+    "not_plant_or_zone": {
+      "message": "{device_id} er hverken en plante eller en vandingszone i Autogarden."
+    },
+    "liters_needed": {
+      "message": "Angiv liter for planterne."
+    },
+    "minutes_needed": {
+      "message": "Angiv minutter for vandingszoner."
+    },
+    "no_photos": {
+      "message": "Denne plante har endnu ingen billeder."
+    },
+    "ai_failed": {
+      "message": "AI-kaldet fejlede: {error}"
+    },
+    "photo_source": {
+      "message": "Angiv enten en filsti eller et kamera, ikke begge."
+    },
+    "path_not_allowed": {
+      "message": "{path} er ikke i en mappe, som Home Assistant kan læse (allowlist_external_dirs)."
+    }
+  },
+  "services": {
+    "log_watering": {
+      "name": "Log vandning",
+      "description": "Registrerer vand, som Autogarden ikke selv har registreret: liter pr. plante (vandkande) eller minutter for en zone (f.eks. med slangen).",
+      "fields": {
+        "device_id": {
+          "name": "Planter eller zoner",
+          "description": "Autogarden-enheder: planter og/eller vandingszoner."
+        },
+        "liters": {
+          "name": "Liter pr. plante",
+          "description": "For hver valgt plante."
+        },
+        "minutes": {
+          "name": "Minutter",
+          "description": "Køretid for hver valgt zone; mængden udledes fra zonens nedbørshastighed."
+        },
+        "note": {
+          "name": "Bemærkning",
+          "description": "Valgfrit."
+        }
+      }
+    },
+    "refresh_weather": {
+      "name": "Opdater vejr",
+      "description": "Henter det aktuelle vejr (ellers timebasis) og genberegner vandbalancen."
+    },
+    "identify_plant": {
+      "name": "Identificer plante",
+      "description": "Identificerer en plante ud fra dens nyeste billeder med den konfigurerede AI (koster tokens). Forslag vises på plantesiden.",
+      "fields": {
+        "device_id": {
+          "name": "Plante",
+          "description": "En plante i Autogarden."
+        },
+        "photos": {
+          "name": "Billeder",
+          "description": "Hvor mange af de nyeste billeder (1 til 3)."
+        }
+      }
+    },
+    "ask_assistant": {
+      "name": "Spørg haveassistenten",
+      "description": "Stiller et spørgsmål til AI'en om haven eller en specifik plante. Svaret returneres og gemmes i chat-historikken. Koster penge; budgettet gælder.",
+      "fields": {
+        "question": {
+          "name": "Spørgsmål",
+          "description": "Hvad du vil vide."
+        },
+        "device_id": {
+          "name": "Plante",
+          "description": "Spørg om denne plante (ellers om hele haven)."
+        }
+      }
+    },
+    "create_task": {
+      "name": "Opret opgave",
+      "description": "Tilføjer en haveopgave; den vises også i opgavelisten 'Haveopgaver'.",
+      "fields": {
+        "title": {
+          "name": "Titel",
+          "description": "Hvad der skal gøres."
+        },
+        "kind": {
+          "name": "Type",
+          "description": "Type af arbejde."
+        },
+        "device_id": {
+          "name": "Plante",
+          "description": "Planten det gælder for."
+        },
+        "due": {
+          "name": "Frist",
+          "description": "Datoen det skal være færdigt."
+        },
+        "repeat_every": {
+          "name": "Gentag hver",
+          "description": "Gentag efter dette antal dage eller uger (talt fra det sidste udførelsesdato)."
+        },
+        "repeat_unit": {
+          "name": "Enhed",
+          "description": "Dage eller uger."
+        },
+        "notes": {
+          "name": "Noter",
+          "description": "Detaljer."
+        }
+      }
+    },
+    "add_photo": {
+      "name": "Tilføj foto",
+      "description": "Tilføjer et foto til en plante fra en fil eller et kamera-snapshot. Tag det med problem for at åbne et problem.",
+      "fields": {
+        "device_id": {
+          "name": "Plante",
+          "description": "Planten billedet viser."
+        },
+        "file_path": {
+          "name": "Fil",
+          "description": "Sti til en JPEG, PNG, WebP eller HEIC fil i en mappe, som Home Assistant kan læse."
+        },
+        "camera_entity_id": {
+          "name": "Kamera",
+          "description": "Tag et snapshot fra dette kamera i stedet."
+        },
+        "tags": {
+          "name": "Tags",
+          "description": "f.eks. problem, blomst."
+        },
+        "note": {
+          "name": "Notat",
+          "description": "Et kort notat."
+        }
+      }
+    }
+  },
+  "config_subentries": {
+    "weather": {
+      "entry_type": "Vejrkilde",
+      "initiate_flow": {
+        "user": "Tilføj vejrkilde",
+        "reconfigure": "Skift sensorer"
+      },
+      "step": {
+        "user": {
+          "title": "Vejrkilde",
+          "description": "Regn og fordampning styrer din plantes vandbalance. Dine egne sensorer slår vejrservices; services udfylder hullerne og bringer prognosen.",
+          "data": {
+            "source": "Kilde"
+          }
+        },
+        "service": {
+          "title": "{service}",
+          "description": "{service} modtager den afrundede placering af haven ({latitude}, {longitude}, ca. 1 km) hver time, intet andet. Send for at teste forbindelsen."
+        },
+        "sensors": {
+          "title": "Dine egne sensorer",
+          "description": "Tidligere dage kommer fra langsigtede statistikker, så sensorerne skal have en tilstandsklasse. Regn og ET₀ kan være tællere eller daglige værdier. Vælg mindst én.",
+          "data": {
+            "rain_entity": "Regn (mm)",
+            "et0_entity": "Fordampning ET₀ (mm)",
+            "temperature_entity": "Temperatur",
+            "humidity_entity": "Luftfugtighed",
+            "wind_entity": "Vindhastighed (ca. 2 m)",
+            "radiation_entity": "Solstråling (W/m²)",
+            "weather_entity": "Vejr-entitet til prognose"
+          }
+        }
+      },
+      "error": {
+        "cannot_connect": "Tjenesten svarede ikke med vejrdata for dette sted.",
+        "no_sensor": "Vælg mindst én sensor eller en vejr-entitet."
+      },
+      "abort": {
+        "already_configured": "Denne vejrservice er allerede tilføjet.",
+        "nothing_to_configure": "Vejrservices har ingen indstillinger.",
+        "reconfigure_successful": "Sensorer opdateret."
+      }
+    },
+    "ai": {
+      "entry_type": "AI-udbyder",
+      "initiate_flow": {
+        "user": "Tilføj AI-udbyder",
+        "reconfigure": "Ny nøgle eller model"
+      },
+      "step": {
+        "user": {
+          "title": "AI-udbyder",
+          "description": "AI identificerer planter fra billeder og foreslår pleje. Den kaldes kun, når du starter den. Hvad sendes: de billeder, du vælger, plantens detaljer (navn, kategori, dine noter inkluderes ikke) og sæsonen med halvkugle. Aldrig din præcise placering, navne på personer eller Home Assistant entitet-id'er. Hvert kald logges med tokens og omkostninger på teknisk side.",
+          "data": {
+            "kind": "Udbyder"
+          }
+        },
+        "ai_task": {
+          "title": "Home Assistant AI-opgave",
+          "description": "Bruger en AI, der allerede er opsat i Home Assistant (har ingen egen nøgle). Den rapporterer ingen tokens, så omkostninger vises som ukendte.",
+          "data": {
+            "entity_id": "AI-opgave entitet"
+          }
+        },
+        "openai": {
+          "title": "OpenAI-kompatibel service",
+          "description": "OpenAI, OpenRouter (rapporterer omkostningen for hvert kald), Ollama eller LM Studio på dit netværk, eller enhver anden OpenAI-kompatibel server.",
+          "data": {
+            "preset": "Service",
+            "base_url": "Base URL (kun for andre servere)",
+            "api_key": "API-nøgle (ikke nødvendig for lokale servere)"
+          }
+        },
+        "key": {
+          "title": "{provider}",
+          "description": "Nøglen gemmes i Home Assistant og vises aldrig igen. Den tjekkes med et kald, der ikke koster noget.",
+          "data": {
+            "api_key": "API-nøgle"
+          }
+        },
+        "model": {
+          "title": "Model",
+          "description": "Vælg en model, der forstår billeder. Du kan tildele udbydere til funktioner i integrationsindstillingerne.",
+          "data": {
+            "model": "Model"
+          }
+        }
+      },
+      "error": {
+        "invalid_auth": "Nøglen blev afvist.",
+        "cannot_connect": "Tjenesten kunne ikke nås eller svarede med en fejl.",
+        "invalid_url": "Indtast venligst en http:// eller https:// adresse."
+      },
+      "abort": {
+        "reconfigure_successful": "Udbyder opdateret."
+      }
+    }
+  },
+  "selector": {
+    "weather_source": {
+      "options": {
+        "open_meteo": "Open-Meteo (global, ingen nøgle)",
+        "bright_sky": "Bright Sky – Tysk vejrservice DWD (Tyskland, ingen nøgle)",
+        "home_assistant": "Mine egne sensorer i Home Assistant"
+      }
+    },
+    "ai_kind": {
+      "options": {
+        "ha_ai_task": "Home Assistant AI Opgave (bruger en AI-integration, du allerede har)",
+        "openai_compatible": "OpenAI-kompatibel (OpenAI, OpenRouter, Ollama, LM Studio …)",
+        "anthropic": "Anthropic Claude",
+        "gemini": "Google Gemini",
+        "plantnet": "Pl@ntNet (kun artidentifikation, 500 gratis pr. dag)"
+      }
+    },
+    "ai_preset": {
+      "options": {
+        "openai": "OpenAI",
+        "openrouter": "OpenRouter",
+        "ollama": "Ollama (lokal)",
+        "lmstudio": "LM Studio (lokal)",
+        "custom": "Anden server"
+      }
+    },
+    "task_kind": {
+      "options": {
+        "water": "Vand",
+        "fertilize": "Gød",
+        "prune": "Beskær",
+        "repot": "Omplant",
+        "pest_check": "Tjek for skadedyr",
+        "harvest": "Høst",
+        "photo": "Tag billede",
+        "other": "Andet"
+      }
+    },
+    "repeat_unit": {
+      "options": {
+        "days": "Dage",
+        "weeks": "Uger"
+      }
+    },
+    "research_schedule": {
+      "options": {
+        "off": "Slå fra (kun når jeg spørger)",
+        "weekly": "Én plante om ugen",
+        "daily": "Én plante om dagen",
+        "three_daily": "Tre planter om dagen",
+        "hourly": "Én plante i timen"
+      }
+    }
+  }
+}

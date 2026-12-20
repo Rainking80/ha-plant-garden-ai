@@ -1,0 +1,454 @@
+{
+  "title": "Autogarden",
+  "config": {
+    "step": {
+      "user": {
+        "title": "Aseta puutarhasi",
+        "description": "Autogarden lisää puutarhasuunnittelijan sivupalkkiin. AI-palveluntarjoajat ja säälähteet voidaan lisätä myöhemmin.",
+        "data": {
+          "garden_name": "Puutarhan nimi"
+        },
+        "data_description": {
+          "garden_name": "Näkyy sivupalkissa ja puutarhalaitteessa."
+        }
+      }
+    },
+    "error": {
+      "name_required": "Anna nimi."
+    },
+    "abort": {
+      "single_instance_allowed": "Autogarden on jo asetettu."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Asetukset",
+        "data": {
+          "max_runtime_hours": "Varoita ajankäytön jälkeen",
+          "ai_identify": "AI kuvien tunnistamiseen",
+          "ai_text": "AI tekstin käsittelyyn (vinkit, chat)",
+          "ai_budget": "Kuukausittainen AI-budjetti (0 = ei)",
+          "ai_budget_stop": "Pysäytä AI-kutsut budjetin loppuessa",
+          "usd_eur": "Kiinteä kurssi USD euroon (0 = näytä dollareina)",
+          "ai_debug": "Tallenna kehotteet ja vastaukset AI-lokiin",
+          "ai_retention_days": "Keep single AI calls for",
+          "weekly_check": "AI tekee viikoittaisen puutarhatarkistuksen",
+          "context_tokens_diagnose": "Kontekstikoko diagnooseille",
+          "context_tokens_tips": "Kontekstikoko vinkeille",
+          "context_tokens_chat": "Kontekstikoko chattiin",
+          "ai_auto_identify": "Tunnista uudet kasvit valokuvan lataamisen jälkeen",
+          "research_schedule": "Tutki kasveja itsenäisesti",
+          "weather_alerts": "Säävaroitukset",
+          "photo_compare": "Vertaile uusia kuvia aiempiin",
+          "camera_check": "Viikoittainen katsaus kamerakuviin",
+          "ai_image": "AI-palveluntarjoaja kuviin (unelmatarha)",
+          "ai_image_model": "Kuva-malli"
+        },
+        "data_description": {
+          "max_runtime_hours": "Jos kastelualue toimii pidempään, ilmoitus näkyy Korjaukset-osiossa (esim. jumissa oleva venttiili).",
+          "ai_budget": "Euroissa, jos hinta on asetettu, muuten Yhdysvaltain dollareissa. Ilmoitus näkyy 80 %:ssa.",
+          "ai_debug": "Vain vianmääritykseen; kehotteisiin voi sisältyä kasvitietoja.",
+          "ai_retention_days": "Vanhemmat pyynnöt säilytetään päivittäisinä yhteissummina.",
+          "weekly_check": "Joka maanantai klo 8:00 AI tarkistaa puutarhan ja antaa vinkkejä. Maksaa; budjetti koskee.",
+          "context_tokens_diagnose": "Arvioitu määrä puutarhatietoja (sää, veden tasapaino, tehtävät, ongelmat), jonka AI voi vastaanottaa. Enemmän kontekstia = enemmän kuluja.",
+          "ai_auto_identify": "Vain kasveille, joilla ei ole vielä tieteellistä nimeä. Jokainen tunnistus on AI-kutsu, joka maksaa; budjetti koskee.",
+          "research_schedule": "Avustaja etsii hoitoa, tuholaisia, myrkyllisyyttä ja muuta yhden kasvin osalta, jos tietoa ei ole, verkosta Clauden, Geminin tai OpenRouterin kautta, muuten Wikipediasta, ja tallentaa sen. Jokainen tutkimus maksaa; budjetti koskee. Kasveille, joilla on tieto, ei tutkita uudelleen.",
+          "weather_alerts": "Ilmoitus siitä, mitä tehdä, kun pakkas on kasvin rajan alapuolella, kuumuus, myrsky, voimakas sade tai sääennuste kasvitaudeille ja louhkuille on tulossa. Ei AI:ta, ei kuluja.",
+          "photo_compare": "Kuvan lataamisen jälkeen AI vertaa sen aiempaan kuvaan kasvista (kasvu, värimuutokset, tuholaiset) ja avaa ongelman, jos jotain on vialla. Jokainen vertailu on AI-kutsu, joka maksaa; budjetti koskee.",
+          "camera_check": "Kameralla varustetut kasvit saavat kuvan joka päivä lounasaikaan (ilmainen, ei AI:ta). Tällä vaihtoehdolla AI vertaa uusinta kamerakuvaa aiempaan joka maanantai ja avaa ongelman, jos jotain on vialla. Jokainen katsaus on AI-kutsu, joka maksaa; budjetti koskee.",
+          "ai_image": "Luo unelmatarhasi kuvat. Vain OpenAI, Google Gemini ja OpenRouter voivat; valinnan puuttuessa käytetään ensimmäistä. Kuva maksaa muutamia senttejä – paneeli näyttää arvion ennen jokaista.",
+          "ai_image_model": "Jätä tyhjä oletusarvoon (gpt-image-2, gemini-nano-banana-2.1 tai openai/gpt-image-2 OpenRouterissa). Malli, jolla ei ole hintaa Tech-sivulla, näyttää tuntemattoman hinnan."
+        }
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "water_total": {
+        "name": "Saatu vettä"
+      },
+      "water_today": {
+        "name": "Vettä tänään"
+      },
+      "last_watering": {
+        "name": "Viimeisin kastelu"
+      },
+      "runtime_today": {
+        "name": "Toiminta-aika tänään"
+      },
+      "zone_water_today": {
+        "name": "Vettä tänään"
+      },
+      "deficit": {
+        "name": "Maaperän veden puutos"
+      },
+      "recommended_runtime": {
+        "name": "Suositeltu toiminta-aika"
+      },
+      "et0_today": {
+        "name": "Evaporaatio ET₀ tänään"
+      },
+      "rain_today": {
+        "name": "Sataa tänään"
+      },
+      "rain_forecast": {
+        "name": "Sataa huomenna"
+      },
+      "ai_cost_month": {
+        "name": "AI-kustannukset tällä kuussa"
+      },
+      "ai_tokens_month": {
+        "name": "AI-tokenit tällä kuussa"
+      },
+      "ai_requests_today": {
+        "name": "AI-pyynnöt tänään"
+      },
+      "open_tasks": {
+        "name": "Avoin tehtävät"
+      },
+      "health": {
+        "name": "Terveys",
+        "state": {
+          "healthy": "Terve",
+          "watch": "Seuraa",
+          "problem": "Ongelma",
+          "dead": "Kuollut",
+          "removed": "Poistettu"
+        }
+      }
+    },
+    "binary_sensor": {
+      "needs_water": {
+        "name": "Tarvitsee vettä"
+      },
+      "irrigation_recommended": {
+        "name": "Vesitus suositeltu"
+      },
+      "problem": {
+        "name": "Ongelma"
+      }
+    },
+    "todo": {
+      "tasks": {
+        "name": "Puutarhatyöt"
+      }
+    }
+  },
+  "issues": {
+    "long_run": {
+      "title": "Vesitusalue {zone} on ollut käynnissä {hours} h",
+      "description": "{entity} on ollut päällä {hours} tuntia. Tarkista, onko venttiili jumissa. Autogarden ei koskaan kytke mitään itse. Ilmoitus katoaa, kun alue on taas pois päältä."
+    },
+    "budget_warning": {
+      "title": "80 % kuukausibudjetista käytetty",
+      "description": "Autogarden on käyttänyt {spent} / {budget} {currency} AI:hin tänä kuussa."
+    },
+    "budget_exceeded": {
+      "title": "Kuukausibudjetti AI:lle käytetty loppuun",
+      "description": "Autogarden on käyttänyt {spent} / {budget} {currency} AI:hin tänä kuussa. Pysäytysvaihtoehdon ollessa päällä, ei enää tehdä AI-pyyntöjä seuraavaan kuukauteen asti."
+    },
+    "ai_auth": {
+      "title": "AI-palveluntarjoaja {provider}: avain hylätty",
+      "description": "Palveluntarjoaja ei hyväksynyt avainta. Avaa Autogarden Asetukset → Laitteet & palvelut, valitse palveluntarjoaja ja \"Uusi avain tai malli\". Ilmoitus katoaa seuraavan onnistuneen pyynnön tai yhteyden testin jälkeen."
+    },
+    "missing_entity": {
+      "title": "Valunnoson alue {zone}: entiteetti puuttuu",
+      "description": "Alue on linkitetty {entities}:een, jota ei enää ole. Tämän alueen kastelut eivät ole tallennettu. Avaa puutarhasuunnitelma muokkaustilassa ja linkitä alue uudelleen (tai poista se)."
+    }
+  },
+  "exceptions": {
+    "not_loaded": {
+      "message": "Autogarden ei ole asetettu."
+    },
+    "not_plant_or_zone": {
+      "message": "{device_id} ei ole Autogarden kasvi eikä kastelualue."
+    },
+    "liters_needed": {
+      "message": "Anna litrat kasveille."
+    },
+    "minutes_needed": {
+      "message": "Anna minuutit kastelualueille."
+    },
+    "no_photos": {
+      "message": "Tällä kasvilla ei ole vielä kuvia."
+    },
+    "ai_failed": {
+      "message": "Tekoälykutsu epäonnistui: {error}"
+    },
+    "photo_source": {
+      "message": "Anna joko tiedostopolku tai kamera, ei molempia."
+    },
+    "path_not_allowed": {
+      "message": "{path} ei ole kansiossa, jonka Home Assistant voi lukea (allowlist_external_dirs)."
+    }
+  },
+  "services": {
+    "log_watering": {
+      "name": "Tallenna kastelu",
+      "description": "Tallenna vesi, jota Autogarden ei itse nähnyt: litraa per kasvi (kastelukannu) tai minuutteja alueelle (esim. letkulla).",
+      "fields": {
+        "device_id": {
+          "name": "Kasvit tai alueet",
+          "description": "Autogarden-laitteet: kasvit ja/tai kastelualueet."
+        },
+        "liters": {
+          "name": "Litraa per kasvi",
+          "description": "Jokaiselle valitulle kasville."
+        },
+        "minutes": {
+          "name": "Minuutteja",
+          "description": "Käyttöaika jokaiselle valitulle alueelle; määrä riippuu alueen sadekuormitusnopeudesta."
+        },
+        "note": {
+          "name": "Huomautus",
+          "description": "Valinnainen."
+        }
+      }
+    },
+    "refresh_weather": {
+      "name": "Päivitä sää",
+      "description": "Hakee nykyisen sään (muuten tunnin välein) ja laskee veden tasapainon uudelleen."
+    },
+    "identify_plant": {
+      "name": "Tunnista kasvi",
+      "description": "Tunnistaa kasvin uusimmista kuvista määritellyllä tekoälyllä (kuluttaa tokeneita). Ehdotukset näkyvät kasvisivulla.",
+      "fields": {
+        "device_id": {
+          "name": "Kasvi",
+          "description": "Autogarden-kasvi."
+        },
+        "photos": {
+          "name": "Kuvat",
+          "description": "Kuinka monta uusinta kuvaa (1–3)."
+        }
+      }
+    },
+    "ask_assistant": {
+      "name": "Kysy puutarhajärjestelijältä",
+      "description": "Kysyy tekoälyltä puutarhasta tai yhdestä kasvista. Vastaus palautetaan ja säilytetään keskusteluhistoriassa. Maksaa; budjetti koskee.",
+      "fields": {
+        "question": {
+          "name": "Kysymys",
+          "description": "Mitä haluat tietää."
+        },
+        "device_id": {
+          "name": "Kasvi",
+          "description": "Kysy tästä kasvista (muuten koko puutarhasta)."
+        }
+      }
+    },
+    "create_task": {
+      "name": "Luo tehtävä",
+      "description": "Lisää puutarhatyötehtävä; se näkyy myös tehtävälistassa Puutarhatyöt.",
+      "fields": {
+        "title": {
+          "name": "Otsikko",
+          "description": "Mitä pitää tehdä."
+        },
+        "kind": {
+          "name": "Tyyppi",
+          "description": "Työn tyyppi."
+        },
+        "device_id": {
+          "name": "Kasvi",
+          "description": "Tälle kasville."
+        },
+        "due": {
+          "name": "Määräaika",
+          "description": "Päivä, jolloin se on määrä."
+        },
+        "repeat_every": {
+          "name": "Toista joka",
+          "description": "Toista tämän määrän päivän tai viikon kuluttua (laskettu suorituksen jälkeen)."
+        },
+        "repeat_unit": {
+          "name": "Yksikkö",
+          "description": "Päivät tai viikot."
+        },
+        "notes": {
+          "name": "Muistiinpanot",
+          "description": "Tiedot."
+        }
+      }
+    },
+    "add_photo": {
+      "name": "Lisää kuva",
+      "description": "Lisää kuva kasviin tiedostosta tai kameran otoksesta. Merkitse ongelmalla ongelman avaamiseksi.",
+      "fields": {
+        "device_id": {
+          "name": "Kasvi",
+          "description": "Kasvi, jota kuva esittää."
+        },
+        "file_path": {
+          "name": "Tiedosto",
+          "description": "JPEG-, PNG-, WebP- tai HEIC-tiedoston polku kansiossa, jonka Home Assistant voi lukea."
+        },
+        "camera_entity_id": {
+          "name": "Kamera",
+          "description": "Ota otos tällä kameralla sen sijaan."
+        },
+        "tags": {
+          "name": "Tunnisteet",
+          "description": "esim. ongelma, kukka."
+        },
+        "note": {
+          "name": "Huomautus",
+          "description": "Lyhyt huomautus."
+        }
+      }
+    }
+  },
+  "config_subentries": {
+    "weather": {
+      "entry_type": "Säälä lähde",
+      "initiate_flow": {
+        "user": "Lisää säälähde",
+        "reconfigure": "Muuta antureita"
+      },
+      "step": {
+        "user": {
+          "title": "Säälähde",
+          "description": "Sade ja haihtuminen ohjaavat kasviesi veden tasapainoa. Omat anturit voittavat sääpalvelut; palvelut täyttävät aukot ja tuovat ennusteen.",
+          "data": {
+            "source": "Lähde"
+          }
+        },
+        "service": {
+          "title": "{service}",
+          "description": "{service} saa pyöristetun puutarhan sijainnin ({latitude}, {longitude}, noin 1 km) joka tunti, ei muuta. Lähetä testataksesi yhteyttä."
+        },
+        "sensors": {
+          "title": "Omat anturit",
+          "description": "Menneet päivät tulevat pitkäaikaisista tilastoista, joten antureilla tarvitaan tila-luokka. Sade ja ET₀ voivat olla laskureita tai päivittäisiä arvoja. Valitse vähintään yksi.",
+          "data": {
+            "rain_entity": "Sade (mm)",
+            "et0_entity": "Evap. ET₀ (mm)",
+            "temperature_entity": "Lämpötila",
+            "humidity_entity": "Kosteus",
+            "wind_entity": "Tuulennopeus (noin 2 m:ssä)",
+            "radiation_entity": "Aurinkosäteily (W/m²)",
+            "weather_entity": "Sääennusteeseen liittyvä sääentiteetti"
+          }
+        }
+      },
+      "error": {
+        "cannot_connect": "Palvelin ei vastannut säädatalla tälle paikalle.",
+        "no_sensor": "Valitse vähintään yksi anturi tai sääentiteetti."
+      },
+      "abort": {
+        "already_configured": "Tämä sääpalvelu on jo lisätty.",
+        "nothing_to_configure": "Sääpalveluilla ei ole asetuksia.",
+        "reconfigure_successful": "Anturit päivitetty."
+      }
+    },
+    "ai": {
+      "entry_type": "AI-palveluntarjoaja",
+      "initiate_flow": {
+        "user": "Lisää AI-palveluntarjoaja",
+        "reconfigure": "Uusi avain tai malli"
+      },
+      "step": {
+        "user": {
+          "title": "AI-palveluntarjoaja",
+          "description": "AI tunnistaa kasveja kuvista ja ehdottaa hoitoa. Se käynnistetään vain, kun aloitat sen. Lähetetään: valitsemasi kuvat, kasvin tiedot (nimi, kategoria, huomautuksesi eivät sisälly) ja vuodenaika pallonpuoliskon mukaan. Älä koskaan lähetä tarkkaa sijaintiasi, ihmisten nimiä tai Home Assistant -entiteettitunnisteita. Jokainen kutsu kirjataan lokiin tokenien ja kustannusten kera teknisellä sivulla.",
+          "data": {
+            "kind": "Palveluntarjoaja"
+          }
+        },
+        "ai_task": {
+          "title": "Home Assistantin AI-tehtävä",
+          "description": "Käyttää Home Assistantissa jo asetettua tekoälyä (ei omaa avainta). Se ei raportoi tokeneita, joten kustannukset näkyvät tuntemattomina.",
+          "data": {
+            "entity_id": "AI-tehtävän entiteetti"
+          }
+        },
+        "openai": {
+          "title": "OpenAI-yhteensopiva palvelu",
+          "description": "OpenAI, OpenRouter (raportoi jokaisen kutsun kustannukset), Ollama tai LM Studio verkostossasi, tai mikä tahansa muu OpenAI-yhteensopiva palvelin.",
+          "data": {
+            "preset": "Palvelu",
+            "base_url": "Perus-URL (vain muille palvelimille)",
+            "api_key": "API-avain (ei tarvita paikallisilla palvelimilla)"
+          }
+        },
+        "key": {
+          "title": "{provider}",
+          "description": "Avain tallennetaan Home Assistantiin eikä näytetä enää. Se tarkistetaan ilman kustannuksia.",
+          "data": {
+            "api_key": "API-avain"
+          }
+        },
+        "model": {
+          "title": "Malli",
+          "description": "Valitse malli, joka ymmärtää kuvia. Voit määrittää palveluntarjoajat ominaisuuksiin integraation asetuksissa.",
+          "data": {
+            "model": "Malli"
+          }
+        }
+      },
+      "error": {
+        "invalid_auth": "Avain hylättiin.",
+        "cannot_connect": "Palveluun ei saavutettu tai saatiin virhe.",
+        "invalid_url": "Syötä http:// tai https:// -osoite."
+      },
+      "abort": {
+        "reconfigure_successful": "Palveluntarjoaja päivitetty."
+      }
+    }
+  },
+  "selector": {
+    "weather_source": {
+      "options": {
+        "open_meteo": "Open-Meteo (maailmanlaajuinen, ei avainta)",
+        "bright_sky": "Bright Sky – Saksan sääpalvelu DWD (Saksa, ei avainta)",
+        "home_assistant": "Omat anturit Home Assistantissa"
+      }
+    },
+    "ai_kind": {
+      "options": {
+        "ha_ai_task": "Home Assistantin tekoälytehtävä (käyttää jo olemassa olevaa AI-integraatiota)",
+        "openai_compatible": "OpenAI-yhteensopiva (OpenAI, OpenRouter, Ollama, LM Studio …)",
+        "anthropic": "Anthropic Claude",
+        "gemini": "Google Gemini",
+        "plantnet": "Pl@ntNet (lajin tunnistus vain, 500 ilmaista päivässä)"
+      }
+    },
+    "ai_preset": {
+      "options": {
+        "openai": "OpenAI",
+        "openrouter": "OpenRouter",
+        "ollama": "Ollama (paikallinen)",
+        "lmstudio": "LM Studio (paikallinen)",
+        "custom": "Muu palvelin"
+      }
+    },
+    "task_kind": {
+      "options": {
+        "water": "Vesitys",
+        "fertilize": "Lannoitus",
+        "prune": "Leikkaus",
+        "repot": "Istutus uuteen ruukkuun",
+        "pest_check": "Tuholaiskontrolli",
+        "harvest": "Sadonkorjuu",
+        "photo": "Ota kuva",
+        "other": "Muu"
+      }
+    },
+    "repeat_unit": {
+      "options": {
+        "days": "Päivää",
+        "weeks": "Viikkoa"
+      }
+    },
+    "research_schedule": {
+      "options": {
+        "off": "Pois (vain kun kysyn)",
+        "weekly": "Yksi kasvi viikossa",
+        "daily": "Yksi kasvi päivässä",
+        "three_daily": "Kolme kasvia päivässä",
+        "hourly": "Yksi kasvi tunnissa"
+      }
+    }
+  }
+}

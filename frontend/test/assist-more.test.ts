@@ -203,6 +203,7 @@ describe("photo comparison", () => {
     expect(backend.callWS).toHaveBeenCalledWith({
       type: "plant_garden/assistant/compare",
       photo_id: "PH2",
+      language: "de",
     });
   });
 

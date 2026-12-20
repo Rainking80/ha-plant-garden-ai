@@ -1,0 +1,454 @@
+{
+  "title": "Autogarden",
+  "config": {
+    "step": {
+      "user": {
+        "title": "Postavite svoj vrt",
+        "description": "Autogarden dodaje planirač vrta u bočnu traku. AI provajderi i izvori vremenske prognoze mogu se dodati kasnije.",
+        "data": {
+          "garden_name": "Naziv vrta"
+        },
+        "data_description": {
+          "garden_name": "Prikazuje se u bočnoj traci i na uređaju za vrt."
+        }
+      }
+    },
+    "error": {
+      "name_required": "Molimo unesite naziv."
+    },
+    "abort": {
+      "single_instance_allowed": "Autogarden je već postavljen."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Postavke",
+        "data": {
+          "max_runtime_hours": "Upozori nakon vremena rada",
+          "ai_identify": "AI za fotografije (identifikacija)",
+          "ai_text": "AI za tekst (savjeti, chat)",
+          "ai_budget": "Mjesečni AI budžet (0 = nema)",
+          "ai_budget_stop": "Zaustavi AI pozive kada se budžet potroši",
+          "usd_eur": "Fiksni kurs američkog dolara u eura (0 = prikazuj dolare)",
+          "ai_debug": "Spremi upite i odgovore u AI log",
+          "ai_retention_days": "Spremi pojedinačne AI pozive za",
+          "weekly_check": "Tjedni pregled vrta pomoću AI-a",
+          "context_tokens_diagnose": "Veličina konteksta za dijagnoze",
+          "context_tokens_tips": "Veličina konteksta za savjete",
+          "context_tokens_chat": "Veličina konteksta za chat",
+          "ai_auto_identify": "Identificiraj nove biljke nakon učitavanja fotografije",
+          "research_schedule": "Istražuj biljke samostalno",
+          "weather_alerts": "Vremenska upozorenja",
+          "photo_compare": "Usporedi nove fotografije sa ranijim",
+          "camera_check": "Tjednički pregled slika s kamere",
+          "ai_image": "AI pružatelj slika (snovni vrt)",
+          "ai_image_model": "Model slike"
+        },
+        "data_description": {
+          "max_runtime_hours": "Ako se zona za navodnjavanje pokrene duže, pojavit će se obavijest pod Popravci (npr. zaglavljen ventil).",
+          "ai_budget": "U eurima ako je postavljena stopa, inače u američkim dolarima. Obavijest se pojavljuje pri 80 %.",
+          "ai_debug": "Samo za rješavanje problema; upiti mogu sadržavati detalje o biljkama.",
+          "ai_retention_days": "Stariji pozivi se čuvaju kao dnevni zbrojevi.",
+          "weekly_check": "Svakog ponedjeljka u 8:00 AI pregleda vrt i daje savjete. Košta novac; vrijedi budžet.",
+          "context_tokens_diagnose": "Približno koliko tokena podataka o vrtu AI može primiti (vrijeme, bilans vode, zadaci, problemi). Više konteksta znači više troška.",
+          "ai_auto_identify": "Samo za biljke koje još nemaju botaničko ime. Svako prepoznavanje je AI poziv s troškovima; vrijedi budžet.",
+          "research_schedule": "Asistent traži informacije o njezi, štetnicima, toksičnosti i više za jednu biljku bez znanja odjednom - na webu s Claudeom, Geminijem ili OpenRouterom, inače s Wikipedije - i pamti to. Svako istraživanje košta; vrijedi budžet. Biljke koje imaju znanje više se ne istražuju.",
+          "weather_alerts": "Obavijest što učiniti kada je mraz ispod granice biljke, vrućina, oluja, obilna kiša ili kada su predviđeni uvjeti za bolesti biljaka i sluzve. Bez AI-a, bez troškova.",
+          "photo_compare": "Nakon učitavanja fotografije, AI je uspoređuje s ranijom fotografijom biljke (rast, promjena boje, štetnici) i otvara problem ako je nešto pogrešno. Svako usporedba je AI poziv s troškovima; vrijedi budžet.",
+          "camera_check": "Biljke s kamerom dobivaju sliku svaki dan u podne (besplatno, bez AI-a). S ovom opcijom, AI uspoređuje najnoviju sliku s kamere s ranijom svakog ponedjeljka i otvara problem ako je nešto pogrešno. Svaki pregled je AI poziv s troškovima; vrijedi budžet.",
+          "ai_image": "Kreira slike snovnog vrta. Samo OpenAI, Google Gemini i OpenRouter mogu; bez izbora koristi se prvi. Slika košta nekoliko centa - panel prikazuje procjenu prije svake.",
+          "ai_image_model": "Ostavite prazno za podrazumijevani (gpt-image-2, gemini-nano-banana-2.1 ili openai/gpt-image-2 na OpenRouteru). Model bez cijene na Tehničkoj stranici prikazuje nepoznat trošak."
+        }
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "water_total": {
+        "name": "Ukupna voda primljena"
+      },
+      "water_today": {
+        "name": "Voda danas"
+      },
+      "last_watering": {
+        "name": "Posljednje navodnjavanje"
+      },
+      "runtime_today": {
+        "name": "Vrijeme rada danas"
+      },
+      "zone_water_today": {
+        "name": "Voda danas"
+      },
+      "deficit": {
+        "name": "Deficit vode u tlu"
+      },
+      "recommended_runtime": {
+        "name": "Preporučeno vrijeme rada"
+      },
+      "et0_today": {
+        "name": "Evaporacija ET₀ danas"
+      },
+      "rain_today": {
+        "name": "Padavina danas"
+      },
+      "rain_forecast": {
+        "name": "Padavina sutra"
+      },
+      "ai_cost_month": {
+        "name": "Troškovi AI ovog mjeseca"
+      },
+      "ai_tokens_month": {
+        "name": "AI tokeni ovog mjeseca"
+      },
+      "ai_requests_today": {
+        "name": "AI zahtjevi danas"
+      },
+      "open_tasks": {
+        "name": "Otvoreni zadaci"
+      },
+      "health": {
+        "name": "Zdravlje",
+        "state": {
+          "healthy": "Zdravo",
+          "watch": "Pratiti",
+          "problem": "Problem",
+          "dead": "Umrlo",
+          "removed": "Uklonjeno"
+        }
+      }
+    },
+    "binary_sensor": {
+      "needs_water": {
+        "name": "Potreban je zalijevanje"
+      },
+      "irrigation_recommended": {
+        "name": "Preporučeno zalijevanje"
+      },
+      "problem": {
+        "name": "Problem"
+      }
+    },
+    "todo": {
+      "tasks": {
+        "name": "Zadaci u vrtu"
+      }
+    }
+  },
+  "issues": {
+    "long_run": {
+      "title": "Zona zalijevanja {zone} radi {hours} h",
+      "description": "{entity} radi {hours} sati. Provjerite je li ventil zaglavljen. Autogarden nikada sam ne prebacuje ništa. Ovisno obavještenje nestaje kada zona ponovno prestane raditi."
+    },
+    "budget_warning": {
+      "title": "80 % AI budžeta za mjesec potrošeno",
+      "description": "Autogarden je potrošio {spent} od {budget} {currency} na AI ovog mjeseca."
+    },
+    "budget_exceeded": {
+      "title": "Mjesni AI budžet potrošen",
+      "description": "Autogarden je potrošio {spent} od {budget} {currency} na AI ovog mjeseca. S opcijom za zaustavljanje uključenom, neće se više slati AI pozivi do sljedećeg mjeseca."
+    },
+    "ai_auth": {
+      "title": "AI pružatelj {provider}: ključ odbijen",
+      "description": "Pružatelj nije prihvatio ključ. Otvorite Autogarden pod Podešavanja → Uređaji i usluge, odaberite pružatelja i 'Novi ključ ili model'. Obavještenje nestaje nakon sljedećeg uspješnog poziva ili testiranja veze."
+    },
+    "missing_entity": {
+      "title": "Zona za navodnjavanje {zone}: entitet nedostaje",
+      "description": "Zona je povezana s {entities}, što više ne postoji. Pokreti ove zone nisu zabilježeni. Otvorite plan vrta u izbornom načinu i ponovno povežite zonu (ili je uklonite)."
+    }
+  },
+  "exceptions": {
+    "not_loaded": {
+      "message": "Autogarden nije postavljen."
+    },
+    "not_plant_or_zone": {
+      "message": "{device_id} nije ni biljka ni zona za navodnjavanje u Autogardenu."
+    },
+    "liters_needed": {
+      "message": "Molimo unesite litre za biljke."
+    },
+    "minutes_needed": {
+      "message": "Molimo unesite minute za zone za navodnjavanje."
+    },
+    "no_photos": {
+      "message": "Ova biljka još nema fotografija."
+    },
+    "ai_failed": {
+      "message": "Poziv AI-a nije uspio: {error}"
+    },
+    "photo_source": {
+      "message": "Unesite ili putanju datoteke ili kameru, ne oba."
+    },
+    "path_not_allowed": {
+      "message": "{path} nije u mapi koju Home Assistant može čitati (allowlist_external_dirs)."
+    }
+  },
+  "services": {
+    "log_watering": {
+      "name": "Zabilježi navodnjavanje",
+      "description": "Zabilježava vodu koju Autogarden nije sam vidio: litre po biljci (vrlić) ili minute za zonu (npr. s crijevom).",
+      "fields": {
+        "device_id": {
+          "name": "Biljke ili zone",
+          "description": "Uređaji Autogardena: biljke i/ili zone za navodnjavanje."
+        },
+        "liters": {
+          "name": "Litara po biljci",
+          "description": "Za svaku odabranu biljku."
+        },
+        "minutes": {
+          "name": "Minute",
+          "description": "Vrijeme rada za svaku odabranu zonu; količina proizlazi iz brzine padavina zone."
+        },
+        "note": {
+          "name": "Napomena",
+          "description": "Opcionalno."
+        }
+      }
+    },
+    "refresh_weather": {
+      "name": "Osvježi vremensku prognozu",
+      "description": "Preuzima trenutno (ili satno) vrijeme i ponovno izračunava bilans vode."
+    },
+    "identify_plant": {
+      "name": "Identificiraj biljku",
+      "description": "Identificira biljku na temelju najnovijih fotografija s konfiguriranim AI-om (troši tokene). Prijedlozi se prikazuju na stranici biljke.",
+      "fields": {
+        "device_id": {
+          "name": "Biljka",
+          "description": "Biljka iz Autogardena."
+        },
+        "photos": {
+          "name": "Fotografije",
+          "description": "Koliko najnovijih fotografija (1 do 3)."
+        }
+      }
+    },
+    "ask_assistant": {
+      "name": "Pitaj vrtnog asistenta",
+      "description": "Pita AI o vrtu ili o jednoj biljci. Odgovor se vraća i čuva u povijesti chata. Košta novac; vrijedi budžet.",
+      "fields": {
+        "question": {
+          "name": "Pitanje",
+          "description": "Što želite znati."
+        },
+        "device_id": {
+          "name": "Biljka",
+          "description": "Pitaj o ovoj biljci (ili o cijelom vrtu)."
+        }
+      }
+    },
+    "create_task": {
+      "name": "Kreiraj zadatak",
+      "description": "Dodaje vrtni zadatak; pojavljuje se i u listi zadataka Vrtni zadaci.",
+      "fields": {
+        "title": {
+          "name": "Naslov",
+          "description": "Što treba napraviti."
+        },
+        "kind": {
+          "name": "Vrsta",
+          "description": "Vrsta posla."
+        },
+        "device_id": {
+          "name": "Biljka",
+          "description": "Biljka za koju je zadatak."
+        },
+        "due": {
+          "name": "Rok",
+          "description": "Dan do kojeg je zadatak."
+        },
+        "repeat_every": {
+          "name": "Ponoviti svakih",
+          "description": "Ponoviti nakon ovog broja dana ili tjedana (broji se od dana kada je obavljeno)."
+        },
+        "repeat_unit": {
+          "name": "Jedinica",
+          "description": "Dani ili tjedni."
+        },
+        "notes": {
+          "name": "Napomene",
+          "description": "Detalji."
+        }
+      }
+    },
+    "add_photo": {
+      "name": "Dodaj fotografiju",
+      "description": "Dodaje fotografiju biljci iz datoteke ili snimka kamere. Obeležite problemom da se otvori problem.",
+      "fields": {
+        "device_id": {
+          "name": "Biljka",
+          "description": "Biljka na fotografiji."
+        },
+        "file_path": {
+          "name": "Datoteka",
+          "description": "Putanja JPEG, PNG, WebP ili HEIC datoteke u mapi koju Home Assistant može pročitati."
+        },
+        "camera_entity_id": {
+          "name": "Kamera",
+          "description": "Umjesto toga snimi snimak s ove kamere."
+        },
+        "tags": {
+          "name": "Oznake",
+          "description": "npr. problem, cvijet."
+        },
+        "note": {
+          "name": "Napomena",
+          "description": "Kratka napomena."
+        }
+      }
+    }
+  },
+  "config_subentries": {
+    "weather": {
+      "entry_type": "Izvor vremenske prognoze",
+      "initiate_flow": {
+        "user": "Dodaj izvor vremenske prognoze",
+        "reconfigure": "Promijeni senzore"
+      },
+      "step": {
+        "user": {
+          "title": "Izvor vremenske prognoze",
+          "description": "Pad i isparavanje utječu na bilans vode vaših biljaka. Vaši senzori su važniji od vremenskih usluga; usluge dopunjuju praznine i donose prognozu.",
+          "data": {
+            "source": "Izvor"
+          }
+        },
+        "service": {
+          "title": "{service}",
+          "description": "{service} prima zaokruženu lokaciju vrta ({latitude}, {longitude}, otprilike 1 km) svakog sata, ništa više. Pošalji za testiranje veze."
+        },
+        "sensors": {
+          "title": "Vaši senzori",
+          "description": "Prošli dani dolaze iz dugoročnih statistika, pa senzori trebaju klasu stanja. Pad i ET₀ mogu biti brojači ili dnevne vrijednosti. Odaberi barem jedan.",
+          "data": {
+            "rain_entity": "Padavina (mm)",
+            "et0_entity": "Evaporacija ET₀ (mm)",
+            "temperature_entity": "Temperatura",
+            "humidity_entity": "Vlažnost",
+            "wind_entity": "Brzina vjetra (približno 2 m)",
+            "radiation_entity": "Solarna zraka (W/m²)",
+            "weather_entity": "Entitet za vremensku prognozu"
+          }
+        }
+      },
+      "error": {
+        "cannot_connect": "Usluga nije odgovorila s vremenskim podacima za ovo mjesto.",
+        "no_sensor": "Molimo odaberite barem jedan senzor ili vremenski entitet."
+      },
+      "abort": {
+        "already_configured": "Ova vremenska usluga je već dodana.",
+        "nothing_to_configure": "Vremenske usluge nemaju postavke.",
+        "reconfigure_successful": "Senzori ažurirani."
+      }
+    },
+    "ai": {
+      "entry_type": "AI pružatelj",
+      "initiate_flow": {
+        "user": "Dodaj AI pružatelja",
+        "reconfigure": "Novi ključ ili model"
+      },
+      "step": {
+        "user": {
+          "title": "AI pružatelj",
+          "description": "AI prepoznaje biljke s fotografija i predlaže njegu. Poziva se samo kada ga pokrenete. Što se šalje: odabrane fotografije, detalji biljke (ime, kategorija, vaši napomene nisu uključene) i godišnje doba s hemisferom. Nikada vaša točna lokacija, imena ljudi ili ID-ovi entiteta Home Assistanța. Svaki poziv se logira s tokenima i troškovima na tehničkoj stranici.",
+          "data": {
+            "kind": "Pružatelj"
+          }
+        },
+        "ai_task": {
+          "title": "AI zadatak Home Assistanța",
+          "description": "Koristi AI već postavljen u Home Assistancu (nema vlastitog ključa). Ne izvještava o tokenima, pa se troškovi prikazuju kao nepoznati.",
+          "data": {
+            "entity_id": "Entitet AI zadatka"
+          }
+        },
+        "openai": {
+          "title": "Usluga kompatibilna s OpenAI-om",
+          "description": "OpenAI, OpenRouter (izvještava o trošku svakog poziva), Ollama ili LM Studio na vašoj mreži, ili bilo koji drugi server kompatibilan s OpenAI-om.",
+          "data": {
+            "preset": "Usluga",
+            "base_url": "Osnovna URL (samo za druge servere)",
+            "api_key": "API ključ (nije potreban za lokalne servere)"
+          }
+        },
+        "key": {
+          "title": "{provider}",
+          "description": "Ključ se pohranjuje u Home Assistantu i više se neće prikazati. Provjerava se pozivom koji ne troši ništa.",
+          "data": {
+            "api_key": "API ključ"
+          }
+        },
+        "model": {
+          "title": "Model",
+          "description": "Odaberite model koji razumije fotografije. Pružatelje možete dodijeliti značajkama u opcijama integracije.",
+          "data": {
+            "model": "Model"
+          }
+        }
+      },
+      "error": {
+        "invalid_auth": "Ključ je odbijen.",
+        "cannot_connect": "Usluga nije dostupna ili je odgovorila s greškom.",
+        "invalid_url": "Molimo unesite adresu http:// ili https://."
+      },
+      "abort": {
+        "reconfigure_successful": "Pružatelj ažuriran."
+      }
+    }
+  },
+  "selector": {
+    "weather_source": {
+      "options": {
+        "open_meteo": "Open-Meteo (svjetski, bez ključa)",
+        "bright_sky": "Bright Sky – Njemačka meteorološka služba DWD (Njemačka, bez ključa)",
+        "home_assistant": "Moji senzori u Home Assistantu"
+      }
+    },
+    "ai_kind": {
+      "options": {
+        "ha_ai_task": "AI zadatak Home Assistanta (koristi AI integraciju koju već imate)",
+        "openai_compatible": "Kompatibilan s OpenAI-om (OpenAI, OpenRouter, Ollama, LM Studio …)",
+        "anthropic": "Anthropic Claude",
+        "gemini": "Google Gemini",
+        "plantnet": "Pl@ntNet (samo identifikacija vrsta, 500 besplatno dnevno)"
+      }
+    },
+    "ai_preset": {
+      "options": {
+        "openai": "OpenAI",
+        "openrouter": "OpenRouter",
+        "ollama": "Ollama (lokalno)",
+        "lmstudio": "LM Studio (lokalno)",
+        "custom": "Drugi server"
+      }
+    },
+    "task_kind": {
+      "options": {
+        "water": "Navoditi",
+        "fertilize": "Gnojiti",
+        "prune": "Rezati",
+        "repot": "Prebaciti u saksiju",
+        "pest_check": "Provjeriti štetočine",
+        "harvest": "Beriti",
+        "photo": "Napraviti fotografiju",
+        "other": "Ostalo"
+      }
+    },
+    "repeat_unit": {
+      "options": {
+        "days": "Dani",
+        "weeks": "Tjedni"
+      }
+    },
+    "research_schedule": {
+      "options": {
+        "off": "Isključeno (samo kad pitam)",
+        "weekly": "Jedna biljka tjedno",
+        "daily": "Jedna biljka dnevno",
+        "three_daily": "Tri biljke dnevno",
+        "hourly": "Jedna biljka na sat"
+      }
+    }
+  }
+}

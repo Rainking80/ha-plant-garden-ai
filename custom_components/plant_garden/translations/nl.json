@@ -1,0 +1,454 @@
+{
+  "title": "Autogarden",
+  "config": {
+    "step": {
+      "user": {
+        "title": "Stel je tuin in",
+        "description": "Autogarden voegt een tuinplanner toe aan de zijbalk. AI-providers en weerbronnen kunnen later worden toegevoegd.",
+        "data": {
+          "garden_name": "Tuinnaam"
+        },
+        "data_description": {
+          "garden_name": "Wordt weergegeven in de zijbalk en op het tuingebied."
+        }
+      }
+    },
+    "error": {
+      "name_required": "Voer alstublieft een naam in."
+    },
+    "abort": {
+      "single_instance_allowed": "Autogarden is al ingesteld."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Instellingen",
+        "data": {
+          "max_runtime_hours": "Waarschuwen na looptijd",
+          "ai_identify": "AI voor foto's (identificatie)",
+          "ai_text": "AI voor tekst (tips, chat)",
+          "ai_budget": "Maandelijks AI-budget (0 = geen)",
+          "ai_budget_stop": "AI-oproepen stoppen als het budget op is",
+          "usd_eur": "Vaste wisselkoers Amerikaanse dollar naar euro (0 = dollars tonen)",
+          "ai_debug": "Prompts en antwoorden opslaan in het AI-logboek",
+          "ai_retention_days": "Enkele AI-oproepen bewaren voor",
+          "weekly_check": "Wekelijkse tuincheck door de AI",
+          "context_tokens_diagnose": "Contextgrootte voor diagnoses",
+          "context_tokens_tips": "Contextgrootte voor tips",
+          "context_tokens_chat": "Contextgrootte voor de chat",
+          "ai_auto_identify": "Nieuwe planten identificeren na foto-upload",
+          "research_schedule": "Zelf planten onderzoeken",
+          "weather_alerts": "Weerswaarschuwingen",
+          "photo_compare": "Nieuwe foto's vergelijken met eerdere",
+          "camera_check": "Wekelijkse blik op de camerabeelden",
+          "ai_image": "AI-provider voor foto's (droomtuin)",
+          "ai_image_model": "Foto model"
+        },
+        "data_description": {
+          "max_runtime_hours": "Als een irrigatiezone langer loopt, verschijnt een melding onder Reparaties (bijv. een vastgelopen klep).",
+          "ai_budget": "In euro's als er een tarief is ingesteld, anders in US dollars. Een melding verschijnt bij 80 %.",
+          "ai_debug": "Alleen voor probleemoplossing; prompts mogen plantdetails bevatten.",
+          "ai_retention_days": "Oudere oproepen worden bewaard als dagelijkse sommen.",
+          "weekly_check": "Elke maandag om 8:00 kijkt de AI naar de tuin en geeft tips. Dit kost geld; het budget is van toepassing.",
+          "context_tokens_diagnose": "Ongeveer hoeveel tokens tuingegevens de AI kan ontvangen (weer, waterbalans, taken, problemen). Meer context kost meer.",
+          "ai_auto_identify": "Alleen voor planten zonder botanische naam. Elke identificatie is een AI-oproep met kosten; het budget is van toepassing.",
+          "research_schedule": "De assistent zoekt naar verzorging, plagen, toxiciteit en meer voor één plant zonder kennis tegelijk - via het web met Claude, Gemini of OpenRouter, anders via Wikipedia - en slaat dit op. Elk onderzoek kost geld; het budget is van toepassing. Planten met kennis worden niet opnieuw onderzocht.",
+          "weather_alerts": "Een melding met wat te doen bij vorst onder het limiet van een plant, hitte, storm, zware regen, of aankomend weer voor plantziekten en slakken. Geen AI, geen kosten.",
+          "photo_compare": "Na het uploaden van een foto vergelijkt de AI deze met een eerdere foto van de plant (groei, verkleuring, plagen) en opent een probleem als er iets mis is. Elke vergelijking is een AI-oproep met kosten; het budget is van toepassing.",
+          "camera_check": "Planten met een camera krijgen elke dag om de middag een foto (gratis, geen AI). Met deze optie vergelijkt de AI elke maandag de nieuwste camerafoto met een eerdere en opent een probleem als er iets mis is. Elke blik is een AI-oproep met kosten; het budget is van toepassing.",
+          "ai_image": "Maakt de foto's van de droomtuin. Alleen OpenAI, Google Gemini en OpenRouter kunnen dit; zonder keuze wordt de eerste gebruikt. Een foto kost enkele centen - het paneel toont de schatting voor elke foto.",
+          "ai_image_model": "Laat leeg voor de standaard (gpt-image-2, gemini-nano-banana-2.1, of openai/gpt-image-2 op OpenRouter). Een model zonder prijs op de Tech-pagina toont een onbekende kostenpost."
+        }
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "water_total": {
+        "name": "Ontvangen water"
+      },
+      "water_today": {
+        "name": "Water vandaag"
+      },
+      "last_watering": {
+        "name": "Laatste bemesting"
+      },
+      "runtime_today": {
+        "name": "Looptijd vandaag"
+      },
+      "zone_water_today": {
+        "name": "Water vandaag"
+      },
+      "deficit": {
+        "name": "Bodemwatertekort"
+      },
+      "recommended_runtime": {
+        "name": "Aanbevolen looptijd"
+      },
+      "et0_today": {
+        "name": "Evaporatie ET₀ vandaag"
+      },
+      "rain_today": {
+        "name": "Regen vandaag"
+      },
+      "rain_forecast": {
+        "name": "Regen morgen"
+      },
+      "ai_cost_month": {
+        "name": "AI kosten deze maand"
+      },
+      "ai_tokens_month": {
+        "name": "AI tokens deze maand"
+      },
+      "ai_requests_today": {
+        "name": "AI verzoeken vandaag"
+      },
+      "open_tasks": {
+        "name": "Open taken"
+      },
+      "health": {
+        "name": "Gezondheid",
+        "state": {
+          "healthy": "Gezond",
+          "watch": "In de gaten houden",
+          "problem": "Probleem",
+          "dead": "Dood",
+          "removed": "Verwijderd"
+        }
+      }
+    },
+    "binary_sensor": {
+      "needs_water": {
+        "name": "Water nodig"
+      },
+      "irrigation_recommended": {
+        "name": "Irrigatie aanbevolen"
+      },
+      "problem": {
+        "name": "Probleem"
+      }
+    },
+    "todo": {
+      "tasks": {
+        "name": "Tuintaakjes"
+      }
+    }
+  },
+  "issues": {
+    "long_run": {
+      "title": "Irrigatiezone {zone} draait al {hours} u",
+      "description": "{entity} staat al {hours} uur aan. Controleer of de klep vastzit. Autogarden schakelt niets zelf. Deze melding verdwijnt zodra de zone weer uit is."
+    },
+    "budget_warning": {
+      "title": "80 % van het maandelijkse AI-budget verbruikt",
+      "description": "Autogarden heeft deze maand {spent} van {budget} {currency} uitgegeven aan AI."
+    },
+    "budget_exceeded": {
+      "title": "Maandelijks AI-budget op",
+      "description": "Autogarden heeft deze maand {spent} van {budget} {currency} uitgegeven aan AI. Met de stopoptie ingeschakeld worden er geen verdere AI-aanroepen gedaan tot volgende maand."
+    },
+    "ai_auth": {
+      "title": "AI-provider {provider}: sleutel geweigerd",
+      "description": "De provider heeft de sleutel niet geaccepteerd. Open Autogarden onder Instellingen → Apparaten & diensten, kies de provider en 'Nieuwe sleutel of model'. De melding verdwijnt na de volgende succesvolle aanroep of verbindingstest."
+    },
+    "missing_entity": {
+      "title": "Irrigatiezone {zone}: entiteit ontbreekt",
+      "description": "De zone is gekoppeld aan {entities}, wat niet meer bestaat. Waterbeurten van deze zone worden niet geregistreerd. Open het tuinplan in bewerkingsmodus en koppel de zone opnieuw (of verwijder deze)."
+    }
+  },
+  "exceptions": {
+    "not_loaded": {
+      "message": "Autogarden is niet ingesteld."
+    },
+    "not_plant_or_zone": {
+      "message": "{device_id} is geen plant noch een irrigatiezone van Autogarden."
+    },
+    "liters_needed": {
+      "message": "Geef de liters voor de planten op."
+    },
+    "minutes_needed": {
+      "message": "Geef de minuten voor de irrigatiezones op."
+    },
+    "no_photos": {
+      "message": "Deze plant heeft nog geen foto's."
+    },
+    "ai_failed": {
+      "message": "De AI-oproep is mislukt: {error}"
+    },
+    "photo_source": {
+      "message": "Geef ofwel een bestandspad ofwel een camera, niet beide."
+    },
+    "path_not_allowed": {
+      "message": "{path} staat niet in een map die Home Assistant kan lezen (allowlist_external_dirs)."
+    }
+  },
+  "services": {
+    "log_watering": {
+      "name": "Water geven loggen",
+      "description": "Registreert water dat Autogarden niet zelf heeft gezien: liters per plant (waterkan) of minuten voor een zone (bijv. met de tuinslang).",
+      "fields": {
+        "device_id": {
+          "name": "Planten of zones",
+          "description": "Autogarden apparaten: planten en/of irrigatiezones."
+        },
+        "liters": {
+          "name": "Litres per plant",
+          "description": "Voor elke geselecteerde plant."
+        },
+        "minutes": {
+          "name": "Minuten",
+          "description": "Looptijd voor elke geselecteerde zone; de hoeveelheid volgt uit het neerslagpercentage van de zone."
+        },
+        "note": {
+          "name": "Opmerking",
+          "description": "Optioneel."
+        }
+      }
+    },
+    "refresh_weather": {
+      "name": "Weer vernieuwen",
+      "description": "Haalt het huidige weer op (anders uurlijks) en berekent het waterbalans opnieuw."
+    },
+    "identify_plant": {
+      "name": "Plant identificeren",
+      "description": "Identificeert een plant op basis van de nieuwste foto's met de ingestelde AI (kost tokens). Suggesties verschijnen op de plantenpagina.",
+      "fields": {
+        "device_id": {
+          "name": "Plant",
+          "description": "Een plant van Autogarden."
+        },
+        "photos": {
+          "name": "Foto's",
+          "description": "Hoeveel van de nieuwste foto's (1 tot 3)."
+        }
+      }
+    },
+    "ask_assistant": {
+      "name": "Vraag de tuinassistent",
+      "description": "Stelt de AI een vraag over de tuin of één plant. Het antwoord wordt geretourneerd en in de chatgeschiedenis bewaard. Kost geld; het budget is van toepassing.",
+      "fields": {
+        "question": {
+          "name": "Vraag",
+          "description": "Wat je wilt weten."
+        },
+        "device_id": {
+          "name": "Plant",
+          "description": "Vraag over deze plant (anders over de hele tuin)."
+        }
+      }
+    },
+    "create_task": {
+      "name": "Taak aanmaken",
+      "description": "Voegt een tuintaak toe; deze verschijnt ook in de takenlijst Tuintaakjes.",
+      "fields": {
+        "title": {
+          "name": "Titel",
+          "description": "Wat er gedaan moet worden."
+        },
+        "kind": {
+          "name": "Soort",
+          "description": "Soort werk."
+        },
+        "device_id": {
+          "name": "Plant",
+          "description": "De plant waarvoor de taak is."
+        },
+        "due": {
+          "name": "Vervaldatum",
+          "description": "De dag dat het vervalt."
+        },
+        "repeat_every": {
+          "name": "Herhalen na",
+          "description": "Herhalen na dit aantal dagen of weken (geteld vanaf wanneer het is gedaan)."
+        },
+        "repeat_unit": {
+          "name": "Eenheid",
+          "description": "Dagen of weken."
+        },
+        "notes": {
+          "name": "Notities",
+          "description": "Details."
+        }
+      }
+    },
+    "add_photo": {
+      "name": "Foto toevoegen",
+      "description": "Voegt een foto toe aan een plant vanuit een bestand of een camerastamp. Tag het met probleem om een probleem te melden.",
+      "fields": {
+        "device_id": {
+          "name": "Plant",
+          "description": "De plant waarop de foto is."
+        },
+        "file_path": {
+          "name": "Bestand",
+          "description": "Pad naar een JPEG, PNG, WebP of HEIC bestand in een map die Home Assistant kan lezen."
+        },
+        "camera_entity_id": {
+          "name": "Camera",
+          "description": "Maak in plaats daarvan een snapshot met deze camera."
+        },
+        "tags": {
+          "name": "Tags",
+          "description": "bv. probleem, bloem."
+        },
+        "note": {
+          "name": "Notitie",
+          "description": "Een korte notitie."
+        }
+      }
+    }
+  },
+  "config_subentries": {
+    "weather": {
+      "entry_type": "Weerbron",
+      "initiate_flow": {
+        "user": "Weerbron toevoegen",
+        "reconfigure": "Sensoren wijzigen"
+      },
+      "step": {
+        "user": {
+          "title": "Weerbron",
+          "description": "Regen en verdamping bepalen de waterbalans van je planten. Je eigen sensoren zijn beter dan weerdiensten; diensten vullen de gaten op en brengen de voorspelling.",
+          "data": {
+            "source": "Bron"
+          }
+        },
+        "service": {
+          "title": "{service}",
+          "description": "{service} ontvangt elke uur de afgeronde locatie van de tuin ({latitude}, {longitude}, ongeveer 1 km), niets anders. Verzenden om de verbinding te testen."
+        },
+        "sensors": {
+          "title": "Eigen sensoren",
+          "description": "Vorige dagen komen uit de langetermijnstatistieken, dus de sensoren hebben een statusklasse nodig. Regen en ET₀ kunnen tellers of dagwaarden zijn. Kies minstens één.",
+          "data": {
+            "rain_entity": "Regen (mm)",
+            "et0_entity": "Evapotranspiratie ET₀ (mm)",
+            "temperature_entity": "Temperatuur",
+            "humidity_entity": "Luchtvochtigheid",
+            "wind_entity": "Windkracht (op ca. 2 m)",
+            "radiation_entity": "Zonnestraling (W/m²)",
+            "weather_entity": "Weer-entiteit voor de voorspelling"
+          }
+        }
+      },
+      "error": {
+        "cannot_connect": "De dienst heeft geen weergegevens voor deze locatie teruggestuurd.",
+        "no_sensor": "Kies alstublieft minstens één sensor of een weer-entiteit."
+      },
+      "abort": {
+        "already_configured": "Deze weerdienst is al toegevoegd.",
+        "nothing_to_configure": "Weerdiensten hebben geen instellingen.",
+        "reconfigure_successful": "Sensoren bijgewerkt."
+      }
+    },
+    "ai": {
+      "entry_type": "AI-provider",
+      "initiate_flow": {
+        "user": "AI-provider toevoegen",
+        "reconfigure": "Nieuwe sleutel of model"
+      },
+      "step": {
+        "user": {
+          "title": "AI-provider",
+          "description": "De AI identificeert planten uit foto's en geeft verzorgingsadvies. Dit wordt alleen aangeroepen als je het start. Wat wordt verstuurd: de gekozen foto's, de plantdetails (naam, categorie, je notities zijn niet inbegrepen) en het seizoen met het halfrond. Nooit je exacte locatie, namen van personen of Home Assistant entiteit-ids. Elke aanroep wordt gelogd met tokens en kosten op de tech-pagina.",
+          "data": {
+            "kind": "Provider"
+          }
+        },
+        "ai_task": {
+          "title": "Home Assistant AI Taak",
+          "description": "Gebruikt een AI die al in Home Assistant is ingesteld (geen eigen sleutel). Het rapporteert geen tokens, dus kosten worden als onbekend weergegeven.",
+          "data": {
+            "entity_id": "AI Taak entiteit"
+          }
+        },
+        "openai": {
+          "title": "OpenAI-compatibele dienst",
+          "description": "OpenAI, OpenRouter (rapporteert de kosten van elke aanroep), Ollama of LM Studio op je netwerk, of elke andere OpenAI-compatibele server.",
+          "data": {
+            "preset": "Dienst",
+            "base_url": "Basis-URL (alleen voor andere servers)",
+            "api_key": "API-sleutel (niet nodig voor lokale servers)"
+          }
+        },
+        "key": {
+          "title": "{provider}",
+          "description": "De sleutel wordt in Home Assistant opgeslagen en nooit meer getoond. Hij wordt gecontroleerd met een oproep die niets kost.",
+          "data": {
+            "api_key": "API-sleutel"
+          }
+        },
+        "model": {
+          "title": "Model",
+          "description": "Kies een model dat foto's begrijpt. Je kunt providers toewijzen aan functies in de integratie-opties.",
+          "data": {
+            "model": "Model"
+          }
+        }
+      },
+      "error": {
+        "invalid_auth": "De sleutel is afgewezen.",
+        "cannot_connect": "De dienst kon niet bereikt of beantwoord worden met een fout.",
+        "invalid_url": "Voer alstublieft een http:// of https:// adres in."
+      },
+      "abort": {
+        "reconfigure_successful": "Provider bijgewerkt."
+      }
+    }
+  },
+  "selector": {
+    "weather_source": {
+      "options": {
+        "open_meteo": "Open-Meteo (wereldwijd, geen sleutel)",
+        "bright_sky": "Bright Sky – Duits Weerdienst DWD (Duitsland, geen sleutel)",
+        "home_assistant": "Mijn eigen sensoren in Home Assistant"
+      }
+    },
+    "ai_kind": {
+      "options": {
+        "ha_ai_task": "Home Assistant AI Taak (gebruikt een AI-integratie die je al hebt)",
+        "openai_compatible": "OpenAI-compatibel (OpenAI, OpenRouter, Ollama, LM Studio …)",
+        "anthropic": "Anthropic Claude",
+        "gemini": "Google Gemini",
+        "plantnet": "Pl@ntNet (alleen soortidentificatie, 500 gratis per dag)"
+      }
+    },
+    "ai_preset": {
+      "options": {
+        "openai": "OpenAI",
+        "openrouter": "OpenRouter",
+        "ollama": "Ollama (lokaal)",
+        "lmstudio": "LM Studio (lokaal)",
+        "custom": "Andere server"
+      }
+    },
+    "task_kind": {
+      "options": {
+        "water": "Water geven",
+        "fertilize": "Bemesten",
+        "prune": "Snoeien",
+        "repot": "Ompotten",
+        "pest_check": "Plagen controleren",
+        "harvest": "Oogsten",
+        "photo": "Foto maken",
+        "other": "Anders"
+      }
+    },
+    "repeat_unit": {
+      "options": {
+        "days": "Dagen",
+        "weeks": "Weken"
+      }
+    },
+    "research_schedule": {
+      "options": {
+        "off": "Uit (alleen als ik vraag)",
+        "weekly": "Eén plant per week",
+        "daily": "Eén plant per dag",
+        "three_daily": "Drie planten per dag",
+        "hourly": "Eén plant per uur"
+      }
+    }
+  }
+}

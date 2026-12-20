@@ -144,8 +144,7 @@ export function makeIdentification(overrides: Partial<Identification> = {}): Ide
       candidates: [
         {
           scientific_name: "Hydrangea macrophylla",
-          common_name_de: "Bauernhortensie",
-          common_name_en: "Bigleaf hydrangea",
+          common_name: "Bauernhortensie",
           variety: null,
           family: "Hydrangeaceae",
           confidence: 0.9,

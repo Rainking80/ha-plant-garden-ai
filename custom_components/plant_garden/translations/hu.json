@@ -1,0 +1,454 @@
+{
+  "title": "Autogarden",
+  "config": {
+    "step": {
+      "user": {
+        "title": "Kerted kialakítása",
+        "description": "Az Autogarden egy kerttervező eszközt ad hozzá a sávhoz. Az AI szolgáltatókat és időjárási forrásokat később lehet hozzáadni.",
+        "data": {
+          "garden_name": "Kert neve"
+        },
+        "data_description": {
+          "garden_name": "Megjelenik a sávban és a kert eszközén."
+        }
+      }
+    },
+    "error": {
+      "name_required": "Kérem, adjon nevet."
+    },
+    "abort": {
+      "single_instance_allowed": "Az Autogarden már beállítva van."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Beállítások",
+        "data": {
+          "max_runtime_hours": "Figyelmeztetés a futási idő után",
+          "ai_identify": "AI fotókhoz (azonosítás)",
+          "ai_text": "AI szöveghez (tanácsok, chat)",
+          "ai_budget": "Havi AI költségvetés (0 = nincs)",
+          "ai_budget_stop": "A költségvetés elhasználódása után leállítja az AI hívásokat",
+          "usd_eur": "Fix ár USD-ről euróra (0 = USD megjelenítése)",
+          "ai_debug": "Mentse el a kéréseket és válaszokat az AI naplójában",
+          "ai_retention_days": "Tartsa az egyedi AI hívásokat",
+          "weekly_check": "AI heti kertellenőrzése",
+          "context_tokens_diagnose": "Kontextus méret diagnosztikához",
+          "context_tokens_tips": "Kontextus méret tanácsokhoz",
+          "context_tokens_chat": "Kontextus méret chathez",
+          "ai_auto_identify": "Új növények azonosítása fotó feltöltés után",
+          "research_schedule": "Önmagában kutatja a növényeket",
+          "weather_alerts": "Időjárási figyelmeztetések",
+          "photo_compare": "Összehasonlítja az új fotókat korábbiakkal",
+          "camera_check": "Heti heti a kamera képein",
+          "ai_image": "AI képgenerátor (álmodi kert)",
+          "ai_image_model": "Képmodell"
+        },
+        "data_description": {
+          "max_runtime_hours": "Ha egy öntözési zóna tovább fut, hibajelzés jelenik meg a Javítások alatt (pl. elakadt szelepek).",
+          "ai_budget": "Euróban, ha beállított ár van, különben USD-ben. 80%-nál jelzés jön.",
+          "ai_debug": "Csak hibaelhárításra; a kérések tartalmazhatnak növényadatokat.",
+          "ai_retention_days": "Régebbi hívásokat napi összegekre tároljuk.",
+          "weekly_check": "Monday reggel 8:00-kor az AI megnézi a kertet és tanácsokat ad. Pénzt költhet; érvényes a költségvetés.",
+          "context_tokens_diagnose": "Kb. hány növényadat tokenot kaphat az AI (időjárás, vízeletér, feladatok, problémák). Több kontextus több költséget jelent.",
+          "ai_auto_identify": "Csak olyan növényekhez, amelyek még nem rendelkeznek botanikai névvel. Minden azonosítás AI hívás, költséggel; érvényes a költségvetés.",
+          "research_schedule": "Az asszisztens keresi a gondozást, kártevőket, toxicitást stb. egy növényről, ha nincs tudása, weben (Claude, Gemini vagy OpenRouter-en), különben Wikipedia-n - és tárolja. Minden kutatás pénzt költhet; érvényes a költségvetés. Már tudott növényeket nem kutatjuk újra.",
+          "weather_alerts": "Értesítés arról, mit tegyen, ha a fagy alacsonyabb, meleg, vihar, erős eső, vagy növénybetegségek és takácsongyulás előrejelzése van. Nincs AI, nincs költség.",
+          "photo_compare": "A képfeltöltés után az AI összehasonlítja egy korábbi növényképkel (növekedés, elszíneződés, kártevők) és problémát nyit, ha valami nem rendben van. Minden összehasonlítás AI hívás, költséggel; érvényes a költségvetés.",
+          "camera_check": "A kamerás növények naponta délben kapnak képet (ingyenes, nincs AI). Ezzel az opcióval az AI minden hétfőn összehasonlítja a legújabb kameraképét egy korábbi képrel, és problémát nyit, ha valami nem rendben van. Minden áttekintés AI hívás, költséggel; érvényes a költségvetés.",
+          "ai_image": "Létrehoz egy álmodi kert képeit. Csak OpenAI, Google Gemini és OpenRouter tud; nincs választás, az elsőt használjuk. Egy kép néhány centet költhet - a panel megéri a becslést minden kép előtt.",
+          "ai_image_model": "Hagyja üresen a alapértelmezett (gpt-image-2, gemini-nano-banana-2.1 vagy openai/gpt-image-2 OpenRouter-en) számára. Egy ár nélküli modell a Tech oldalon ismeretlen költséget mutat."
+        }
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "water_total": {
+        "name": "Öntözött víz"
+      },
+      "water_today": {
+        "name": "Ma öntözött víz"
+      },
+      "last_watering": {
+        "name": "Utolsó öntözés"
+      },
+      "runtime_today": {
+        "name": "Futtatási idő ma"
+      },
+      "zone_water_today": {
+        "name": "Ma öntözött víz"
+      },
+      "deficit": {
+        "name": "Talajvíz hiány"
+      },
+      "recommended_runtime": {
+        "name": "Ajánlott futási idő"
+      },
+      "et0_today": {
+        "name": "Elpárolgás ET₀ ma"
+      },
+      "rain_today": {
+        "name": "Hozzáállt eső ma"
+      },
+      "rain_forecast": {
+        "name": "Eső várható holnap"
+      },
+      "ai_cost_month": {
+        "name": "AI költségek ebben a hónapban"
+      },
+      "ai_tokens_month": {
+        "name": "AI tokenek ebben a hónapban"
+      },
+      "ai_requests_today": {
+        "name": "AI kérések ma"
+      },
+      "open_tasks": {
+        "name": "Nyitott feladatok"
+      },
+      "health": {
+        "name": "Állapot",
+        "state": {
+          "healthy": "Egészséges",
+          "watch": "Figyelés",
+          "problem": "Probléma",
+          "dead": "Halott",
+          "removed": "Eltört"
+        }
+      }
+    },
+    "binary_sensor": {
+      "needs_water": {
+        "name": "Víz kell"
+      },
+      "irrigation_recommended": {
+        "name": "Öntözés javasolt"
+      },
+      "problem": {
+        "name": "Probléma"
+      }
+    },
+    "todo": {
+      "tasks": {
+        "name": "Kertfeladatok"
+      }
+    }
+  },
+  "issues": {
+    "long_run": {
+      "title": "Az {zone} öntözési zóna {hours} óráig fut",
+      "description": "{entity} {hours} óráig fut. Ellenőrizze, hogy a szelepek elakadtak-e. Az Autogarden soha nem kapcsol semmit magától. Ez a értesítés eltűnik, amikor a zóna újra kikapcsolódik."
+    },
+    "budget_warning": {
+      "title": "80 %-ot fogyasztott a havi AI költségvetés",
+      "description": "Az Autogarden ebben a hónapban {spent} {budget} {currency}-t fordított az AI-ra."
+    },
+    "budget_exceeded": {
+      "title": "Kimerült a havi AI költségvetés",
+      "description": "Az Autogarden ebben a hónapban {spent} {budget} {currency}-t fordított az AI-ra. A leállítás opcióval nem történik több AI hívás a következő hónapig."
+    },
+    "ai_auth": {
+      "title": "AI szolgáltató {provider}: kulcs elutasítva",
+      "description": "A szolgáltató nem fogadta el a kulcsot. Nyissa meg az Autogarden-t Beállítások → Eszközök és szolgáltatások alatt, válassza ki a szolgáltatót és a \"Új kulcs vagy modell\" opciót. Az értesítés eltűnik a következő sikeres hívás vagy kapcsolat teszt után."
+    },
+    "missing_entity": {
+      "title": "Öntözési zóna {zone}: entitás hiányzik",
+      "description": "A zóna {entities}-hez van kötve, ami már nem létezik. E zóna futásai nem rögzítve. Nyissa meg a kerttervét szerkesztő módban, és kötje újra a zónát (vagy törölje)."
+    }
+  },
+  "exceptions": {
+    "not_loaded": {
+      "message": "Autogarden nem van beállítva."
+    },
+    "not_plant_or_zone": {
+      "message": "{device_id} nem növény, sem Autogarden öntözési zónája."
+    },
+    "liters_needed": {
+      "message": "Kérjük, adja meg a növényekhez szükséges liter mennyiséget."
+    },
+    "minutes_needed": {
+      "message": "Kérjük, adja meg az öntözési zónákhoz szükséges perc számát."
+    },
+    "no_photos": {
+      "message": "E növényhez még nincs fotó."
+    },
+    "ai_failed": {
+      "message": "Az AI hívás sikertelen: {error}"
+    },
+    "photo_source": {
+      "message": "Adjon meg fájlútvolatot vagy kamerát, ne mindkettőt."
+    },
+    "path_not_allowed": {
+      "message": "{path} nem található olyan mappában, amit a Home Assistant olvashat (allowlist_external_dirs)."
+    }
+  },
+  "services": {
+    "log_watering": {
+      "name": "Öntözés naplózása",
+      "description": "Rögzíti az Autogarden által nem látott vizet: liter/növény (öntözőkanál) vagy perc/zóna (pl. csapmal).",
+      "fields": {
+        "device_id": {
+          "name": "Növények vagy zónák",
+          "description": "Autogarden eszközök: növények és/vagy öntözési zónák."
+        },
+        "liters": {
+          "name": "Liter/növény",
+          "description": "Minden kiválasztott növényre vonatkozóan."
+        },
+        "minutes": {
+          "name": "Perc",
+          "description": "Minden kiválasztott zóna futási ideje; a mennyiség a zóna csapadékarányából következik."
+        },
+        "note": {
+          "name": "Megjegyzés",
+          "description": "Opcionális."
+        }
+      }
+    },
+    "refresh_weather": {
+      "name": "Időjárás frissítése",
+      "description": "Letölti az aktuális (vagy óránkénti) időjárást, és újra számítja a vízeletenciát."
+    },
+    "identify_plant": {
+      "name": "Növény azonosítása",
+      "description": "Az AI-val (token költséges) az újabb fotóiból azonosítja a növényt. A javaslatok a növényoldalon jelennek meg.",
+      "fields": {
+        "device_id": {
+          "name": "Növény",
+          "description": "Autogarden növénye."
+        },
+        "photos": {
+          "name": "Fotók",
+          "description": "A legfrissebb fotók száma (1-3)."
+        }
+      }
+    },
+    "ask_assistant": {
+      "name": "Kérdezz a kertasszisztensnél",
+      "description": "Kérdez AI-t a kertről vagy egy növényről. A válasz visszaközi, és a csevegési előzményekben marad. Pénzt költhet; érvényes a költségvetés.",
+      "fields": {
+        "question": {
+          "name": "Kérdés",
+          "description": "Amit szeretnél tudni."
+        },
+        "device_id": {
+          "name": "Növény",
+          "description": "Kérdezz erről a növényről (vagy a teljes kertről)."
+        }
+      }
+    },
+    "create_task": {
+      "name": "Feladat létrehozása",
+      "description": "Kerti feladat hozzáadása; megjelenik a 'Kerti feladatok' bevélistában is.",
+      "fields": {
+        "title": {
+          "name": "Cím",
+          "description": "Mit kell elvégezni."
+        },
+        "kind": {
+          "name": "Típus",
+          "description": "Munkatípus."
+        },
+        "device_id": {
+          "name": "Növény",
+          "description": "A növény, amire vonatkozik."
+        },
+        "due": {
+          "name": "Lejárati dátum",
+          "description": "Amikor lejár."
+        },
+        "repeat_every": {
+          "name": "Ismétlés minden",
+          "description": "Ezt a számmal (nap/hét) ismételődnek (az elvégzés dátumától számítva)."
+        },
+        "repeat_unit": {
+          "name": "Egység",
+          "description": "Nap vagy hét."
+        },
+        "notes": {
+          "name": "Megjegyzés",
+          "description": "Részletek."
+        }
+      }
+    },
+    "add_photo": {
+      "name": "Fotó hozzáadása",
+      "description": "Fotót ad hozzá egy növényhez fájlból vagy kamerafelvételden. Tagolás a probléma nyitásához.",
+      "fields": {
+        "device_id": {
+          "name": "Növény",
+          "description": "A fotóban látható növény."
+        },
+        "file_path": {
+          "name": "Fájl",
+          "description": "JPEG, PNG, WebP vagy HEIC fájl elérési út egy olyan mappában, amit a Home Assistant olvashat."
+        },
+        "camera_entity_id": {
+          "name": "Kamera",
+          "description": "Vagy készíts snapshotot ebből a kamerából."
+        },
+        "tags": {
+          "name": "Címkék",
+          "description": "pl. probléma, virág."
+        },
+        "note": {
+          "name": "Megjegyzés",
+          "description": "Rövid megjegyzés."
+        }
+      }
+    }
+  },
+  "config_subentries": {
+    "weather": {
+      "entry_type": "Időjárás forrás",
+      "initiate_flow": {
+        "user": "Időjárás forrás hozzáadása",
+        "reconfigure": "Szenzorok módosítása"
+      },
+      "step": {
+        "user": {
+          "title": "Időjárás forrás",
+          "description": "Az eső és a párolgás határozza meg a növények vízegyensúlyát. A saját szenzorok legyőzik az időjárás szolgáltatásokat; a szolgáltatások kitöltik a hiányokat és beviszik a előrejelzést.",
+          "data": {
+            "source": "Forrás"
+          }
+        },
+        "service": {
+          "title": "{service}",
+          "description": "{service} óránként kapja a kert körüli közelítő helyrajzot ({latitude}, {longitude}, kb. 1 km), nem más információt. Küldj el a kapcsolat teszteléséhez."
+        },
+        "sensors": {
+          "title": "Saját szenzorok",
+          "description": "A korábbi napok a hosszú távú statisztikából származnak, ezért a szenzoroknak állapotosztályra van szükségük. Az eső és az ET₀ számláló vagy napi érték lehet. Válassz legalább egyet.",
+          "data": {
+            "rain_entity": "Eső (mm)",
+            "et0_entity": "Evapotranszspiráció ET₀ (mm)",
+            "temperature_entity": "Hőmérséklet",
+            "humidity_entity": "Páratartalom",
+            "wind_entity": "Szélsebesség (kbár 2 m-en)",
+            "radiation_entity": "Napirradiáció (W/m²)",
+            "weather_entity": "Időjárási entitás a előrejelzéshez"
+          }
+        }
+      },
+      "error": {
+        "cannot_connect": "A szolgáltatás nem válaszolt időjárási adatokkal erre a helyre.",
+        "no_sensor": "Kérjük, válasszon legalább egy szenzort vagy időjárási entitást."
+      },
+      "abort": {
+        "already_configured": "Ez az időjárási szolgáltatás már hozzáadva van.",
+        "nothing_to_configure": "Az időjárási szolgáltatásoknak nincs beállításuk.",
+        "reconfigure_successful": "A szenzorok frissítve."
+      }
+    },
+    "ai": {
+      "entry_type": "AI szolgáltató",
+      "initiate_flow": {
+        "user": "AI szolgáltató hozzáadása",
+        "reconfigure": "Új kulcs vagy modell"
+      },
+      "step": {
+        "user": {
+          "title": "AI szolgáltató",
+          "description": "Az AI képekből azonosítja a növényeket és javaslatot ad a gondozásra. Csak akkor hívja, ha elindítja. Amit küld: a kiválasztott képek, a növény adatai (név, kategória, a jegyzetek nem tartoznak hozzá) és az évszak a félgömbökkel. Soha ne küldje pontos helyét, személynevéket vagy Home Assistant entitás-id-kat. Minden hívás tokenekkel és költségekkel rögzítve a technikai oldalon.",
+          "data": {
+            "kind": "Szolgáltató"
+          }
+        },
+        "ai_task": {
+          "title": "Home Assistant AI feladat",
+          "description": "Használ egy Home Assistant-ban már beállított AI-t (nem saját kulcsal). Nem jelent tokeneket, ezért a költségek ismeretleneknek jelennek meg.",
+          "data": {
+            "entity_id": "AI feladat entitás"
+          }
+        },
+        "openai": {
+          "title": "OpenAI-kompatibilis szolgáltatás",
+          "description": "OpenAI, OpenRouter (jelentse minden hívás költségét), Ollama vagy LM Studio a hálózaton, vagy bármilyen más OpenAI-kompatibilis szerver.",
+          "data": {
+            "preset": "Szolgáltatás",
+            "base_url": "Bázis URL (csak más szerverekhez)",
+            "api_key": "API kulcs (nem szükséges helyi szerverekhez)"
+          }
+        },
+        "key": {
+          "title": "{provider}",
+          "description": "A kulcsot Home Assistantban tároljuk, és soha nem jelenik meg újra. Egy ingyenes hívással ellenőrizni.",
+          "data": {
+            "api_key": "API kulcs"
+          }
+        },
+        "model": {
+          "title": "Modell",
+          "description": "Válasszon olyan modellt, amely képeket is ért. Integrációs opciókban hozzárendelhet szolgáltatókat funkciókhoz.",
+          "data": {
+            "model": "Modell"
+          }
+        }
+      },
+      "error": {
+        "invalid_auth": "A kulcs elutasítva.",
+        "cannot_connect": "A szolgáltatáshoz nem lehet elérni vagy hibaüzenettel válaszol.",
+        "invalid_url": "Kérem, adjon http:// vagy https:// címet."
+      },
+      "abort": {
+        "reconfigure_successful": "A szolgáltató frissítve."
+      }
+    }
+  },
+  "selector": {
+    "weather_source": {
+      "options": {
+        "open_meteo": "Open-Meteo (világos, kulcs nélkül)",
+        "bright_sky": "Bright Sky – DWD német időjárásügy (Németország, kulcs nélkül)",
+        "home_assistant": "Saját szenzorok Home Assistantban"
+      }
+    },
+    "ai_kind": {
+      "options": {
+        "ha_ai_task": "Home Assistant AI feladat (használ egy már meglévő AI integrációt)",
+        "openai_compatible": "OpenAI-kompatibilis (OpenAI, OpenRouter, Ollama, LM Studio …)",
+        "anthropic": "Anthropic Claude",
+        "gemini": "Google Gemini",
+        "plantnet": "Pl@ntNet (csak fajazonosítás, 500 ingyenes/nap)"
+      }
+    },
+    "ai_preset": {
+      "options": {
+        "openai": "OpenAI",
+        "openrouter": "OpenRouter",
+        "ollama": "Ollama (helyi)",
+        "lmstudio": "LM Studio (helyi)",
+        "custom": "Egyéb szerver"
+      }
+    },
+    "task_kind": {
+      "options": {
+        "water": "Öntözés",
+        "fertilize": "Trágyázás",
+        "prune": "Vágás",
+        "repot": "Újraültetés",
+        "pest_check": "Kártevő ellenőrzés",
+        "harvest": "Termesztés",
+        "photo": "Fotó készítése",
+        "other": "Egyéb"
+      }
+    },
+    "repeat_unit": {
+      "options": {
+        "days": "Napok",
+        "weeks": "Hétek"
+      }
+    },
+    "research_schedule": {
+      "options": {
+        "off": "Kikapcsolt (csak ha megkérdezem)",
+        "weekly": "Egy növény heti",
+        "daily": "Egy növény napi",
+        "three_daily": "Három növény napi",
+        "hourly": "Egy növény óránként"
+      }
+    }
+  }
+}

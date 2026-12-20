@@ -87,7 +87,7 @@ async def async_request(
             ) as resp:
                 try:
                     payload = await resp.json(content_type=None)
-                except aiohttp.ContentTypeError, ValueError:
+                except (aiohttp.ContentTypeError, ValueError):
                     payload = None
                 if resp.status < 400:
                     return payload, dict(resp.headers)
@@ -161,7 +161,7 @@ async def async_stream(
                     return
                 try:
                     error_payload = await resp.json(content_type=None)
-                except aiohttp.ContentTypeError, ValueError:
+                except (aiohttp.ContentTypeError, ValueError):
                     error_payload = None
                 text = _message(error_payload, resp.status)
                 if resp.status in (401, 403) or _key_rejected(error_payload):

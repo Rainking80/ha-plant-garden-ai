@@ -1,0 +1,454 @@
+{
+  "title": "Autogarden",
+  "config": {
+    "step": {
+      "user": {
+        "title": "庭のセットアップ",
+        "description": "Autogardenはサイドバーにガーデンプランナーを追加します。AIプロバイダーや天気情報源は後から追加できます。",
+        "data": {
+          "garden_name": "庭の名前"
+        },
+        "data_description": {
+          "garden_name": "サイドバーとガーデンデバイスに表示されます。"
+        }
+      }
+    },
+    "error": {
+      "name_required": "名前を入力してください。"
+    },
+    "abort": {
+      "single_instance_allowed": "Autogardenはすでに設定されています。"
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "設定",
+        "data": {
+          "max_runtime_hours": "実行時間で警告",
+          "ai_identify": "写真によるAI識別",
+          "ai_text": "テキストによるAI（ヒント、チャット）",
+          "ai_budget": "月間AI予算（0=なし）",
+          "ai_budget_stop": "予算を使い切ったらAI呼び出しを停止",
+          "usd_eur": "米ドルからユーロへの固定レート（0=ドル表示）",
+          "ai_debug": "プロンプトと回答をAIログに保存",
+          "ai_retention_days": "単一のAI呼び出しを保持する日数",
+          "weekly_check": "AIによる週次ガーデンチェック",
+          "context_tokens_diagnose": "診断時のコンテキストサイズ",
+          "context_tokens_tips": "ヒント時のコンテキストサイズ",
+          "context_tokens_chat": "チャット時のコンテキストサイズ",
+          "ai_auto_identify": "写真アップロード後の新規植物の自動識別",
+          "research_schedule": "AIによる自主的な植物調査",
+          "weather_alerts": "天気予報・警報",
+          "photo_compare": "新しい写真と以前の写真を比較",
+          "camera_check": "週ごとのカメラ写真の確認",
+          "ai_image": "写真用のAIプロバイダー（夢の庭）",
+          "ai_image_model": "写真モデル"
+        },
+        "data_description": {
+          "max_runtime_hours": "灌水ゾーンが長すぎる場合、修理（例：弁の固着）の下に通知が表示されます。",
+          "ai_budget": "レート設定時はユーロ、それ以外は米ドルで表示されます。80%で通知が表示されます。",
+          "ai_debug": "トラブルシューティング専用です。プロンプトに植物の詳細を含めることができます。",
+          "ai_retention_days": "古い呼び出しは日ごとの合計として保持されます。",
+          "weekly_check": "毎週月曜日の8:00にAIが庭をチェックし、アドバイスを提供します。費用がかかります。予算が適用されます。",
+          "context_tokens_diagnose": "AIが受け取る可能性のある庭データのトークン数（天気、水バランス、タスク、問題など）の概算です。コンテキストが多いほど費用は高くなります。",
+          "ai_auto_identify": "学名がない植物のみ対象です。識別はすべて費用のかかるAI呼び出しです。予算が適用されます。",
+          "research_schedule": "アシスタントが、知識がない植物について、栽培方法、害虫、毒性などをウェブ（Claude、Gemini、OpenRouter）またはWikipediaで調べ、記録します。調査ごとに費用がかかります。予算が適用されます。知識がある植物は再調査されません。",
+          "weather_alerts": "霜が植物の限界以下、高温、嵐、大雨、または植物病やナメクジに関する天候が近づいている場合に、どうすべきか通知します。AIは使用せず、費用もかかりません。",
+          "photo_compare": "写真アップロード後、AIが以前の植物の写真（生育、変色、害虫など）と比較し、異常があれば問題を報告します。比較はすべて費用のかかるAI呼び出しです。予算が適用されます。",
+          "camera_check": "カメラ付きの植物は毎日正午に写真が撮られます（無料、AIなし）。このオプションでは、AIが最新のカメラ写真と以前の写真を毎週月曜日に比較し、異常があれば問題を報告します。確認はすべて費用のかかるAI呼び出しです。予算が適用されます。",
+          "ai_image": "夢の庭の写真を生成します。OpenAI、Google Gemini、OpenRouterのみ対応可能です。選択がない場合は最初のものが使用されます。写真1枚あたり数セントかかります。パネルで事前に概算が表示されます。",
+          "ai_image_model": "デフォルト（gpt-image-2、gemini-nano-banana-2.1、またはOpenRouter上のopenai/gpt-image-2）の場合は空欄のままにしてください。Techページで価格が示されていないモデルは、不明な費用となります。"
+        }
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "water_total": {
+        "name": "給水総量"
+      },
+      "water_today": {
+        "name": "本日の給水量"
+      },
+      "last_watering": {
+        "name": "最終給水日"
+      },
+      "runtime_today": {
+        "name": "本日の稼働時間"
+      },
+      "zone_water_today": {
+        "name": "本日の給水量"
+      },
+      "deficit": {
+        "name": "土壌水不足量"
+      },
+      "recommended_runtime": {
+        "name": "推奨稼働時間"
+      },
+      "et0_today": {
+        "name": "本日の蒸発散量ET₀"
+      },
+      "rain_today": {
+        "name": "本日の降水量"
+      },
+      "rain_forecast": {
+        "name": "明日の降水量"
+      },
+      "ai_cost_month": {
+        "name": "今月のAI費用"
+      },
+      "ai_tokens_month": {
+        "name": "今月のAIトークン数"
+      },
+      "ai_requests_today": {
+        "name": "本日のAIリクエスト数"
+      },
+      "open_tasks": {
+        "name": "未完了のタスク"
+      },
+      "health": {
+        "name": "状態",
+        "state": {
+          "healthy": "良好",
+          "watch": "要確認",
+          "problem": "問題あり",
+          "dead": "停止",
+          "removed": "削除済み"
+        }
+      }
+    },
+    "binary_sensor": {
+      "needs_water": {
+        "name": "水やりが必要"
+      },
+      "irrigation_recommended": {
+        "name": "散水推奨"
+      },
+      "problem": {
+        "name": "問題発生"
+      }
+    },
+    "todo": {
+      "tasks": {
+        "name": "園芸タスク"
+      }
+    }
+  },
+  "issues": {
+    "long_run": {
+      "title": "散水ゾーン {zone} が {hours} h 動作中です",
+      "description": "{entity} が {hours} 時間動作しています。バルブが詰まっていないか確認してください。Autogarden は勝手に何かを切り替えることはありません。ゾーンが停止するとこの通知は消えます。"
+    },
+    "budget_warning": {
+      "title": "月間AI予算の80%を使用しました",
+      "description": "今月、Autogarden はAIに {budget} {currency} のうち {spent} を使用しました。"
+    },
+    "budget_exceeded": {
+      "title": "月間AI予算を使い切りました",
+      "description": "今月、Autogarden はAIに {budget} {currency} のうち {spent} を使用しました。停止オプションがオンの場合、来月までAI呼び出しは行われません。"
+    },
+    "ai_auth": {
+      "title": "AIプロバイダー {provider}: キーが拒否されました",
+      "description": "プロバイダーがキーを受け付けませんでした。設定 → デバイスとサービスから Autogarden を開き、プロバイダーを選択し、「新しいキーまたはモデル」を選んでください。次の成功した呼び出しまたは接続テスト後に通知は消えます。"
+    },
+    "missing_entity": {
+      "title": "灌水ゾーン {zone}: エンティティが見つかりません",
+      "description": "このゾーンは {entities} にリンクされていますが、それはもう存在しません。このゾーンの実行記録は残りません。ガーデンプランを編集モードで開き、ゾーンを再度リンクするか（または削除）してください。"
+    }
+  },
+  "exceptions": {
+    "not_loaded": {
+      "message": "Autogardenが設定されていません。"
+    },
+    "not_plant_or_zone": {
+      "message": "{device_id} はAutogardenの植物でも灌水ゾーンでもありません。"
+    },
+    "liters_needed": {
+      "message": "植物の必要水量（リットル）を入力してください。"
+    },
+    "minutes_needed": {
+      "message": "灌水ゾーンの必要時間（分）を入力してください。"
+    },
+    "no_photos": {
+      "message": "この植物の写真はまだありません。"
+    },
+    "ai_failed": {
+      "message": "AIの呼び出しに失敗しました: {error}"
+    },
+    "photo_source": {
+      "message": "ファイルパスかカメラのどちらか一方を入力してください。"
+    },
+    "path_not_allowed": {
+      "message": "{path} はHome Assistantが読み取れるフォルダ（allowlist_external_dirs）内にありません。"
+    }
+  },
+  "services": {
+    "log_watering": {
+      "name": "水やりを記録",
+      "description": "Autogardenが自動で記録しなかった水やりを記録します。植物ごとの水量（水やりバケツ）またはゾーンごとの時間（例：ホース使用時）で記録できます。",
+      "fields": {
+        "device_id": {
+          "name": "植物またはゾーン",
+          "description": "Autogardenのデバイス：植物および/または灌水ゾーン。"
+        },
+        "liters": {
+          "name": "植物ごとの水量（リットル）",
+          "description": "選択した各植物に対して。"
+        },
+        "minutes": {
+          "name": "時間（分）",
+          "description": "選択した各ゾーンの実行時間。必要な量はゾーンの降水率から自動計算されます。"
+        },
+        "note": {
+          "name": "メモ",
+          "description": "任意。"
+        }
+      }
+    },
+    "refresh_weather": {
+      "name": "天気を更新",
+      "description": "現在の天気（または時間ごとの天気）を取得し、水収支を再計算します。"
+    },
+    "identify_plant": {
+      "name": "植物を識別",
+      "description": "設定されたAIを使用して最新の写真から植物を識別します（トークン消費あり）。提案は植物ページに表示されます。",
+      "fields": {
+        "device_id": {
+          "name": "植物",
+          "description": "Autogardenの植物です。"
+        },
+        "photos": {
+          "name": "写真",
+          "description": "最新の写真（1～3枚）を何枚表示しますか？"
+        }
+      }
+    },
+    "ask_assistant": {
+      "name": "ガーデンアシスタントに質問する",
+      "description": "ガーデンや特定の植物についてAIに質問します。回答はチャット履歴に残ります。費用がかかります（予算が適用されます）。",
+      "fields": {
+        "question": {
+          "name": "質問",
+          "description": "知りたいことを入力してください。"
+        },
+        "device_id": {
+          "name": "植物",
+          "description": "この植物について質問します（全体について聞く場合は指定不要）。"
+        }
+      }
+    },
+    "create_task": {
+      "name": "タスクを作成",
+      "description": "ガーデンのタスクを追加します。ToDoリストの「ガーデンタスク」にも表示されます。",
+      "fields": {
+        "title": {
+          "name": "タイトル",
+          "description": "何をすべきか。"
+        },
+        "kind": {
+          "name": "種類",
+          "description": "作業の種類。"
+        },
+        "device_id": {
+          "name": "植物",
+          "description": "対象の植物。"
+        },
+        "due": {
+          "name": "期限",
+          "description": "期限の日付。"
+        },
+        "repeat_every": {
+          "name": "間隔",
+          "description": "完了してから何日または何週間ごとに繰り返すか。"
+        },
+        "repeat_unit": {
+          "name": "単位",
+          "description": "日または週。"
+        },
+        "notes": {
+          "name": "メモ",
+          "description": "詳細。"
+        }
+      }
+    },
+    "add_photo": {
+      "name": "写真を追加",
+      "description": "ファイルまたはカメラの静止画から植物に写真を加えます。問題がある場合は「problem」タグを付けてください。",
+      "fields": {
+        "device_id": {
+          "name": "植物",
+          "description": "写真に写っている植物。"
+        },
+        "file_path": {
+          "name": "ファイル",
+          "description": "Home Assistantが読み込めるフォルダ内のJPEG、PNG、WebP、またはHEICファイルのパス。"
+        },
+        "camera_entity_id": {
+          "name": "カメラ",
+          "description": "代わりにこのカメラから静止画を撮影します。"
+        },
+        "tags": {
+          "name": "タグ",
+          "description": "例: problem, flower。"
+        },
+        "note": {
+          "name": "メモ",
+          "description": "短いメモ。"
+        }
+      }
+    }
+  },
+  "config_subentries": {
+    "weather": {
+      "entry_type": "天気情報源",
+      "initiate_flow": {
+        "user": "天気情報源を追加",
+        "reconfigure": "センサーを変更"
+      },
+      "step": {
+        "user": {
+          "title": "天気情報源",
+          "description": "雨と蒸発が植物の水収支を左右します。ご自身のセンサーが天気サービスより優先されます。サービスは不足を補い、予報を提供します。",
+          "data": {
+            "source": "情報源"
+          }
+        },
+        "service": {
+          "title": "{service}",
+          "description": "{service}は、庭の概算位置（{latitude}, {longitude}、約1 km）を毎時受け取ります。それ以外は受け取りません。接続テストのために送信してください。"
+        },
+        "sensors": {
+          "title": "ご自身のセンサー",
+          "description": "過去のデータは長期統計から取得するため、センサーには状態クラスが必要です。雨やET₀はカウンターまたは日次値の可能性があります。少なくとも1つ選択してください。",
+          "data": {
+            "rain_entity": "降水量 (mm)",
+            "et0_entity": "蒸発散量 ET₀ (mm)",
+            "temperature_entity": "気温",
+            "humidity_entity": "湿度",
+            "wind_entity": "風速 (約2m地点)",
+            "radiation_entity": "日射量 (W/m²)",
+            "weather_entity": "予報用天気エンティティ"
+          }
+        }
+      },
+      "error": {
+        "cannot_connect": "この場所の天気データがサービスから返されませんでした。",
+        "no_sensor": "センサーまたは天気エンティティを少なくとも1つ選択してください。"
+      },
+      "abort": {
+        "already_configured": "この天気サービスは既に追加されています。",
+        "nothing_to_configure": "天気サービスに設定がありません。",
+        "reconfigure_successful": "センサーを更新しました。"
+      }
+    },
+    "ai": {
+      "entry_type": "AIプロバイダー",
+      "initiate_flow": {
+        "user": "AIプロバイダーを追加",
+        "reconfigure": "新しいキーまたはモデル"
+      },
+      "step": {
+        "user": {
+          "title": "AIプロバイダー",
+          "description": "AIが写真から植物を識別し、管理方法を提案します。開始するときにのみ呼び出されます。送信される情報：選択した写真、植物の詳細（名前、カテゴリ、あなたのメモは含まれません）、および半球ごとの季節のみです。正確な位置情報、人名、Home AssistantのエンティティIDは絶対に送信しないでください。すべての呼び出しは、技術ページでトークンとコストとともに記録されます。",
+          "data": {
+            "kind": "プロバイダー"
+          }
+        },
+        "ai_task": {
+          "title": "Home Assistant AIタスク",
+          "description": "Home Assistantに既に設定されているAIを使用します（独自のキーはありません）。トークンを報告しないため、コストは不明として表示されます。",
+          "data": {
+            "entity_id": "AIタスクエンティティ"
+          }
+        },
+        "openai": {
+          "title": "OpenAI互換サービス",
+          "description": "OpenAI、OpenRouter（すべての呼び出しのコストを報告）、ネットワーク上のOllamaまたはLM Studio、またはその他のOpenAI互換サーバー。",
+          "data": {
+            "preset": "サービス",
+            "base_url": "ベースURL（他サーバー用のみ）",
+            "api_key": "APIキー（ローカルサーバーでは不要）"
+          }
+        },
+        "key": {
+          "title": "{provider}",
+          "description": "キーはHome Assistantに保存され、二度と表示されません。無料の呼び出しで確認されます。",
+          "data": {
+            "api_key": "APIキー"
+          }
+        },
+        "model": {
+          "title": "モデル",
+          "description": "写真が理解できるモデルを選んでください。統合オプションで機能ごとにプロバイダーを割り当てられます。",
+          "data": {
+            "model": "モデル"
+          }
+        }
+      },
+      "error": {
+        "invalid_auth": "キーが拒否されました。",
+        "cannot_connect": "サービスに到達できませんでした、またはエラーが返されました。",
+        "invalid_url": "http:// または https:// のアドレスを入力してください。"
+      },
+      "abort": {
+        "reconfigure_successful": "プロバイダーが更新されました。"
+      }
+    }
+  },
+  "selector": {
+    "weather_source": {
+      "options": {
+        "open_meteo": "Open-Meteo（世界中、キー不要）",
+        "bright_sky": "Bright Sky – ドイツ気象庁DWD（ドイツ、キー不要）",
+        "home_assistant": "Home Assistant内のセンサーを使用"
+      }
+    },
+    "ai_kind": {
+      "options": {
+        "ha_ai_task": "Home Assistant AIタスク（既存のAI統合を使用）",
+        "openai_compatible": "OpenAI互換（OpenAI, OpenRouter, Ollama, LM Studio …）",
+        "anthropic": "Anthropic Claude",
+        "gemini": "Google Gemini",
+        "plantnet": "Pl@ntNet（種特定のみ、1日500回無料）"
+      }
+    },
+    "ai_preset": {
+      "options": {
+        "openai": "OpenAI",
+        "openrouter": "OpenRouter",
+        "ollama": "Ollama（ローカル）",
+        "lmstudio": "LM Studio（ローカル）",
+        "custom": "その他のサーバー"
+      }
+    },
+    "task_kind": {
+      "options": {
+        "water": "水やり",
+        "fertilize": "施肥",
+        "prune": "剪定",
+        "repot": "植え替え",
+        "pest_check": "害虫チェック",
+        "harvest": "収穫",
+        "photo": "写真撮影",
+        "other": "その他"
+      }
+    },
+    "repeat_unit": {
+      "options": {
+        "days": "日",
+        "weeks": "週"
+      }
+    },
+    "research_schedule": {
+      "options": {
+        "off": "オフ（尋ねた時のみ）",
+        "weekly": "週に1種類",
+        "daily": "毎日1種類",
+        "three_daily": "毎日3種類",
+        "hourly": "1時間ごと1種類"
+      }
+    }
+  }
+}

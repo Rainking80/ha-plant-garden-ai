@@ -75,7 +75,7 @@ class PhotoUploadView(HomeAssistantView):
                     fields[part.name] = (await _read_part(part, _TEXT_FIELD_LIMIT)).decode()
         except UploadTooLargeError:
             return self.json_message("File too large", HTTPStatus.REQUEST_ENTITY_TOO_LARGE)
-        except ValueError, UnicodeDecodeError, AssertionError:
+        except (ValueError, UnicodeDecodeError, AssertionError):
             return self.json_message("Malformed upload", HTTPStatus.BAD_REQUEST)
 
         if image is None or "plant_id" not in fields:
@@ -153,7 +153,7 @@ class BackgroundUploadView(HomeAssistantView):
                     image = await _read_part(part, MAX_UPLOAD_BYTES)
         except UploadTooLargeError:
             return self.json_message("File too large", HTTPStatus.REQUEST_ENTITY_TOO_LARGE)
-        except ValueError, AssertionError:
+        except (ValueError, AssertionError):
             return self.json_message("Malformed upload", HTTPStatus.BAD_REQUEST)
         if image is None:
             return self.json_message("file is required", HTTPStatus.BAD_REQUEST)
@@ -250,7 +250,7 @@ class GardenImportView(HomeAssistantView):
                     raw = await _read_part(part, MAX_IMPORT_BYTES)
         except UploadTooLargeError:
             return self.json_message("File too large", HTTPStatus.REQUEST_ENTITY_TOO_LARGE)
-        except ValueError, AssertionError:
+        except (ValueError, AssertionError):
             return self.json_message("Malformed upload", HTTPStatus.BAD_REQUEST)
         if raw is None:
             return self.json_message("file is required", HTTPStatus.BAD_REQUEST)

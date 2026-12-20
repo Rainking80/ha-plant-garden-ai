@@ -14,6 +14,8 @@ switch anything, and it never sees plant notes, coordinates or entity ids.
 """
 
 from __future__ import annotations
+from ..languages import resolve_request_language
+from ..languages import localized_system
 
 from collections.abc import Callable
 from datetime import timedelta
@@ -369,7 +371,7 @@ class GardenAgent:
                 Feature.AGENT,
                 AIRequest(
                     feature=Feature.AGENT,
-                    system=prompts.TITLE_SYSTEM[language],
+                    system=localized_system(prompts.TITLE_SYSTEM, language),
                     messages=[Message(role="user", text=f"{question[:600]}\n\n{answer[:600]}")],
                     max_output_tokens=60,
                     prompt_version=prompts.VERSION,
@@ -381,8 +383,15 @@ class GardenAgent:
             return fallback_title(question)
         return clean_title(response.text) or fallback_title(question)
 
-    def _language(self) -> str:
-        return "de" if self.hass.config.language == "de" else "en"
+    def _language(self, override: str | None = None) -> str:
+        """The caller's UI language if given, else the system language.
+
+        `async_ask` remembers its language in `_request_language` so the tools
+        and the title of the conversation answer in the same language.
+        """
+        return resolve_request_language(
+            override or getattr(self, "_request_language", None), self.hass.config.language
+        )
 
     @property
     def _data(self) -> Any:
@@ -666,7 +675,7 @@ class GardenAgent:
             Feature.AGENT,
             AIRequest(
                 feature=Feature.AGENT,
-                system=prompts.SEARCH_SYSTEM[language],
+                system=localized_system(prompts.SEARCH_SYSTEM, language),
                 messages=[Message(role="user", text=query)],
                 max_output_tokens=1500,
                 prompt_version=prompts.VERSION,
@@ -724,6 +733,7 @@ class GardenAgent:
         chat_id: str | None = None,
         page: dict[str, Any] | None = None,
         on_event: Callable[[dict[str, Any]], None] | None = None,
+        language: str | None = None,
     ) -> dict[str, Any]:
         """Answer a question in a conversation (a new one without `chat_id`).
 
@@ -744,7 +754,7 @@ class GardenAgent:
         self._busy = True
         try:
             reply = await self._async_answer(
-                text, page or {}, subentry, on_event or (lambda _e: None)
+                text, page or {}, subentry, on_event or (lambda _e: None), language
             )
             if not chat["title"]:
                 chat["title"] = await self._async_title(text, reply["text"], subentry)
@@ -766,7 +776,9 @@ class GardenAgent:
         page: dict[str, Any],
         subentry: Any,
         emit: Callable[[dict[str, Any]], None],
+        language: str | None = None,
     ) -> dict[str, Any]:
+        self._request_language = language
         language = self._language()
         self._web = self._ai.can_search_web(Feature.AGENT)
         self._model = str(subentry.data.get("model") or subentry.title)
@@ -838,10 +850,10 @@ class GardenAgent:
             self._messages.remove(question)
             if actions:  # what was done stays visible
                 self._messages.append(question)
-                self._messages.append(self._reply(prompts.FAILED[language], actions, steps, model))
+                self._messages.append(self._reply(prompts.FAILED["de" if language == "de" else "en"], actions, steps, model))
                 self._save()
             raise
-        reply = self._reply(answer or prompts.NO_ANSWER[language], actions, steps, model)
+        reply = self._reply(answer or prompts.NO_ANSWER["de" if language == "de" else "en"], actions, steps, model)
         self._messages.append(reply)
         del self._messages[:-KEEP_MESSAGES]
         self._save()

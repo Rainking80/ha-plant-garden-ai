@@ -1,0 +1,454 @@
+{
+  "title": "Autogarden",
+  "config": {
+    "step": {
+      "user": {
+        "title": "设置您的花园",
+        "description": "Autogarden 会在侧边栏添加花园规划器。AI 提供商和天气源稍后可添加。",
+        "data": {
+          "garden_name": "花园名称"
+        },
+        "data_description": {
+          "garden_name": "显示在侧边栏和花园设备上。"
+        }
+      }
+    },
+    "error": {
+      "name_required": "请输入名称。"
+    },
+    "abort": {
+      "single_instance_allowed": "Autogarden 已设置。"
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "设置",
+        "data": {
+          "max_runtime_hours": "运行时间警告",
+          "ai_identify": "照片AI识别",
+          "ai_text": "文本AI（提示、聊天）",
+          "ai_budget": "每月AI预算（0 = 无）",
+          "ai_budget_stop": "预算用完时停止AI调用",
+          "usd_eur": "美元兑欧元的固定汇率（0 = 显示美元）",
+          "ai_debug": "在AI日志中存储提示和回答",
+          "ai_retention_days": "保留单次AI调用天数",
+          "weekly_check": "AI每周花园检查",
+          "context_tokens_diagnose": "诊断上下文大小",
+          "context_tokens_tips": "提示上下文大小",
+          "context_tokens_chat": "聊天上下文大小",
+          "ai_auto_identify": "上传照片后自动识别新植物",
+          "research_schedule": "自主研究植物",
+          "weather_alerts": "天气预警",
+          "photo_compare": "将新照片与早期照片进行比较",
+          "camera_check": "每周查看摄像头照片",
+          "ai_image": "图片AI提供商（梦幻花园）",
+          "ai_image_model": "图片模型"
+        },
+        "data_description": {
+          "max_runtime_hours": "如果灌溉区域运行时间过长，维修区会显示通知（例如阀门卡住）。",
+          "ai_budget": "设置费率时以欧元计价，否则以美元计价。达到80%时会显示通知。",
+          "ai_debug": "仅供故障排除；提示中可包含植物详情。",
+          "ai_retention_days": "旧的调用以每日汇总形式保留。",
+          "weekly_check": "每周一早上8:00，AI会查看花园并提供建议。需要付费；预算适用。",
+          "context_tokens_diagnose": "AI可能接收的花园数据（天气、水平衡、任务、问题）的近似Token数量。上下文越多，费用越高。",
+          "ai_auto_identify": "仅用于尚未有植物学名称的植物。每次识别都是一次有费用的AI调用；预算适用。",
+          "research_schedule": "助手会为知识库中没有的单个植物查找养护、病虫害、毒性等信息——通过Claude、Gemini或OpenRouter在网上查找，否则通过维基百科——并保存。每次研究都有费用；预算适用。已有知识的植物不再研究。",
+          "weather_alerts": "当霜冻低于植物限制温度、高温、风暴、大雨或植物病害和蜗牛天气预警时，会收到通知。不使用AI，无费用。",
+          "photo_compare": "照片上传后，AI会将其与植物的早期照片（生长、变色、病虫害）进行比较，如果发现异常则会开启问题。每次比较都是一次有费用的AI调用；预算适用。",
+          "camera_check": "安装了摄像头的植物每天中午会获得一张照片（免费，不使用AI）。使用此选项时，AI会在每周一将最新摄像头照片与早期照片进行比较，如果发现异常则会开启问题。每次查看都是一次有费用的AI调用；预算适用。",
+          "ai_image": "创建梦幻花园的图片。仅OpenAI、Google Gemini和OpenRouter支持；没有选择时使用第一个。一张图片花费几美分——面板在每次生成前会显示预估费用。",
+          "ai_image_model": "留空使用默认设置（gpt-image-2、gemini-nano-banana-2.1或OpenRouter上的openai/gpt-image-2）。技术页面上没有价格的模型将显示未知费用。"
+        }
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "water_total": {
+        "name": "接收水量"
+      },
+      "water_today": {
+        "name": "今日水量"
+      },
+      "last_watering": {
+        "name": "上次浇水时间"
+      },
+      "runtime_today": {
+        "name": "今日运行时间"
+      },
+      "zone_water_today": {
+        "name": "今日浇水量"
+      },
+      "deficit": {
+        "name": "土壤缺水量"
+      },
+      "recommended_runtime": {
+        "name": "推荐运行时间"
+      },
+      "et0_today": {
+        "name": "今日蒸散量ET₀"
+      },
+      "rain_today": {
+        "name": "今日降雨量"
+      },
+      "rain_forecast": {
+        "name": "明日降雨预报"
+      },
+      "ai_cost_month": {
+        "name": "本月AI花费"
+      },
+      "ai_tokens_month": {
+        "name": "本月AI令牌数"
+      },
+      "ai_requests_today": {
+        "name": "今日AI请求数"
+      },
+      "open_tasks": {
+        "name": "待办任务"
+      },
+      "health": {
+        "name": "健康状态",
+        "state": {
+          "healthy": "健康",
+          "watch": "关注",
+          "problem": "问题",
+          "dead": "死亡",
+          "removed": "已移除"
+        }
+      }
+    },
+    "binary_sensor": {
+      "needs_water": {
+        "name": "需要浇水"
+      },
+      "irrigation_recommended": {
+        "name": "建议灌溉"
+      },
+      "problem": {
+        "name": "问题"
+      }
+    },
+    "todo": {
+      "tasks": {
+        "name": "园艺任务"
+      }
+    }
+  },
+  "issues": {
+    "long_run": {
+      "title": "灌溉区域 {zone} 已运行 {hours} 小时",
+      "description": "{entity} 已运行 {hours} 小时。请检查阀门是否卡住。Autogarden 不会自动切换任何设备。区域停止运行后此通知将消失。"
+    },
+    "budget_warning": {
+      "title": "本月AI预算已使用 80%",
+      "description": "本月Autogarden在AI上花费了 {spent} / {budget} {currency}。"
+    },
+    "budget_exceeded": {
+      "title": "本月AI预算用尽",
+      "description": "本月Autogarden在AI上花费了 {spent} / {budget} {currency}。开启停止选项后，直到下个月不再进行AI调用。"
+    },
+    "ai_auth": {
+      "title": "AI提供商 {provider}: 密钥被拒绝",
+      "description": "提供商未接受密钥。请在设置 → 设备与服务中打开 Autogarden，选择提供商并点击“新密钥或模型”。下次成功调用或连接测试后此通知将消失。"
+    },
+    "missing_entity": {
+      "title": "灌溉区域 {zone}: 实体缺失",
+      "description": "该区域链接到 {entities}，但该实体已不存在。此区域的运行记录未被保存。请在编辑模式下打开花园计划并重新链接该区域（或删除它）。"
+    }
+  },
+  "exceptions": {
+    "not_loaded": {
+      "message": "Autogarden 未设置。"
+    },
+    "not_plant_or_zone": {
+      "message": "{device_id} 既不是 Autogarden 中的植物也不是灌溉区域。"
+    },
+    "liters_needed": {
+      "message": "请输入植物所需的水量（升）。"
+    },
+    "minutes_needed": {
+      "message": "请输入灌溉区域所需的时间（分钟）。"
+    },
+    "no_photos": {
+      "message": "该植物暂无照片。"
+    },
+    "ai_failed": {
+      "message": "AI 调用失败: {error}"
+    },
+    "photo_source": {
+      "message": "请提供文件路径或摄像头，不要两者都提供。"
+    },
+    "path_not_allowed": {
+      "message": "{path} 不在 Home Assistant 可能读取的文件夹中 (allowlist_external_dirs)。"
+    }
+  },
+  "services": {
+    "log_watering": {
+      "name": "记录浇水",
+      "description": "记录 Autogarden 未自动记录的水量：按植物（水壶）的升数或按区域（如水管）的分钟数。",
+      "fields": {
+        "device_id": {
+          "name": "植物或区域",
+          "description": "Autogarden 设备：植物和/或灌溉区域。"
+        },
+        "liters": {
+          "name": "每株植物的升数",
+          "description": "针对每个选定的植物。"
+        },
+        "minutes": {
+          "name": "分钟数",
+          "description": "每个选定区域的运行时间；水量根据该区域的降水率计算得出。"
+        },
+        "note": {
+          "name": "备注",
+          "description": "可选。"
+        }
+      }
+    },
+    "refresh_weather": {
+      "name": "刷新天气",
+      "description": "获取当前（否则为每小时）天气，并重新计算水平衡。"
+    },
+    "identify_plant": {
+      "name": "识别植物",
+      "description": "使用配置的 AI 从最新照片识别植物（会消耗 token）。建议将显示在植物页面上。",
+      "fields": {
+        "device_id": {
+          "name": "植物",
+          "description": "Autogarden 中的植物。"
+        },
+        "photos": {
+          "name": "照片",
+          "description": "最新的照片数量 (1 到 3 张)。"
+        }
+      }
+    },
+    "ask_assistant": {
+      "name": "问花园助手",
+      "description": "向 AI 询问关于花园或特定植物的问题。答案会返回并保留在聊天记录中。需要付费；请注意预算限制。",
+      "fields": {
+        "question": {
+          "name": "问题",
+          "description": "你想了解什么。"
+        },
+        "device_id": {
+          "name": "植物",
+          "description": "询问此植物（否则询问整个花园）。"
+        }
+      }
+    },
+    "create_task": {
+      "name": "创建任务",
+      "description": "添加一个花园任务；它也会出现在“花园任务”待办事项列表中。",
+      "fields": {
+        "title": {
+          "name": "标题",
+          "description": "需要完成的工作内容。"
+        },
+        "kind": {
+          "name": "类型",
+          "description": "工作类型。"
+        },
+        "device_id": {
+          "name": "植物",
+          "description": "该任务对应的植物。"
+        },
+        "due": {
+          "name": "到期日",
+          "description": "应完成的日期。"
+        },
+        "repeat_every": {
+          "name": "每隔",
+          "description": "重复的间隔天数或周数（从完成之日算起）。"
+        },
+        "repeat_unit": {
+          "name": "单位",
+          "description": "天或周。"
+        },
+        "notes": {
+          "name": "备注",
+          "description": "详情。"
+        }
+      }
+    },
+    "add_photo": {
+      "name": "添加照片",
+      "description": "从文件或摄像头快照为植物添加照片。标记“问题”可开启问题记录。",
+      "fields": {
+        "device_id": {
+          "name": "植物",
+          "description": "照片中的植物。"
+        },
+        "file_path": {
+          "name": "文件",
+          "description": "Home Assistant可读取的文件夹中JPEG、PNG、WebP或HEIC文件的路径。"
+        },
+        "camera_entity_id": {
+          "name": "摄像头",
+          "description": "改为从该摄像头拍摄快照。"
+        },
+        "tags": {
+          "name": "标签",
+          "description": "例如：问题、花。"
+        },
+        "note": {
+          "name": "备注",
+          "description": "简短备注。"
+        }
+      }
+    }
+  },
+  "config_subentries": {
+    "weather": {
+      "entry_type": "天气数据源",
+      "initiate_flow": {
+        "user": "添加天气数据源",
+        "reconfigure": "更改传感器"
+      },
+      "step": {
+        "user": {
+          "title": "天气数据源",
+          "description": "降雨和蒸发决定了植物的水平衡。您自己的传感器优先于天气服务；服务用于补充数据并提供预报。",
+          "data": {
+            "source": "数据源"
+          }
+        },
+        "service": {
+          "title": "{service}",
+          "description": "{service} 每小时接收花园的近似位置（{latitude}, {longitude}，约1 km）信息，仅此而已。提交以测试连接。"
+        },
+        "sensors": {
+          "title": "您自己的传感器",
+          "description": "历史数据来自长期统计，因此传感器需要状态类。降雨和ET₀可以是计数器或每日值。请选择至少一个。",
+          "data": {
+            "rain_entity": "降雨量 (mm)",
+            "et0_entity": "蒸散量 ET₀ (mm)",
+            "temperature_entity": "温度",
+            "humidity_entity": "湿度",
+            "wind_entity": "风速 (约 2 m 高)",
+            "radiation_entity": "太阳辐射 (W/m²)",
+            "weather_entity": "天气预报实体"
+          }
+        }
+      },
+      "error": {
+        "cannot_connect": "该地点未收到天气数据。",
+        "no_sensor": "请选择至少一个传感器或一个天气实体。"
+      },
+      "abort": {
+        "already_configured": "此天气服务已添加。",
+        "nothing_to_configure": "天气服务没有设置。",
+        "reconfigure_successful": "传感器已更新。"
+      }
+    },
+    "ai": {
+      "entry_type": "AI 服务提供商",
+      "initiate_flow": {
+        "user": "添加 AI 服务提供商",
+        "reconfigure": "新密钥或模型"
+      },
+      "step": {
+        "user": {
+          "title": "AI 服务提供商",
+          "description": "AI 可从照片识别植物并提供养护建议。仅在您启动时调用。发送内容包括：您选择的照片、植物详情（名称、类别，不含您的笔记）以及带有半球的季节。切勿发送精确位置、人名或 Home Assistant 实体 ID。每次调用都会在技术页面记录令牌和成本。",
+          "data": {
+            "kind": "提供商"
+          }
+        },
+        "ai_task": {
+          "title": "Home Assistant AI 任务",
+          "description": "使用 Home Assistant 中已设置的 AI（无独立密钥）。不报告令牌，因此成本显示为未知。",
+          "data": {
+            "entity_id": "AI 任务实体"
+          }
+        },
+        "openai": {
+          "title": "OpenAI 兼容服务",
+          "description": "OpenAI、OpenRouter（报告每次调用的成本）、您网络中的 Ollama 或 LM Studio，或任何其他 OpenAI 兼容服务器。",
+          "data": {
+            "preset": "服务",
+            "base_url": "基础URL（仅用于其他服务器）",
+            "api_key": "API密钥（本地服务器无需）"
+          }
+        },
+        "key": {
+          "title": "{provider}",
+          "description": "密钥存储在Home Assistant中，不会再次显示。会通过一次零成本的调用进行验证。",
+          "data": {
+            "api_key": "API密钥"
+          }
+        },
+        "model": {
+          "title": "模型",
+          "description": "选择一个能识别图片的模型。您可以在集成选项中为功能分配提供商。",
+          "data": {
+            "model": "模型"
+          }
+        }
+      },
+      "error": {
+        "invalid_auth": "密钥被拒绝。",
+        "cannot_connect": "无法连接到服务或收到错误响应。",
+        "invalid_url": "请输入 http:// 或 https:// 地址。"
+      },
+      "abort": {
+        "reconfigure_successful": "提供商已更新。"
+      }
+    }
+  },
+  "selector": {
+    "weather_source": {
+      "options": {
+        "open_meteo": "Open-Meteo（全球，无需密钥）",
+        "bright_sky": "Bright Sky – 德国气象局DWD（德国，无需密钥）",
+        "home_assistant": "Home Assistant中的自有传感器"
+      }
+    },
+    "ai_kind": {
+      "options": {
+        "ha_ai_task": "Home Assistant AI任务（使用您已有的AI集成）",
+        "openai_compatible": "OpenAI兼容（OpenAI, OpenRouter, Ollama, LM Studio …）",
+        "anthropic": "Anthropic Claude",
+        "gemini": "Google Gemini",
+        "plantnet": "Pl@ntNet（仅物种识别，每日免费500次）"
+      }
+    },
+    "ai_preset": {
+      "options": {
+        "openai": "OpenAI",
+        "openrouter": "OpenRouter",
+        "ollama": "Ollama（本地）",
+        "lmstudio": "LM Studio（本地）",
+        "custom": "其他服务器"
+      }
+    },
+    "task_kind": {
+      "options": {
+        "water": "浇水",
+        "fertilize": "施肥",
+        "prune": "修剪",
+        "repot": "换盆",
+        "pest_check": "检查病虫害",
+        "harvest": "收获",
+        "photo": "拍照",
+        "other": "其他"
+      }
+    },
+    "repeat_unit": {
+      "options": {
+        "days": "天",
+        "weeks": "周"
+      }
+    },
+    "research_schedule": {
+      "options": {
+        "off": "关闭（仅在询问时）",
+        "weekly": "每周一株植物",
+        "daily": "每日一株植物",
+        "three_daily": "每日三株植物",
+        "hourly": "每小时一株植物"
+      }
+    }
+  }
+}

@@ -3,16 +3,27 @@ import { describe, expect, it } from "vitest";
 import { createLocalize, dictionaryFor } from "../src/i18n";
 import { de } from "../src/i18n/de";
 import { en } from "../src/i18n/en";
+import { fr } from "../src/i18n/fr";
+import { ru } from "../src/i18n/ru";
+import { zhHans } from "../src/i18n/zh-Hans";
 
 describe("dictionaryFor", () => {
   it("matches the base language of regional codes", () => {
     expect(dictionaryFor("de")).toBe(de);
     expect(dictionaryFor("de-CH")).toBe(de);
     expect(dictionaryFor("DE")).toBe(de);
+    expect(dictionaryFor("pt-BR")).not.toBe(en);
+  });
+
+  it("serves the shipped languages", () => {
+    expect(dictionaryFor("fr")).toBe(fr);
+    expect(dictionaryFor("ru")).toBe(ru);
+    expect(dictionaryFor("zh-Hans")).toBe(zhHans);
+    expect(dictionaryFor("zh-Hant")).not.toBe(zhHans);
   });
 
   it("falls back to English", () => {
-    expect(dictionaryFor("fr")).toBe(en);
+    expect(dictionaryFor("xx")).toBe(en);
     expect(dictionaryFor(undefined)).toBe(en);
     expect(dictionaryFor("")).toBe(en);
   });

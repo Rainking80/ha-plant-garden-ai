@@ -1,0 +1,454 @@
+{
+  "title": "Autogarden",
+  "config": {
+    "step": {
+      "user": {
+        "title": "Sediakan kebun anda",
+        "description": "Autogarden menambah perancang kebun di bar sisi. Penyedia AI dan sumber cuaca boleh ditambah kemudian.",
+        "data": {
+          "garden_name": "Nama kebun"
+        },
+        "data_description": {
+          "garden_name": "Dipaparkan di bar sisi dan pada peranti kebun."
+        }
+      }
+    },
+    "error": {
+      "name_required": "Sila masukkan nama."
+    },
+    "abort": {
+      "single_instance_allowed": "Autogarden sudah dipasang."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Tetapan",
+        "data": {
+          "max_runtime_hours": "Amaran selepas masa larian",
+          "ai_identify": "AI untuk foto (pengenalan)",
+          "ai_text": "AI untuk teks (petua, sembang)",
+          "ai_budget": "Bajet AI bulanan (0 = tiada)",
+          "ai_budget_stop": "Hentikan panggilan AI apabila bajet habis",
+          "usd_eur": "Kadar tetap dolar AS ke euro (0 = tunjukkan dolar)",
+          "ai_debug": "Simpan permintaan dan jawapan dalam log AI",
+          "ai_retention_days": "Simpan panggilan AI tunggal selama",
+          "weekly_check": "Semakan kebun mingguan oleh AI",
+          "context_tokens_diagnose": "Saiz konteks untuk diagnosis",
+          "context_tokens_tips": "Saiz konteks untuk petua",
+          "context_tokens_chat": "Saiz konteks untuk sembang",
+          "ai_auto_identify": "Kenal pasti tumbuhan baharu selepas muat naik foto",
+          "research_schedule": "Kaji tumbuhan sendiri",
+          "weather_alerts": "Amaran cuaca",
+          "photo_compare": "Bandingkan foto baharu dengan yang lebih awal",
+          "camera_check": "Semakan gambar kamera mingguan",
+          "ai_image": "Penyedia AI untuk gambar (taman impian)",
+          "ai_image_model": "Model gambar"
+        },
+        "data_description": {
+          "max_runtime_hours": "Jika zon pengairan berjalan lebih lama, notis akan muncul di bawah Pembaikan (cth. injap tersangkut).",
+          "ai_budget": "Dalam euro jika kadar ditetapkan, jika tidak dalam dolar AS. Notis muncul pada 80 %.",
+          "ai_debug": "Hanya untuk penyelesaian masalah; prompt boleh mengandungi butiran tumbuhan.",
+          "ai_retention_days": "Panggilan lama disimpan sebagai jumlah harian.",
+          "weekly_check": "Setiap Isnin jam 8:00 AI melihat taman dan memberi tip. Ada kos; bajet terpakai.",
+          "context_tokens_diagnose": "Anggaran token data taman yang mungkin diterima AI (cuaca, imbangan air, tugas, masalah). Konteks lebih banyak kos lebih.",
+          "ai_auto_identify": "Hanya untuk tumbuhan tanpa nama botani lagi. Setiap pengenalan adalah panggilan AI dengan kos; bajet terpakai.",
+          "research_schedule": "Pembantu menyemak penjagaan, perosak, toksisiti dan lain-lain untuk satu tumbuhan tanpa pengetahuan pada satu masa - di web dengan Claude, Gemini atau OpenRouter, jika tidak dari Wikipedia - dan menyimpannya. Setiap penyelidikan ada kos; bajet terpakai. Tumbuhan yang sudah ada pengetahuannya tidak diselidik lagi.",
+          "weather_alerts": "Notifikasi tentang apa yang perlu dilakukan apabila embun beku di bawah had tumbuhan, haba, ribut, hujan lebat, atau cuaca untuk penyakit tumbuhan dan siput akan datang. Tiada AI, tiada kos.",
+          "photo_compare": "Selepas memuat naik gambar, AI membandingkannya dengan gambar tumbuhan yang lebih awal (pertumbuhan, perubahan warna, perosak) dan membuka masalah jika ada yang salah. Setiap perbandingan adalah panggilan AI dengan kos; bajet terpakai.",
+          "camera_check": "Tumbuhan dengan kamera mendapat gambar setiap hari pada tengah hari (percuma, tiada AI). Dengan pilihan ini, AI membandingkan gambar kamera terbaru dengan gambar yang lebih awal setiap Isnin dan membuka masalah jika ada yang salah. Setiap semakan adalah panggilan AI dengan kos; bajet terpakai.",
+          "ai_image": "Menghasilkan gambar taman impian. Hanya OpenAI, Google Gemini dan OpenRouter yang boleh; tanpa pilihan, yang pertama digunakan. Satu gambar berharga beberapa sen - panel menunjukkan anggaran sebelum setiap satu.",
+          "ai_image_model": "Biarkan kosong untuk lalai (gpt-image-2, gemini-nano-banana-2.1, atau openai/gpt-image-2 pada OpenRouter). Model tanpa harga di halaman Teknik menunjukkan kos tidak diketahui."
+        }
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "water_total": {
+        "name": "Air diterima"
+      },
+      "water_today": {
+        "name": "Air hari ini"
+      },
+      "last_watering": {
+        "name": "Penyiraman terakhir"
+      },
+      "runtime_today": {
+        "name": "Masa larian hari ini"
+      },
+      "zone_water_today": {
+        "name": "Air hari ini"
+      },
+      "deficit": {
+        "name": "Kekurangan air tanah"
+      },
+      "recommended_runtime": {
+        "name": "Masa larian yang disyorkan"
+      },
+      "et0_today": {
+        "name": "Pengepasan ET₀ hari ini"
+      },
+      "rain_today": {
+        "name": "Hujan hari ini"
+      },
+      "rain_forecast": {
+        "name": "Hujan esok"
+      },
+      "ai_cost_month": {
+        "name": "Kos AI bulan ini"
+      },
+      "ai_tokens_month": {
+        "name": "Token AI bulan ini"
+      },
+      "ai_requests_today": {
+        "name": "Permintaan AI hari ini"
+      },
+      "open_tasks": {
+        "name": "Tugas terbuka"
+      },
+      "health": {
+        "name": "Kesihatan",
+        "state": {
+          "healthy": "Sihat",
+          "watch": "Perhatikan",
+          "problem": "Masalah",
+          "dead": "Mati",
+          "removed": "Dikeluarkan"
+        }
+      }
+    },
+    "binary_sensor": {
+      "needs_water": {
+        "name": "Perlu air"
+      },
+      "irrigation_recommended": {
+        "name": "Disyorkan siram"
+      },
+      "problem": {
+        "name": "Masalah"
+      }
+    },
+    "todo": {
+      "tasks": {
+        "name": "Tugas kebun"
+      }
+    }
+  },
+  "issues": {
+    "long_run": {
+      "title": "Zon siraman {zone} telah berjalan selama {hours} h",
+      "description": "{entity} telah hidup selama {hours} jam. Semak sama ada injap tersekat. Autogarden tidak akan menukar apa-apa sendiri. Notis ini akan hilang apabila zon dimatikan semula."
+    },
+    "budget_warning": {
+      "title": "80 % bajet AI bulanan telah digunakan",
+      "description": "Autogarden telah membelanjakan {spent} daripada {budget} {currency} untuk AI bulan ini."
+    },
+    "budget_exceeded": {
+      "title": "Bajet AI bulanan habis",
+      "description": "Autogarden telah membelanjakan {spent} daripada {budget} {currency} untuk AI bulan ini. Dengan pilihan berhenti dihidupkan, tiada lagi panggilan AI dibuat sehingga bulan hadapan."
+    },
+    "ai_auth": {
+      "title": "Penyedia AI {provider}: kunci ditolak",
+      "description": "Penyedia tidak menerima kunci. Buka Autogarden di Tetapan → Peranti & perkhidmatan, pilih penyedia dan \"Kunci atau model baharu\". Notis ini akan hilang selepas panggilan berjaya seterusnya atau ujian sambungan."
+    },
+    "missing_entity": {
+      "title": "Zon pengairan {zone}: entiti hilang",
+      "description": "Zon ini dipautkan kepada {entities}, yang tidak wujud lagi. Rekod larian zon ini tidak direkodkan. Buka pelan kebun dalam mod suntingan dan pautkan semula zon (atau padamkannya)."
+    }
+  },
+  "exceptions": {
+    "not_loaded": {
+      "message": "Autogarden belum disetkan."
+    },
+    "not_plant_or_zone": {
+      "message": "{device_id} bukan tumbuhan mahupun zon pengairan Autogarden."
+    },
+    "liters_needed": {
+      "message": "Sila berikan liter untuk tumbuhan."
+    },
+    "minutes_needed": {
+      "message": "Sila berikan minit untuk zon pengairan."
+    },
+    "no_photos": {
+      "message": "Tumbuhan ini belum ada gambar."
+    },
+    "ai_failed": {
+      "message": "Panggilan AI gagal: {error}"
+    },
+    "photo_source": {
+      "message": "Berikan laluan fail atau kamera, bukan kedua-duanya."
+    },
+    "path_not_allowed": {
+      "message": "{path} tidak dalam folder yang boleh dibaca oleh Home Assistant (allowlist_external_dirs)."
+    }
+  },
+  "services": {
+    "log_watering": {
+      "name": "Log penyiraman",
+      "description": "Merekod air yang tidak dilihat oleh Autogarden: liter bagi setiap tumbuhan (penyiram) atau minit bagi zon (cth. dengan hos).",
+      "fields": {
+        "device_id": {
+          "name": "Tumbuhan atau zon",
+          "description": "Peranti Autogarden: tumbuhan dan/atau zon pengairan."
+        },
+        "liters": {
+          "name": "Liter setiap tumbuhan",
+          "description": "Untuk setiap tumbuhan yang dipilih."
+        },
+        "minutes": {
+          "name": "Minit",
+          "description": "Masa larian untuk setiap zon yang dipilih; jumlah bergantung pada kadar hujan zon."
+        },
+        "note": {
+          "name": "Nota",
+          "description": "Pilihan."
+        }
+      }
+    },
+    "refresh_weather": {
+      "name": "Segarkan cuaca",
+      "description": "Mengambil cuaca semasa (atau mengikut jam) dan mengira semula keseimbangan air."
+    },
+    "identify_plant": {
+      "name": "Kenal pasti tumbuhan",
+      "description": "Mengenal pasti tumbuhan daripada gambar terbaharu menggunakan AI yang dikonfigurasi (menggunakan token). Cadangan akan muncul pada halaman tumbuhan.",
+      "fields": {
+        "device_id": {
+          "name": "Tumbuhan",
+          "description": "Tumbuhan Autogarden."
+        },
+        "photos": {
+          "name": "Gambar",
+          "description": "Berapa banyak gambar terbaru (1 hingga 3)."
+        }
+      }
+    },
+    "ask_assistant": {
+      "name": "Tanya pembantu kebun",
+      "description": "Bertanya kepada AI tentang kebun atau satu tumbuhan. Jawapan akan dipulangkan dan disimpan dalam sejarah sembang. Ada kos; bajet terpakai.",
+      "fields": {
+        "question": {
+          "name": "Soalan",
+          "description": "Apa yang anda ingin tahu."
+        },
+        "device_id": {
+          "name": "Tumbuhan",
+          "description": "Tanya tentang tumbuhan ini (atau tentang keseluruhan kebun)."
+        }
+      }
+    },
+    "create_task": {
+      "name": "Buat tugasan",
+      "description": "Tambah tugasan kebun; ia juga akan muncul dalam senarai tugasan Kebun.",
+      "fields": {
+        "title": {
+          "name": "Tajuk",
+          "description": "Apa yang perlu dibuat."
+        },
+        "kind": {
+          "name": "Jenis",
+          "description": "Jenis kerja."
+        },
+        "device_id": {
+          "name": "Tumbuhan",
+          "description": "Tumbuhan yang berkenaan."
+        },
+        "due": {
+          "name": "Tarikh Akhir",
+          "description": "Hari tarikh akhir."
+        },
+        "repeat_every": {
+          "name": "Ulang setiap",
+          "description": "Ulang selepas berapa hari atau minggu (dikira dari bila ia disiapkan)."
+        },
+        "repeat_unit": {
+          "name": "Unit",
+          "description": "Hari atau minggu."
+        },
+        "notes": {
+          "name": "Nota",
+          "description": "Butiran."
+        }
+      }
+    },
+    "add_photo": {
+      "name": "Tambah foto",
+      "description": "Tambah foto pada tumbuhan dari fail atau tangkapan kamera. Tandakan dengan masalah untuk buka masalah.",
+      "fields": {
+        "device_id": {
+          "name": "Tumbuhan",
+          "description": "Tumbuhan yang ditunjukkan dalam foto."
+        },
+        "file_path": {
+          "name": "Fail",
+          "description": "Laluan fail JPEG, PNG, WebP atau HEIC dalam folder yang boleh dibaca oleh Home Assistant."
+        },
+        "camera_entity_id": {
+          "name": "Kamera",
+          "description": "Ambil tangkapan dari kamera ini pula."
+        },
+        "tags": {
+          "name": "Tag",
+          "description": "cth. masalah, bunga."
+        },
+        "note": {
+          "name": "Nota",
+          "description": "Nota ringkas."
+        }
+      }
+    }
+  },
+  "config_subentries": {
+    "weather": {
+      "entry_type": "Sumber cuaca",
+      "initiate_flow": {
+        "user": "Tambah sumber cuaca",
+        "reconfigure": "Tukar sensor"
+      },
+      "step": {
+        "user": {
+          "title": "Sumber cuaca",
+          "description": "Hujan dan penyejatan menentukan keseimbangan air tumbuhan anda. Sensor anda lebih tepat daripada perkhidmatan cuaca; perkhidmatan mengisi kekosongan dan membawa ramalan.",
+          "data": {
+            "source": "Sumber"
+          }
+        },
+        "service": {
+          "title": "{service}",
+          "description": "{service} menerima lokasi anggaran taman ({latitude}, {longitude}, kira-kira 1 km) setiap jam, tiada apa-apa lagi. Hantar untuk uji sambungan."
+        },
+        "sensors": {
+          "title": "Sensor anda sendiri",
+          "description": "Hari lepas diambil daripada statistik jangka panjang, jadi sensor memerlukan kelas status. Hujan dan ET₀ boleh jadi pengira atau nilai harian. Pilih sekurang-kurangnya satu.",
+          "data": {
+            "rain_entity": "Hujan (mm)",
+            "et0_entity": "Penyejatan ET₀ (mm)",
+            "temperature_entity": "Suhu",
+            "humidity_entity": "Kelembapan",
+            "wind_entity": "Kelajuan angin (pada kira-kira 2 m)",
+            "radiation_entity": "Sinaran suria (W/m²)",
+            "weather_entity": "Entiti cuaca untuk ramalan"
+          }
+        }
+      },
+      "error": {
+        "cannot_connect": "Perkhidmatan tidak memberikan data cuaca untuk lokasi ini.",
+        "no_sensor": "Sila pilih sekurang-kurangnya satu sensor atau entiti cuaca."
+      },
+      "abort": {
+        "already_configured": "Perkhidmatan cuaca ini sudah ditambah.",
+        "nothing_to_configure": "Perkhidmatan cuaca tiada tetapan.",
+        "reconfigure_successful": "Sensor dikemas kini."
+      }
+    },
+    "ai": {
+      "entry_type": "Penyedia AI",
+      "initiate_flow": {
+        "user": "Tambah penyedia AI",
+        "reconfigure": "Kunci atau model baharu"
+      },
+      "step": {
+        "user": {
+          "title": "Penyedia AI",
+          "description": "AI mengenal pasti tumbuhan daripada gambar dan mencadangkan penjagaan. Ia hanya dipanggil apabila anda memulakannya. Apa yang dihantar: gambar yang anda pilih, butiran tumbuhan (nama, kategori, nota anda tidak termasuk) dan musim dengan hemisfera. Jangan sekali-kali lokasi tepat anda, nama orang atau ID entiti Home Assistant. Setiap panggilan direkodkan dengan token dan kos pada halaman teknikal.",
+          "data": {
+            "kind": "Penyedia"
+          }
+        },
+        "ai_task": {
+          "title": "Tugas AI Home Assistant",
+          "description": "Menggunakan AI yang sudah ditetapkan dalam Home Assistant (tiada kunci sendiri). Ia tidak melaporkan token, jadi kos dipaparkan sebagai tidak diketahui.",
+          "data": {
+            "entity_id": "Entiti Tugas AI"
+          }
+        },
+        "openai": {
+          "title": "Perkhidmatan serasi OpenAI",
+          "description": "OpenAI, OpenRouter (melaporkan kos setiap panggilan), Ollama atau LM Studio pada rangkaian anda, atau sebarang pelayan serasi OpenAI yang lain.",
+          "data": {
+            "preset": "Perkhidmatan",
+            "base_url": "URL Asas (untuk pelayan lain sahaja)",
+            "api_key": "Kunci API (tidak diperlukan untuk pelayan tempatan)"
+          }
+        },
+        "key": {
+          "title": "{provider}",
+          "description": "Kunci disimpan dalam Home Assistant dan tidak akan dipaparkan lagi. Ia disahkan dengan panggilan yang tidak melibatkan kos.",
+          "data": {
+            "api_key": "Kunci API"
+          }
+        },
+        "model": {
+          "title": "Model",
+          "description": "Pilih model yang boleh memahami gambar. Anda boleh tetapkan penyedia untuk ciri dalam pilihan integrasi.",
+          "data": {
+            "model": "Model"
+          }
+        }
+      },
+      "error": {
+        "invalid_auth": "Kunci ditolak.",
+        "cannot_connect": "Perkhidmatan tidak dapat dihubungi atau dijawab dengan ralat.",
+        "invalid_url": "Sila masukkan alamat http:// atau https://."
+      },
+      "abort": {
+        "reconfigure_successful": "Penyedia dikemas kini."
+      }
+    }
+  },
+  "selector": {
+    "weather_source": {
+      "options": {
+        "open_meteo": "Open-Meteo (seluruh dunia, tiada kunci)",
+        "bright_sky": "Bright Sky – Perkhidmatan Cuaca Jerman DWD (Jerman, tiada kunci)",
+        "home_assistant": "Sensor saya sendiri dalam Home Assistant"
+      }
+    },
+    "ai_kind": {
+      "options": {
+        "ha_ai_task": "Tugas AI Home Assistant (menggunakan integrasi AI yang sedia ada)",
+        "openai_compatible": "Serasi OpenAI (OpenAI, OpenRouter, Ollama, LM Studio …)",
+        "anthropic": "Anthropic Claude",
+        "gemini": "Google Gemini",
+        "plantnet": "Pl@ntNet (pengenalan spesies sahaja, 500 percuma sehari)"
+      }
+    },
+    "ai_preset": {
+      "options": {
+        "openai": "OpenAI",
+        "openrouter": "OpenRouter",
+        "ollama": "Ollama (tempatan)",
+        "lmstudio": "LM Studio (tempatan)",
+        "custom": "Pelayan lain"
+      }
+    },
+    "task_kind": {
+      "options": {
+        "water": "Siram",
+        "fertilize": "Baja",
+        "prune": "Pangkas",
+        "repot": "Tanam semula",
+        "pest_check": "Semak perosak",
+        "harvest": "Tuai",
+        "photo": "Ambil gambar",
+        "other": "Lain-lain"
+      }
+    },
+    "repeat_unit": {
+      "options": {
+        "days": "Hari",
+        "weeks": "Minggu"
+      }
+    },
+    "research_schedule": {
+      "options": {
+        "off": "Tutup (hanya bila saya tanya)",
+        "weekly": "Satu tumbuhan seminggu",
+        "daily": "Satu tumbuhan sehari",
+        "three_daily": "Tiga tumbuhan sehari",
+        "hourly": "Satu tumbuhan sejam"
+      }
+    }
+  }
+}

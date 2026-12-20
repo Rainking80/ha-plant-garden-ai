@@ -5,6 +5,7 @@ the garden context follows as JSON in the user message.
 """
 
 from __future__ import annotations
+from ...languages import resolve_ai_language
 
 import json
 from typing import Any
@@ -116,7 +117,7 @@ gardener. You answer questions about the user's garden briefly and concretely.
 
 
 def lang(language: str) -> str:
-    return "de" if language == "de" else "en"
+    return resolve_ai_language(language)
 
 
 def context_text(language: str, context: dict[str, Any]) -> str:

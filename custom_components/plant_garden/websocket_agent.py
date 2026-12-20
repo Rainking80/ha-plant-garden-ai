@@ -62,6 +62,7 @@ def ws_agent_chat(
         probatio.Optional("chat_id"): probatio.Any(None, str),
         probatio.Optional("view"): probatio.All(str, probatio.Length(max=40)),
         probatio.Optional("plant_id"): probatio.Any(None, str),
+        probatio.Optional("language"): probatio.Any(None, str),
     }
 )
 @websocket_api.async_response
@@ -90,6 +91,7 @@ async def ws_agent_ask(
             chat_id=msg.get("chat_id"),
             page={"view": msg.get("view"), "plant_id": msg.get("plant_id")},
             on_event=send,
+            language=msg.get("language"),
         )
     except NotFoundError as err:
         send({"error": f"Not found: {err}", "code": websocket_api.ERR_NOT_FOUND})

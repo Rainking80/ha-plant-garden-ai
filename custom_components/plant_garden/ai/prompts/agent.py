@@ -144,10 +144,15 @@ def system(
             if de
             else f' The gardener is in the area "{view}" right now.'
         )
-    return _SYSTEM["de" if de else "en"].format(
+    result = _SYSTEM["de" if de else "en"].format(
         garden=garden,
         web=_WEB["de" if de else "en"][web],
         today=today.isoformat(),
         plants=plants,
         page=page,
     )
+    if not de and language not in ("de", "en"):
+        from ...languages import language_instruction
+
+        result += "\n\n" + language_instruction(language)
+    return result

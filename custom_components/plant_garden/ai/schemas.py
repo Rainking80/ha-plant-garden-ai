@@ -60,8 +60,7 @@ IDENTIFY_SCHEMA: dict[str, Any] = _object(
             "items": _object(
                 {
                     "scientific_name": {"type": "string"},
-                    "common_name_de": _text_or_empty(),
-                    "common_name_en": _text_or_empty(),
+                    "common_name": _text_or_empty(),
                     "variety": _text_or_empty(),
                     "family": _text_or_empty(),
                     "confidence": {"type": "number", "description": "0 to 1"},
@@ -149,8 +148,7 @@ def clean_identification(data: dict[str, Any]) -> dict[str, Any]:
         candidates.append(
             {
                 "scientific_name": _text(item["scientific_name"], 200),
-                "common_name_de": _text(item.get("common_name_de"), 200),
-                "common_name_en": _text(item.get("common_name_en"), 200),
+                "common_name": _text(item.get("common_name"), 200),
                 "variety": _text(item.get("variety"), 200),
                 "family": _text(item.get("family"), 100),
                 "confidence": _confidence(item.get("confidence")),

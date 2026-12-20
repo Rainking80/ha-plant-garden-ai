@@ -119,13 +119,15 @@ async def ws_dream_list(
     }
 
 
-@dream_command({**_type("look"), **DESIGN})
+@dream_command(
+    {**_type("look"), **DESIGN, probatio.Optional("language"): probatio.Any(None, str)}
+)
 async def ws_dream_look(
     hass: HomeAssistant, connection: websocket_api.ActiveConnection, msg: dict[str, Any],
     dream: DreamGarden,
 ) -> dict[str, Any]:  # fmt: skip
     """Step 1: the AI describes the photo and asks back (an AI call)."""
-    design = await dream.async_look(msg["design_id"])
+    design = await dream.async_look(msg["design_id"], msg.get("language"))
     return design_dict(hass, design, connection.refresh_token_id)
 
 
@@ -141,6 +143,7 @@ async def ws_dream_look(
             [{probatio.Required("question"): str, probatio.Required("answer"): str}],
             probatio.Length(max=6),
         ),
+        probatio.Optional("language"): probatio.Any(None, str),
     }
 )
 async def ws_dream_concept(
@@ -149,7 +152,7 @@ async def ws_dream_concept(
 ) -> dict[str, Any]:  # fmt: skip
     """Step 2: the planting concept for the wishes and the site (an AI call)."""
     brief = {key: msg.get(key) for key in ("wish", "style", "strength", "keep", "answers")}
-    design = await dream.async_concept(msg["design_id"], brief)
+    design = await dream.async_concept(msg["design_id"], brief, msg.get("language"))
     return design_dict(hass, design, connection.refresh_token_id)
 
 
@@ -160,6 +163,7 @@ async def ws_dream_concept(
         probatio.Optional("plants"): probatio.Any(None, [str]),
         probatio.Optional("instruction"): probatio.Any(None, TEXT),
         probatio.Optional("base"): probatio.Any(None, str),
+        probatio.Optional("language"): probatio.Any(None, str),
     }
 )
 async def ws_dream_picture(
@@ -172,6 +176,7 @@ async def ws_dream_picture(
         plant_ids=msg.get("plants"),
         instruction=msg.get("instruction"),
         base=msg.get("base"),
+        language=msg.get("language"),
     )
     return design_dict(hass, design, connection.refresh_token_id)
 
@@ -247,7 +252,7 @@ class DreamUploadView(HomeAssistantView):
                     fields[part.name] = (await _read_part(part, 64)).decode()
         except UploadTooLargeError:
             return self.json_message("File too large", HTTPStatus.REQUEST_ENTITY_TOO_LARGE)
-        except ValueError, UnicodeDecodeError, AssertionError:
+        except (ValueError, UnicodeDecodeError, AssertionError):
             return self.json_message("Malformed upload", HTTPStatus.BAD_REQUEST)
         if image is None:
             return self.json_message("file is required", HTTPStatus.BAD_REQUEST)

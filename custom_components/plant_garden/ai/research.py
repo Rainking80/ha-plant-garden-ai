@@ -11,6 +11,7 @@ a user can always research one plant by hand. Every AI call goes through
 """
 
 from __future__ import annotations
+from ..languages import localized_system, resolve_request_language
 
 import asyncio
 from datetime import date, datetime, timedelta
@@ -249,8 +250,14 @@ class Researcher:
         self._manager.notify_ai(plant_id)
         return dict(info)
 
-    async def async_research(self, plant_id: str) -> dict[str, Any]:
-        """Research one plant now and keep the result (replaces earlier knowledge)."""
+    async def async_research(
+        self, plant_id: str, language: str | None = None
+    ) -> dict[str, Any]:
+        """Research one plant now and keep the result (replaces earlier knowledge).
+
+        `language` is the caller's UI language; the scheduled tick passes none
+        and the system language decides then.
+        """
         plant = self._manager.get_plant(plant_id)
         if self._lock.locked():
             raise AIError("Another plant is being researched")
@@ -258,7 +265,7 @@ class Researcher:
             self.running = plant_id
             self._manager.notify_ai(plant_id)
             try:
-                info = await self._async_pipeline(plant)
+                info = await self._async_pipeline(plant, language)
             except AIError as err:
                 self._data["failed"][plant_id] = {
                     "at": dt_util.utcnow().isoformat(),
@@ -289,8 +296,10 @@ class Researcher:
             _LOGGER.warning("Researching a plant failed: %s", err)
 
     # ------------------------------------------------------------ the research
-    async def _async_pipeline(self, plant: Plant) -> dict[str, Any]:
-        language = assistant_prompts.lang(self.hass.config.language)
+    async def _async_pipeline(
+        self, plant: Plant, language: str | None = None
+    ) -> dict[str, Any]:
+        language = resolve_request_language(language, self.hass.config.language)
         origin = self._manager.layout.origin
         latitude = origin.latitude if origin else self.hass.config.latitude
         season = season_text(latitude, dt_util.now().date(), language)
@@ -309,7 +318,7 @@ class Researcher:
                 Feature.RESEARCH,
                 AIRequest(
                     feature=Feature.RESEARCH,
-                    system=prompts.RESEARCH_SYSTEM[language],
+                    system=localized_system(prompts.RESEARCH_SYSTEM, language),
                     messages=[
                         Message(
                             role="user", text=prompts.research_text(language, described, season)

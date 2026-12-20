@@ -11,6 +11,8 @@ from __future__ import annotations
 
 from typing import Any
 
+from ...languages import localized_system, template_language
+
 VERSION = "research-2"
 
 RESEARCH_SYSTEM = {
@@ -99,8 +101,12 @@ LABELS = {
 
 
 def describe(language: str, plant: dict[str, Any], season: str) -> str:
-    """The plant as the research sees it: name, botany, category, where it grows."""
-    labels = LABELS[language]
+    """The plant as the research sees it: name, botany, category, where it grows.
+
+    Only the de/en label sets exist; the output language itself is set by the
+    system prompt's language instruction, not by these field labels.
+    """
+    labels = LABELS[template_language(language)]
     rows = [
         (labels["plant"], plant.get("name")),
         (labels["scientific"], plant.get("scientific_name")),
@@ -114,14 +120,16 @@ def describe(language: str, plant: dict[str, Any], season: str) -> str:
 
 
 def research_text(language: str, plant: dict[str, Any], season: str) -> str:
-    return f"{describe(language, plant, season)}\n\n{LABELS[language]['research']}"
+    return f"{describe(language, plant, season)}\n\n{LABELS[template_language(language)]['research']}"
 
 
 def tidy_text(language: str, plant: dict[str, Any], season: str, notes: str) -> str:
-    labels = LABELS[language]
+    labels = LABELS[template_language(language)]
     body = notes.strip() or labels["none"]
     return f"{describe(language, plant, season)}\n\n{labels['notes']}:\n{body}"
 
 
 def tidy_system(language: str, *, web: bool) -> str:
-    return TIDY_SYSTEM[language].format(extra="" if web else TIDY_EXTRA[language])
+    return localized_system(TIDY_SYSTEM, language).format(
+        extra="" if web else TIDY_EXTRA[template_language(language)]
+    )

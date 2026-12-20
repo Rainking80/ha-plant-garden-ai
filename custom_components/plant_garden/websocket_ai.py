@@ -95,6 +95,7 @@ async def ws_ai_status(
         ),
         # the garden walk: take the suggestions over and name the plant after the species
         probatio.Optional("adopt", default=False): bool,
+        probatio.Optional("language"): probatio.Any(None, str),
     }
 )
 @websocket_api.async_response
@@ -107,7 +108,7 @@ async def ws_ai_identify(
         connection.send_error(msg["id"], "not_loaded", "Autogarden is not set up")
         return
     photos = [(p["photo_id"], p["organ"]) for p in msg["photos"]]
-    language = hass.config.language
+    language = msg.get("language") or hass.config.language
 
     async def identify() -> dict[str, Any]:
         result = await service.async_identify(msg["plant_id"], photos, language)

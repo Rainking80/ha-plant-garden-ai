@@ -147,6 +147,7 @@ describe("pg-ai-panel", () => {
         { photo_id: "P2", organ: "auto" },
         { photo_id: "P1", organ: "flower" },
       ],
+      language: "de",
     });
   });
 

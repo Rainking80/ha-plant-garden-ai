@@ -6,6 +6,18 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+## [0.7.0] - 2026-12-20
+
+### Added
+
+- 32 more languages: the panel and the Home Assistant texts now ship in 34
+  languages (previously only English and German), including Russian, Ukrainian,
+  French, Spanish, Portuguese, Japanese, Korean, Chinese (Simplified and
+  Traditional), Hindi, Bengali, Vietnamese, Thai, Indonesian, Malay, Arabic and
+  Turkish. AI answers follow the user's Home Assistant language through a
+  single English prompt template with an explicit language instruction, and
+  Pl@ntNet common names use the language list fetched from Pl@ntNet.
+
 ## [0.6.1] - 2026-12-01
 
 ### Changed
