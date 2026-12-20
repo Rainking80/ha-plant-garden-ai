@@ -1,0 +1,454 @@
+{
+  "title": "Autogarden",
+  "config": {
+    "step": {
+      "user": {
+        "title": "Thiết lập vườn của bạn",
+        "description": "Autogarden thêm công cụ lập kế hoạch vườn vào thanh bên. Các nhà cung cấp AI và nguồn thời tiết có thể được thêm sau.",
+        "data": {
+          "garden_name": "Tên vườn"
+        },
+        "data_description": {
+          "garden_name": "Hiển thị trên thanh bên và trên thiết bị vườn."
+        }
+      }
+    },
+    "error": {
+      "name_required": "Vui lòng nhập tên."
+    },
+    "abort": {
+      "single_instance_allowed": "Autogarden đã được thiết lập."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Cài đặt",
+        "data": {
+          "max_runtime_hours": "Cảnh báo sau thời gian chạy",
+          "ai_identify": "AI cho ảnh (nhận dạng)",
+          "ai_text": "AI cho văn bản (mẹo, trò chuyện)",
+          "ai_budget": "Ngân sách AI hàng tháng (0 = không dùng)",
+          "ai_budget_stop": "Dừng gọi AI khi hết ngân sách",
+          "usd_eur": "Tỷ giá cố định USD sang EUR (0 = hiển thị USD)",
+          "ai_debug": "Lưu các câu lệnh và câu trả lời trong nhật ký AI",
+          "ai_retention_days": "Giữ các lần gọi AI đơn lẻ trong",
+          "weekly_check": "Kiểm tra vườn hàng tuần bằng AI",
+          "context_tokens_diagnose": "Kích thước ngữ cảnh cho chẩn đoán",
+          "context_tokens_tips": "Kích thước ngữ cảnh cho mẹo",
+          "context_tokens_chat": "Kích thước ngữ cảnh cho trò chuyện",
+          "ai_auto_identify": "Tự động nhận dạng cây mới sau khi tải ảnh lên",
+          "research_schedule": "Tự nghiên cứu cây trồng",
+          "weather_alerts": "Cảnh báo thời tiết",
+          "photo_compare": "So sánh ảnh mới với ảnh trước đó",
+          "camera_check": "Kiểm tra ảnh camera hàng tuần",
+          "ai_image": "Nhà cung cấp AI tạo ảnh (vườn mơ)",
+          "ai_image_model": "Mô hình ảnh"
+        },
+        "data_description": {
+          "max_runtime_hours": "Nếu khu vực tưới chạy quá lâu, sẽ có thông báo dưới mục Sửa chữa (ví dụ: van bị kẹt).",
+          "ai_budget": "Tính bằng euro nếu có đặt mức phí, nếu không thì bằng đô la Mỹ. Sẽ có thông báo khi đạt 80 %.",
+          "ai_debug": "Chỉ dùng để khắc phục sự cố; lời nhắc có thể chứa chi tiết cây trồng.",
+          "ai_retention_days": "Các lần gọi cũ được lưu dưới dạng tổng hàng ngày.",
+          "weekly_check": "Mỗi thứ Hai lúc 8:00, AI xem vườn và đưa ra lời khuyên. Có tốn phí; áp dụng ngân sách.",
+          "context_tokens_diagnose": "Khoảng bao nhiêu token dữ liệu vườn AI có thể nhận (thời tiết, cân bằng nước, nhiệm vụ, vấn đề). Nhiều ngữ cảnh tốn nhiều hơn.",
+          "ai_auto_identify": "Chỉ áp dụng cho cây chưa có tên khoa học. Mỗi lần nhận dạng là một lần gọi AI có chi phí; áp dụng ngân sách.",
+          "research_schedule": "Trợ lý tra cứu cách chăm sóc, sâu bệnh, độc tính và hơn thế nữa cho một cây khi chưa có kiến thức - trên web với Claude, Gemini hoặc OpenRouter, nếu không thì từ Wikipedia - và lưu lại. Mỗi lần tra cứu tốn phí; áp dụng ngân sách. Các cây đã có kiến thức sẽ không được tra cứu lại.",
+          "weather_alerts": "Thông báo về việc cần làm khi có sương giá dưới ngưỡng cây, nắng nóng, bão, mưa lớn, hoặc thời tiết có nguy cơ gây bệnh và ốc sên. Không dùng AI, không tốn phí.",
+          "photo_compare": "Sau khi tải ảnh lên, AI so sánh với ảnh trước đó của cây (tăng trưởng, đổi màu, sâu bệnh) và mở vấn đề nếu có gì bất thường. Mỗi lần so sánh là một lần gọi AI có chi phí; áp dụng ngân sách.",
+          "camera_check": "Cây có camera sẽ được chụp ảnh mỗi ngày lúc trưa (miễn phí, không dùng AI). Với tùy chọn này, AI sẽ so sánh ảnh camera mới nhất với ảnh trước đó mỗi thứ Hai và mở vấn đề nếu có gì bất thường. Mỗi lần kiểm tra là một lần gọi AI có chi phí; áp dụng ngân sách.",
+          "ai_image": "Tạo ảnh vườn mơ. Chỉ OpenAI, Google Gemini và OpenRouter làm được; nếu không chọn được thì dùng cái đầu tiên. Một ảnh tốn vài xu - bảng điều khiển hiển thị ước tính trước mỗi lần tạo.",
+          "ai_image_model": "Để trống để dùng mặc định (gpt-image-2, gemini-nano-banana-2.1, hoặc openai/gpt-image-2 trên OpenRouter). Mô hình không có giá trên trang Tech sẽ hiển thị chi phí không xác định."
+        }
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "water_total": {
+        "name": "Lượng nước nhận được"
+      },
+      "water_today": {
+        "name": "Lượng nước hôm nay"
+      },
+      "last_watering": {
+        "name": "Lần tưới gần nhất"
+      },
+      "runtime_today": {
+        "name": "Thời gian chạy hôm nay"
+      },
+      "zone_water_today": {
+        "name": "Lượng nước hôm nay"
+      },
+      "deficit": {
+        "name": "Thiếu nước trong đất"
+      },
+      "recommended_runtime": {
+        "name": "Thời gian chạy khuyến nghị"
+      },
+      "et0_today": {
+        "name": "Lượng bay hơi ET₀ hôm nay"
+      },
+      "rain_today": {
+        "name": "Mưa hôm nay"
+      },
+      "rain_forecast": {
+        "name": "Mưa ngày mai"
+      },
+      "ai_cost_month": {
+        "name": "Chi phí AI tháng này"
+      },
+      "ai_tokens_month": {
+        "name": "Token AI tháng này"
+      },
+      "ai_requests_today": {
+        "name": "Yêu cầu AI hôm nay"
+      },
+      "open_tasks": {
+        "name": "Công việc đang mở"
+      },
+      "health": {
+        "name": "Tình trạng",
+        "state": {
+          "healthy": "Khỏe",
+          "watch": "Theo dõi",
+          "problem": "Lỗi",
+          "dead": "Hỏng",
+          "removed": "Đã xóa"
+        }
+      }
+    },
+    "binary_sensor": {
+      "needs_water": {
+        "name": "Cần nước"
+      },
+      "irrigation_recommended": {
+        "name": "Nên tưới"
+      },
+      "problem": {
+        "name": "Lỗi"
+      }
+    },
+    "todo": {
+      "tasks": {
+        "name": "Việc làm vườn"
+      }
+    }
+  },
+  "issues": {
+    "long_run": {
+      "title": "Vùng tưới {zone} đã chạy trong {hours} h",
+      "description": "{entity} đã chạy {hours} giờ. Kiểm tra xem van có bị kẹt không. Autogarden không tự động ngắt bất cứ thứ gì. Thông báo này sẽ biến mất khi vùng ngừng hoạt động."
+    },
+    "budget_warning": {
+      "title": "Đã dùng 80 % ngân sách AI tháng",
+      "description": "Autogarden đã chi {spent} trên {budget} {currency} cho AI tháng này."
+    },
+    "budget_exceeded": {
+      "title": "Hết ngân sách AI tháng",
+      "description": "Autogarden đã chi {spent} trên {budget} {currency} cho AI tháng này. Với tùy chọn dừng được bật, sẽ không có yêu cầu AI nào được thực hiện cho đến tháng sau."
+    },
+    "ai_auth": {
+      "title": "Nhà cung cấp AI {provider}: khóa bị từ chối",
+      "description": "Nhà cung cấp không chấp nhận khóa. Mở Autogarden trong Cài đặt → Thiết bị & dịch vụ, chọn nhà cung cấp và \"Khóa hoặc mô hình mới\". Thông báo sẽ biến mất sau lần gọi thành công tiếp theo hoặc kiểm tra kết nối."
+    },
+    "missing_entity": {
+      "title": "Vùng tưới {zone}: thiếu thực thể",
+      "description": "Vùng này liên kết với {entities} nhưng không còn tồn tại. Các lần chạy của vùng này không được ghi lại. Mở kế hoạch vườn ở chế độ chỉnh sửa và liên kết lại vùng (hoặc xóa nó)."
+    }
+  },
+  "exceptions": {
+    "not_loaded": {
+      "message": "Autogarden chưa được thiết lập."
+    },
+    "not_plant_or_zone": {
+      "message": "{device_id} không phải là cây trồng hay vùng tưới của Autogarden."
+    },
+    "liters_needed": {
+      "message": "Vui lòng nhập lượng lít cho cây trồng."
+    },
+    "minutes_needed": {
+      "message": "Vui lòng nhập số phút cho vùng tưới."
+    },
+    "no_photos": {
+      "message": "Cây này chưa có ảnh nào."
+    },
+    "ai_failed": {
+      "message": "Lệnh AI thất bại: {error}"
+    },
+    "photo_source": {
+      "message": "Cung cấp đường dẫn tệp hoặc camera, không cung cấp cả hai."
+    },
+    "path_not_allowed": {
+      "message": "{path} không nằm trong thư mục mà Home Assistant có thể đọc (allowlist_external_dirs)."
+    }
+  },
+  "services": {
+    "log_watering": {
+      "name": "Ghi lại tưới nước",
+      "description": "Ghi lại lượng nước mà Autogarden không tự ghi nhận: lít/cây (bình tưới) hoặc phút/vùng (ví dụ: bằng vòi).",
+      "fields": {
+        "device_id": {
+          "name": "Cây trồng hoặc vùng",
+          "description": "Thiết bị Autogarden: cây trồng và/hoặc vùng tưới."
+        },
+        "liters": {
+          "name": "Lít/cây",
+          "description": "Cho mỗi cây được chọn."
+        },
+        "minutes": {
+          "name": "Phút",
+          "description": "Thời gian chạy cho mỗi vùng được chọn; lượng nước tính theo tốc độ mưa của vùng."
+        },
+        "note": {
+          "name": "Ghi chú",
+          "description": "Tùy chọn."
+        }
+      }
+    },
+    "refresh_weather": {
+      "name": "Làm mới thời tiết",
+      "description": "Lấy thời tiết hiện tại (hoặc theo giờ) và tính toán lại cân bằng nước."
+    },
+    "identify_plant": {
+      "name": "Nhận dạng cây trồng",
+      "description": "Nhận dạng cây từ ảnh mới nhất bằng AI đã cấu hình (tốn token). Các gợi ý sẽ hiển thị trên trang cây.",
+      "fields": {
+        "device_id": {
+          "name": "Cây",
+          "description": "Một cây trong Autogarden."
+        },
+        "photos": {
+          "name": "Ảnh",
+          "description": "Số lượng ảnh mới nhất (1 đến 3)."
+        }
+      }
+    },
+    "ask_assistant": {
+      "name": "Hỏi trợ lý vườn",
+      "description": "Hỏi AI về vườn hoặc một cây cụ thể. Câu trả lời sẽ được lưu trong lịch sử trò chuyện. Tốn phí; áp dụng ngân sách.",
+      "fields": {
+        "question": {
+          "name": "Câu hỏi",
+          "description": "Bạn muốn biết điều gì."
+        },
+        "device_id": {
+          "name": "Cây",
+          "description": "Hỏi về cây này (nếu không thì hỏi về cả vườn)."
+        }
+      }
+    },
+    "create_task": {
+      "name": "Tạo công việc",
+      "description": "Thêm công việc cho vườn; nó cũng sẽ xuất hiện trong danh sách việc cần làm của Vườn.",
+      "fields": {
+        "title": {
+          "name": "Tiêu đề",
+          "description": "Việc cần làm là gì."
+        },
+        "kind": {
+          "name": "Loại",
+          "description": "Loại công việc."
+        },
+        "device_id": {
+          "name": "Cây",
+          "description": "Cây liên quan đến công việc này."
+        },
+        "due": {
+          "name": "Hạn",
+          "description": "Ngày đến hạn."
+        },
+        "repeat_every": {
+          "name": "Lặp lại sau",
+          "description": "Lặp lại sau số ngày hoặc tuần này (tính từ ngày hoàn thành)."
+        },
+        "repeat_unit": {
+          "name": "Đơn vị",
+          "description": "Ngày hoặc tuần."
+        },
+        "notes": {
+          "name": "Ghi chú",
+          "description": "Chi tiết."
+        }
+      }
+    },
+    "add_photo": {
+      "name": "Thêm ảnh",
+      "description": "Thêm ảnh cho cây từ tệp hoặc ảnh chụp bằng camera. Gắn thẻ vấn đề để mở báo cáo sự cố.",
+      "fields": {
+        "device_id": {
+          "name": "Cây",
+          "description": "Cây trong ảnh."
+        },
+        "file_path": {
+          "name": "Tệp",
+          "description": "Đường dẫn đến tệp JPEG, PNG, WebP hoặc HEIC trong thư mục mà Home Assistant có thể đọc."
+        },
+        "camera_entity_id": {
+          "name": "Camera",
+          "description": "Chụp ảnh từ camera này thay thế."
+        },
+        "tags": {
+          "name": "Thẻ",
+          "description": "Ví dụ: vấn đề, hoa."
+        },
+        "note": {
+          "name": "Ghi chú",
+          "description": "Một ghi chú ngắn."
+        }
+      }
+    }
+  },
+  "config_subentries": {
+    "weather": {
+      "entry_type": "Nguồn thời tiết",
+      "initiate_flow": {
+        "user": "Thêm nguồn thời tiết",
+        "reconfigure": "Thay đổi cảm biến"
+      },
+      "step": {
+        "user": {
+          "title": "Nguồn thời tiết",
+          "description": "Mưa và bay hơi quyết định cân bằng nước cho cây. Cảm biến của bạn ưu tiên hơn dịch vụ thời tiết; dịch vụ bổ sung các khoảng trống và cung cấp dự báo.",
+          "data": {
+            "source": "Nguồn"
+          }
+        },
+        "service": {
+          "title": "{service}",
+          "description": "{service} nhận tọa độ gần đúng của vườn ({latitude}, {longitude}, khoảng 1 km) mỗi giờ, không gì khác. Gửi để kiểm tra kết nối."
+        },
+        "sensors": {
+          "title": "Cảm biến của bạn",
+          "description": "Dữ liệu các ngày trước lấy từ thống kê dài hạn, vì vậy cảm biến cần lớp trạng thái. Mưa và ET₀ có thể là bộ đếm hoặc giá trị hàng ngày. Chọn ít nhất một.",
+          "data": {
+            "rain_entity": "Mưa (mm)",
+            "et0_entity": "Bốc hơi ET₀ (mm)",
+            "temperature_entity": "Nhiệt độ",
+            "humidity_entity": "Độ ẩm",
+            "wind_entity": "Tốc độ gió (khoảng 2 m)",
+            "radiation_entity": "Bức xạ mặt trời (W/m²)",
+            "weather_entity": "Thực thể thời tiết cho dự báo"
+          }
+        }
+      },
+      "error": {
+        "cannot_connect": "Dịch vụ không trả về dữ liệu thời tiết cho địa điểm này.",
+        "no_sensor": "Vui lòng chọn ít nhất một cảm biến hoặc một thực thể thời tiết."
+      },
+      "abort": {
+        "already_configured": "Dịch vụ thời tiết này đã được thêm.",
+        "nothing_to_configure": "Dịch vụ thời tiết không có cài đặt.",
+        "reconfigure_successful": "Cảm biến đã được cập nhật."
+      }
+    },
+    "ai": {
+      "entry_type": "Nhà cung cấp AI",
+      "initiate_flow": {
+        "user": "Thêm nhà cung cấp AI",
+        "reconfigure": "Khóa hoặc mô hình mới"
+      },
+      "step": {
+        "user": {
+          "title": "Nhà cung cấp AI",
+          "description": "AI nhận dạng cây từ ảnh và gợi ý chăm sóc. Chỉ gọi khi bạn bắt đầu. Gửi: ảnh bạn chọn, chi tiết cây (tên, loại, ghi chú của bạn không bao gồm) và mùa cùng bán cầu. Không bao giờ gửi vị trí chính xác, tên người hoặc ID thực thể Home Assistant. Mọi lần gọi đều được ghi lại với token và chi phí trên trang kỹ thuật.",
+          "data": {
+            "kind": "Nhà cung cấp"
+          }
+        },
+        "ai_task": {
+          "title": "Nhiệm vụ AI Home Assistant",
+          "description": "Sử dụng AI đã được thiết lập trong Home Assistant (không có khóa riêng). Không báo cáo token, nên chi phí hiển thị là không xác định.",
+          "data": {
+            "entity_id": "Thực thể nhiệm vụ AI"
+          }
+        },
+        "openai": {
+          "title": "Dịch vụ tương thích OpenAI",
+          "description": "OpenAI, OpenRouter (báo cáo chi phí mỗi lần gọi), Ollama hoặc LM Studio trên mạng của bạn, hoặc bất kỳ máy chủ tương thích OpenAI nào khác.",
+          "data": {
+            "preset": "Dịch vụ",
+            "base_url": "URL cơ sở (chỉ dùng cho máy chủ khác)",
+            "api_key": "Khóa API (không cần cho máy chủ cục bộ)"
+          }
+        },
+        "key": {
+          "title": "{provider}",
+          "description": "Khóa được lưu trong Home Assistant và sẽ không hiển thị lại. Hệ thống sẽ kiểm tra bằng một lệnh không tốn chi phí.",
+          "data": {
+            "api_key": "Khóa API"
+          }
+        },
+        "model": {
+          "title": "Mô hình",
+          "description": "Chọn mô hình có khả năng hiểu ảnh. Bạn có thể gán nhà cung cấp cho các tính năng trong tùy chọn tích hợp.",
+          "data": {
+            "model": "Mô hình"
+          }
+        }
+      },
+      "error": {
+        "invalid_auth": "Khóa không hợp lệ.",
+        "cannot_connect": "Không kết nối được hoặc nhận lỗi từ dịch vụ.",
+        "invalid_url": "Vui lòng nhập địa chỉ http:// hoặc https://."
+      },
+      "abort": {
+        "reconfigure_successful": "Nhà cung cấp đã được cập nhật."
+      }
+    }
+  },
+  "selector": {
+    "weather_source": {
+      "options": {
+        "open_meteo": "Open-Meteo (toàn cầu, không cần khóa)",
+        "bright_sky": "Bright Sky – DWD (Đức, không cần khóa)",
+        "home_assistant": "Cảm biến tự tạo trong Home Assistant"
+      }
+    },
+    "ai_kind": {
+      "options": {
+        "ha_ai_task": "Nhiệm vụ AI Home Assistant (sử dụng tích hợp AI bạn đã có)",
+        "openai_compatible": "Tương thích OpenAI (OpenAI, OpenRouter, Ollama, LM Studio …)",
+        "anthropic": "Anthropic Claude",
+        "gemini": "Google Gemini",
+        "plantnet": "Pl@ntNet (chỉ nhận dạng loài, 500 miễn phí/ngày)"
+      }
+    },
+    "ai_preset": {
+      "options": {
+        "openai": "OpenAI",
+        "openrouter": "OpenRouter",
+        "ollama": "Ollama (cục bộ)",
+        "lmstudio": "LM Studio (cục bộ)",
+        "custom": "Máy chủ khác"
+      }
+    },
+    "task_kind": {
+      "options": {
+        "water": "Tưới nước",
+        "fertilize": "Bón phân",
+        "prune": "Tỉa cành",
+        "repot": "Chuyển chậu",
+        "pest_check": "Kiểm tra sâu bệnh",
+        "harvest": "Thu hoạch",
+        "photo": "Chụp ảnh",
+        "other": "Khác"
+      }
+    },
+    "repeat_unit": {
+      "options": {
+        "days": "Ngày",
+        "weeks": "Tuần"
+      }
+    },
+    "research_schedule": {
+      "options": {
+        "off": "Tắt (chỉ khi tôi hỏi)",
+        "weekly": "Một cây mỗi tuần",
+        "daily": "Một cây mỗi ngày",
+        "three_daily": "Ba cây mỗi ngày",
+        "hourly": "Một cây mỗi giờ"
+      }
+    }
+  }
+}

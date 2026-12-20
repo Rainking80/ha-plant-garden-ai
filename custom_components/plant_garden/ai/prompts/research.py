@@ -124,4 +124,5 @@ def tidy_text(language: str, plant: dict[str, Any], season: str, notes: str) -> 
 
 
 def tidy_system(language: str, *, web: bool) -> str:
-    return TIDY_SYSTEM[language].format(extra="" if web else TIDY_EXTRA[language])
+    from ...languages import localized_system
+    return localized_system(TIDY_SYSTEM, language).format(extra="" if web else TIDY_EXTRA[language])

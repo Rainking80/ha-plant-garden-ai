@@ -179,7 +179,7 @@ sensors and offers recommendations as entities for your own automations.
 - Export the garden as a JSON file and import it into another Home Assistant – at
   the same place on the map.
 
-The interface is available in English and German.
+The interface is available in 34 languages (English, German, French, Spanish, Portuguese, Italian, Dutch, Polish, Czech, Slovak, Slovenian, Croatian, Hungarian, Romanian, Bulgarian, Greek, Danish, Swedish, Finnish, Norwegian, Ukrainian, Russian, Chinese (Simplified and Traditional), Japanese, Korean, Hindi, Bengali, Vietnamese, Thai, Indonesian, Malay, Arabic and Turkish). AI answers follow the language of your Home Assistant profile, using a single English prompt template with an explicit language instruction.
 
 | Plants | A plant's page | Water & weather | AI costs |
 |---|---|---|---|

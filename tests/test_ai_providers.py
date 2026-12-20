@@ -412,8 +412,7 @@ def test_tolerant_json() -> None:
     assert cleaned["candidates"] == [
         {
             "scientific_name": "Rosa canina",
-            "common_name_de": None,
-            "common_name_en": None,
+            "common_name": None,
             "variety": None,
             "family": None,
             "confidence": 1.0,

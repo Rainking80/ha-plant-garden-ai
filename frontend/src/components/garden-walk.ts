@@ -217,11 +217,7 @@ export class PgGardenWalk extends PgElement {
           true,
         );
         const top = result.result?.candidates[0];
-        const name =
-          result.named && top
-            ? ((this.language === "de" ? top.common_name_de : top.common_name_en) ??
-              top.scientific_name)
-            : plant.name;
+        const name = result.named && top ? (top.common_name ?? top.scientific_name) : plant.name;
         this._patch(key, {
           step: "done",
           named: Boolean(result.named),

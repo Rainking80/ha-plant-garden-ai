@@ -1,0 +1,454 @@
+{
+  "title": "Autogarden",
+  "config": {
+    "step": {
+      "user": {
+        "title": "Nastavite vrt",
+        "description": "Autogarden dodaja načrtovalec vrta v bočno vrstico. Ponudniki AI in viri vremenskih napotkov se lahko dodajo kasneje.",
+        "data": {
+          "garden_name": "Ime vrta"
+        },
+        "data_description": {
+          "garden_name": "Prikazano v bočni vrstici in na napravi vrta."
+        }
+      }
+    },
+    "error": {
+      "name_required": "Prosim, vnesite ime."
+    },
+    "abort": {
+      "single_instance_allowed": "Autogarden je že nastavljen."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Nastavitve",
+        "data": {
+          "max_runtime_hours": "Opozorilo po času delovanja",
+          "ai_identify": "AI za fotografije (identifikacija)",
+          "ai_text": "AI za besedilo (nasvete, pogovor)",
+          "ai_budget": "Mesečni AI proračun (0 = ni)",
+          "ai_budget_stop": "Prepreči AI klicje, ko je proračun porabljen",
+          "usd_eur": "Fiksna stopnja ameriškega dolara v evre (0 = prikaži dolare)",
+          "ai_debug": "Shrani besede in odgovore v AI dnevnik",
+          "ai_retention_days": "Ohraniti enostavne AI klicje za",
+          "weekly_check": "Nedeljski pregled vrta s pomočjo AI",
+          "context_tokens_diagnose": "Velikost konteksta za diagnozo",
+          "context_tokens_tips": "Velikost konteksta za nasvete",
+          "context_tokens_chat": "Velikost konteksta za pogovor",
+          "ai_auto_identify": "Identifikacija novih rastlin po nalošitvi fotografije",
+          "research_schedule": "Samostojno raziskovanje rastlin",
+          "weather_alerts": "Vremenski napotki",
+          "photo_compare": "Primerjaj nove fotografije s prejšnjimi",
+          "camera_check": "Tedelje slike z kamere na tednu",
+          "ai_image": "AI ponudnik za slike (sanativ vrt)",
+          "ai_image_model": "Model slike"
+        },
+        "data_description": {
+          "max_runtime_hours": "Če se zonastrojenje vzdržuje dlje, se prikaže obvestilo pod popravili (npr. zablokiran ventil).",
+          "ai_budget": "V evrih, če je določena stopnja, sicer v ameriških dolarjih. Obvestilo se prikaže pri 80 %.",
+          "ai_debug": "Samo za odpravljanje težav; v povpraševanju lahko so podrobnosti o rastlinah.",
+          "ai_retention_days": "Starejše pozivi se shranijo kot dnevni zbroji.",
+          "weekly_check": "Vsak ponedeljek ob 8:00 AI preveri vrt in da podatke. To stane denar; velja proračun.",
+          "context_tokens_diagnose": "Približno koliko tokenov podatkov o vrtu lahko AI prejme (klima, vodni bilance, naloge, težave). Več konteksta pomeni več stroškov.",
+          "ai_auto_identify": "Samo za rastline, ki še niso imele botaničnega imena. Vsaka identifikacija je AI poziv s stroški, velja proračun.",
+          "research_schedule": "Asistent pretrajuje negojno o skrbi, škodljivcih, toksičnosti in več za eno rastlino naenkrat – na spletu z Claude, Gemini ali OpenRouter, sicer z Wikipedije – in to shranjuje. Vsaka raziskava stane denar; velja proračun. Rastline, ki imajo znanje, se ne raziskujejo znova.",
+          "weather_alerts": "Obvestilo o tem, kaj storiti pri mrznem pod limitom rastline, topli, boji, močnem dežju ali vremenskih napovedih za bolezni rastlin in sluge. Brez AI, brez stroškov.",
+          "photo_compare": "Po nalošitvi slike AI primerja sliko s prejšnjo sliko rastline (rast, barvna sprememba, škodljivi organizmi) in odpre težavo, če je nekaj narobe.",
+          "camera_check": "Rastline z kamero dobijo sliko vsak dan ob uri (brezplačno, brez AI). Con s tem možnostjo AI vsak ponedeljek primerja najnovo sliko kamere s prejšnjo in odpre težavo, če je nekaj narobe. Vsak pregled je AI poziv s stroški, velja proračun.",
+          "ai_image": "Ustvarja slike sanativega vrta. Samo OpenAI, Google Gemini in OpenRouter lahko; brez izbire se uporablja prvi. Slika stane nekaj centov – panel prikazuje oceno pred vsako.",
+          "ai_image_model": "Pustite prazno za podaljšano (gpt-image-2, gemini-nano-banana-2.1 ali openai/gpt-image-2 na OpenRouter). Model brez cene na strani Tech prikazuje neznan strošek."
+        }
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "water_total": {
+        "name": "Skupno dobrena voda"
+      },
+      "water_today": {
+        "name": "Voda danes"
+      },
+      "last_watering": {
+        "name": "Zadnje zalivanje"
+      },
+      "runtime_today": {
+        "name": "Čas delovanja danes"
+      },
+      "zone_water_today": {
+        "name": "Voda danes v zonah"
+      },
+      "deficit": {
+        "name": "Deficit vode v zemlji"
+      },
+      "recommended_runtime": {
+        "name": "Priporočen čas delovanja"
+      },
+      "et0_today": {
+        "name": "Isparitev ET₀ danes"
+      },
+      "rain_today": {
+        "name": "Danes dan"
+      },
+      "rain_forecast": {
+        "name": "Danes jutri"
+      },
+      "ai_cost_month": {
+        "name": "AI stroški tega meseca"
+      },
+      "ai_tokens_month": {
+        "name": "AI tokeni tega meseca"
+      },
+      "ai_requests_today": {
+        "name": "AI zahteve danes"
+      },
+      "open_tasks": {
+        "name": "Osebne naloge"
+      },
+      "health": {
+        "name": "Zdravje",
+        "state": {
+          "healthy": "Zdravo",
+          "watch": "Nadzor",
+          "problem": "Problem",
+          "dead": "Prekinjeno",
+          "removed": "Odstranjeno"
+        }
+      }
+    },
+    "binary_sensor": {
+      "needs_water": {
+        "name": "Potrebuje vodo"
+      },
+      "irrigation_recommended": {
+        "name": "Priporočena zaliva"
+      },
+      "problem": {
+        "name": "Problem"
+      }
+    },
+    "todo": {
+      "tasks": {
+        "name": "Naloge v vrtu"
+      }
+    }
+  },
+  "issues": {
+    "long_run": {
+      "title": "Zona zalivanja {zone} je delovala {hours} h",
+      "description": "{entity} je deloval {hours} ur. Preverite, ali je ventil zablokiran. Autogarden nikoli sam ne preklopi. To obvestilo se bo odstranilo, ko je zona ponovno izključena."
+    },
+    "budget_warning": {
+      "title": "80 % mesečnega AI proračuna porabljeno",
+      "description": "Autogarden je tega meseca porabil {spent} od {budget} {currency} za AI."
+    },
+    "budget_exceeded": {
+      "title": "Mesečni AI proračun porabljen",
+      "description": "Autogarden je tega meseca porabil {spent} od {budget} {currency} za AI. Z opcijo za prenehanje je vklopljena, ne bodo več izvedeni AI klici do naslednjega meseca."
+    },
+    "ai_auth": {
+      "title": "AI ponudnik {provider}: ključ zavržen",
+      "description": "Ponudnik ni sprejel ključa. Odprite Autogarden pod Nastavitve → Naprave in storitve, izberite ponudnika in 'Nov ključ ali model'. Obvestilo se bo odstranilo po naslednjem uspešnem klicu ali preizkuši. "
+    },
+    "missing_entity": {
+      "title": "Zona navadjanja {zone}: entiteta ni",
+      "description": "Zona je povezana z {entities}, ki ne obstaja več. Izvedbe te zone niso zabeležene. Odprite načrt vrtca v režimi ureditve in ponovno povežite zono (ali jo odstranite)."
+    }
+  },
+  "exceptions": {
+    "not_loaded": {
+      "message": "Autogarden ni nastavljen."
+    },
+    "not_plant_or_zone": {
+      "message": "{device_id} ni rastlina niti navadajna zona Autogardena."
+    },
+    "liters_needed": {
+      "message": "Prosim, navedite litre za rastline."
+    },
+    "minutes_needed": {
+      "message": "Prosim, navedite minute za navadjane zone."
+    },
+    "no_photos": {
+      "message": "Ta rastlina še nima fotografij."
+    },
+    "ai_failed": {
+      "message": "Poziv AI je neuspel: {error}"
+    },
+    "photo_source": {
+      "message": "Navedite ali pot do datoteke ali kamero, ne oboje."
+    },
+    "path_not_allowed": {
+      "message": "{path} ni v temi, ki jo Home Assistant lahko prebere (allowlist_external_dirs)."
+    }
+  },
+  "services": {
+    "log_watering": {
+      "name": "Zabeleži navadjanje",
+      "description": "Zabeleži vodo, ki jo Autogarden ni sam obazil: litri na rastlino (vrčica) ali minute za zono (npr. z cevi).",
+      "fields": {
+        "device_id": {
+          "name": "Rastline ali zone",
+          "description": "Uredevci Autogardena: rastline in/ali navadjane zone."
+        },
+        "liters": {
+          "name": "Litri na rastlino",
+          "description": "Za vsako izbrano rastlino."
+        },
+        "minutes": {
+          "name": "Minute",
+          "description": "Čas trajanja za vsako izbrano zono; količina sledi stopnji prebivalstva zone."
+        },
+        "note": {
+          "name": "Opomba",
+          "description": "Oprečno."
+        }
+      }
+    },
+    "refresh_weather": {
+      "name": "Obnovi vremensko napoved",
+      "description": "Pobere najnovejše vremenske podatke (če ne v uri) in prebere vodno ravnovesje."
+    },
+    "identify_plant": {
+      "name": "Identificiraj rastlino",
+      "description": "Identificira rastlino na podlagi najnovejših fotografij z konfigurirano AI (stroški tokenov). Predlogi se pojavijo na strani rastline.",
+      "fields": {
+        "device_id": {
+          "name": "Roza",
+          "description": "Roza iz Autogardena."
+        },
+        "photos": {
+          "name": "Fotografije",
+          "description": "Koliko najnovejših fotografij (1 do 3)."
+        }
+      }
+    },
+    "ask_assistant": {
+      "name": "Vprašaj vrtni asistenta",
+      "description": "Vpraša AI o vrtu ali o eni rozi. Odgovor se vrne in ohrani v zgodovino pogovora. Stane denar; velja proračun.",
+      "fields": {
+        "question": {
+          "name": "Vprašanje",
+          "description": "Kaj želite vedeti."
+        },
+        "device_id": {
+          "name": "Roza",
+          "description": "Vprašajte o tej rozi (če ne, o celotnem vrtu)."
+        }
+      }
+    },
+    "create_task": {
+      "name": "Ustvarj nalogo",
+      "description": "Dodaja vrtno nalogo; pojavi se tudi v seznamu opraviljenih vrtnih nalog.",
+      "fields": {
+        "title": {
+          "name": "Naslov",
+          "description": "Kaj mora biti storjeno."
+        },
+        "kind": {
+          "name": "Vrsta",
+          "description": "Vrsta dela."
+        },
+        "device_id": {
+          "name": "Roza",
+          "description": "Roza, za katero je naloga."
+        },
+        "due": {
+          "name": "Rok",
+          "description": "Dan, do katerega je rok."
+        },
+        "repeat_every": {
+          "name": "Ponovi vsak",
+          "description": "Ponovi po tem številu dni ali tednov (šteje se od danesa, ko je bilo storjeno)."
+        },
+        "repeat_unit": {
+          "name": "Edinica",
+          "description": "Dni ali tedni."
+        },
+        "notes": {
+          "name": "Opombe",
+          "description": "Podrobnosti."
+        }
+      }
+    },
+    "add_photo": {
+      "name": "Dodaj sliko",
+      "description": "Dodaja sliko na rastlino iz datoteke ali snemka kamere. Označite z težavo, da se odpre težava.",
+      "fields": {
+        "device_id": {
+          "name": "Rastlina",
+          "description": "Rastlina, ki jo slika prikazuje."
+        },
+        "file_path": {
+          "name": "Datoteka",
+          "description": "Pot do JPEG, PNG, WebP ali HEIC datoteke v mapi, ki jo Home Assistant lahko prebere."
+        },
+        "camera_entity_id": {
+          "name": "Kamera",
+          "description": "Snemite sliko iz te kamere namesto tega."
+        },
+        "tags": {
+          "name": "Oznake",
+          "description": "npr. težava, cvet."
+        },
+        "note": {
+          "name": "Opomba",
+          "description": "Kratka opomba."
+        }
+      }
+    }
+  },
+  "config_subentries": {
+    "weather": {
+      "entry_type": "Vir vremenskih podatkov",
+      "initiate_flow": {
+        "user": "Dodaj vir vremenskih podatkov",
+        "reconfigure": "Spremeni senzorje"
+      },
+      "step": {
+        "user": {
+          "title": "Vir vremenskih podatkov",
+          "description": "Dež in izparljanje vplivata na vodno ravnovesje vaših rastlin. Vaši senzorji so boljši od vremenskih storitev; storitve zapolnjujejo praznine in prinašajo prognozo.",
+          "data": {
+            "source": "Vir"
+          }
+        },
+        "service": {
+          "title": "{service}",
+          "description": "{service} vsako uro prejema približno lokacijo vrtca ({latitude}, {longitude}, približno 1 km), nič več. Pošljite za testiranje povezave."
+        },
+        "sensors": {
+          "title": "Vaši senzorji",
+          "description": "Pretekli dani so iz dolgoročnih statistik, zato senzorji potrebujejo stanje klase. Dež in ET₀ lahko so števniki ali dnevne vrednosti. Izberite vsaj en.",
+          "data": {
+            "rain_entity": "Pad (mm)",
+            "et0_entity": "Isparitev ET₀ (mm)",
+            "temperature_entity": "Temperatura",
+            "humidity_entity": "Vlažnost",
+            "wind_entity": "Hitrost vetra (okoli 2 m)",
+            "radiation_entity": "Sončna zraka (W/m²)",
+            "weather_entity": "Vnebelskostna entiteta za prognozo"
+          }
+        }
+      },
+      "error": {
+        "cannot_connect": "Služba ni odgovorila z vremenskimi podatki za to mesto.",
+        "no_sensor": "Prosimo, izberite vsaj eno sensorje ali vnebelsko entiteto."
+      },
+      "abort": {
+        "already_configured": "Ta vremenska storitev je že dodana.",
+        "nothing_to_configure": "Vremenske storitve nimajo nastavitv.",
+        "reconfigure_successful": "Sensorji posodobljeni."
+      }
+    },
+    "ai": {
+      "entry_type": "AI ponudnik",
+      "initiate_flow": {
+        "user": "Dodaj AI ponudnika",
+        "reconfigure": "Nova ključna beseda ali model"
+      },
+      "step": {
+        "user": {
+          "title": "AI ponudnik",
+          "description": "AI prepozna rastline na fotografijah in predlaga oskrbo. Se sproži le, ko jo aktivirate. Pošiljano je: izbrane fotografije, podatki o rastlini (ime, kategorija, vaše opombe niso vključene) in sezona z półkrogom. Nikoli vaš točen naslov, imena ljudi ali ID entitet Home Assistant. Vsak klic je znotraj tehnične strani znotraj tokeni in stroški logiran.",
+          "data": {
+            "kind": "Ponudnik"
+          }
+        },
+        "ai_task": {
+          "title": "AI naloga Home Assistant",
+          "description": "Uporablja AI, ki je že nastavljen v Home Assistant (ne ima lastnega ključa). Ne poroča o tokenih, zato so stroški neznani.",
+          "data": {
+            "entity_id": "Entiteta AI naloge"
+          }
+        },
+        "openai": {
+          "title": "Služba kompatibilna z OpenAI",
+          "description": "OpenAI, OpenRouter (poroča strošek vsakega klica), Ollama ali LM Studio v vaši mreži ali vsak drug server kompatibilen z OpenAI.",
+          "data": {
+            "preset": "Služba",
+            "base_url": "Osnovna URL (lep za druge serverje)",
+            "api_key": "API ključ (ni potreben za lokalne serverje)"
+          }
+        },
+        "key": {
+          "title": "{provider}",
+          "description": "Ključ je shranjen v Home Assistant in se nikoli ponovno ne prikaže. Potrjuje ga klic, ki ne stane denarja.",
+          "data": {
+            "api_key": "API ključ"
+          }
+        },
+        "model": {
+          "title": "Model",
+          "description": "Izberite model, ki razume fotografije. Lahko ponazorite ponudnike na funkcije v možnostih integracije.",
+          "data": {
+            "model": "Model"
+          }
+        }
+      },
+      "error": {
+        "invalid_auth": "Ključ je zavržen.",
+        "cannot_connect": "Služba ni dosegljiva ali je odgovorila z napako.",
+        "invalid_url": "Vnesite naslov http:// ali https://."
+      },
+      "abort": {
+        "reconfigure_successful": "Ponazoritev ponudnika uspešna."
+      }
+    }
+  },
+  "selector": {
+    "weather_source": {
+      "options": {
+        "open_meteo": "Open-Meteo (po vsem svetu, brez ključa)",
+        "bright_sky": "Bright Sky – nemški meteorološki servis DWD (Nemčija, brez ključa)",
+        "home_assistant": "Moji senzorji v Home Assistant"
+      }
+    },
+    "ai_kind": {
+      "options": {
+        "ha_ai_task": "AI naloga Home Assistant (uporablja že obstoječo AI integracijo)",
+        "openai_compatible": "Compatible z OpenAI (OpenAI, OpenRouter, Ollama, LM Studio …)",
+        "anthropic": "Anthropic Claude",
+        "gemini": "Google Gemini",
+        "plantnet": "Pl@ntNet (lepo za identifikacijo vrst, 500 brezplačnih dnevno)"
+      }
+    },
+    "ai_preset": {
+      "options": {
+        "openai": "OpenAI",
+        "openrouter": "OpenRouter",
+        "ollama": "Ollama (lokalno)",
+        "lmstudio": "LM Studio (lokalno)",
+        "custom": "Drugi server"
+      }
+    },
+    "task_kind": {
+      "options": {
+        "water": "Navaditi",
+        "fertilize": "Gnojiti",
+        "prune": "Orezati",
+        "repot": "Pretlači",
+        "pest_check": "Preveriti škodljive",
+        "harvest": "Zberati",
+        "photo": "Fotografirati",
+        "other": "Drugro"
+      }
+    },
+    "repeat_unit": {
+      "options": {
+        "days": "Dni",
+        "weeks": "Tedni"
+      }
+    },
+    "research_schedule": {
+      "options": {
+        "off": "Izklopljeno (lepo, ko sem vprašal)",
+        "weekly": "Ena rastlina tedensko",
+        "daily": "Ena rastlina dnevno",
+        "three_daily": "Tri rastline dnevno",
+        "hourly": "Ena rastlina po uri"
+      }
+    }
+  }
+}

@@ -1,0 +1,454 @@
+{
+  "title": "Autogarden",
+  "config": {
+    "step": {
+      "user": {
+        "title": "Bahçenizi kurun",
+        "description": "Autogarden, kenar çubuğuna bir bahçe planlayıcısı ekler. Yapay zeka sağlayıcıları ve hava durumu kaynakları daha sonra eklenebilir.",
+        "data": {
+          "garden_name": "Bahçe adı"
+        },
+        "data_description": {
+          "garden_name": "Kenar çubuğunda ve bahçe cihazında gösterilir."
+        }
+      }
+    },
+    "error": {
+      "name_required": "Lütfen bir isim girin."
+    },
+    "abort": {
+      "single_instance_allowed": "Autogarden zaten kurulmuş."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Ayarlar",
+        "data": {
+          "max_runtime_hours": "Çalışma süresinden sonra uyar",
+          "ai_identify": "Fotoğraflar için yapay zeka (tanıma)",
+          "ai_text": "Metin için yapay zeka (ipuçları, sohbet)",
+          "ai_budget": "Aylık yapay zeka bütçesi (0 = yok)",
+          "ai_budget_stop": "Bütçe bittiğinde yapay zeka çağrılarını durdur",
+          "usd_eur": "Sabit ABD doları - euro kuru (0 = dolar göster)",
+          "ai_debug": "İstemleri ve cevapları yapay zeka günlüğünde sakla",
+          "ai_retention_days": "Keep single AI calls for",
+          "weekly_check": "Yapay zeka tarafından haftalık bahçe kontrolü",
+          "context_tokens_diagnose": "Teşhisler için bağlam boyutu",
+          "context_tokens_tips": "İpuçları için bağlam boyutu",
+          "context_tokens_chat": "Sohbet için bağlam boyutu",
+          "ai_auto_identify": "Fotoğraf yüklemesi sonrası yeni bitkileri otomatik tanıma",
+          "research_schedule": "Bitkileri kendi kendine araştır",
+          "weather_alerts": "Hava durumu uyarıları",
+          "photo_compare": "Yeni fotoğrafları önceki fotoğraflarla karşılaştır",
+          "camera_check": "Haftalık kamera fotoğraflarına göz atma",
+          "ai_image": "Fotoğraflar için yapay zeka sağlayıcısı (rüya bahçe)",
+          "ai_image_model": "Fotoğraf modeli"
+        },
+        "data_description": {
+          "max_runtime_hours": "Sulama bölgesi daha uzun çalışırsa, Onarım altında bir bildirim görünür (örneğin, sıkışmış bir vana).",
+          "ai_budget": "Oran belirlendiğinde euro, aksi takdirde ABD doları. %80'te bir bildirim görünür.",
+          "ai_debug": "Yalnızca sorun giderme için; istemler bitki detayları içerebilir.",
+          "ai_retention_days": "Daha eski çağrılar günlük toplamlar olarak saklanır.",
+          "weekly_check": "Her Pazartesi saat 8:00'de yapay zeka bahçeye bakar ve ipuçları verir. Para gerektirir; bütçe geçerlidir.",
+          "context_tokens_diagnose": "Yapay zekanın alabileceği bahçe verisi token sayısı yaklaşık olarak (hava durumu, su dengesi, görevler, sorunlar). Daha fazla bağlam daha fazla maliyetlidir.",
+          "ai_auto_identify": "Yalnızca henüz botanik adı olmayan bitkiler için. Her tanımlama maliyetli bir yapay zeka çağrısıdır; bütçe geçerlidir.",
+          "research_schedule": "Asistan, bilgi sahibi olmayan bir bitki için bakım, zararlılar, toksisite vb. konuları web'de Claude, Gemini veya OpenRouter'dan, aksi takdirde Wikipedia'dan araştırır ve kaydeder. Her araştırma para gerektirir; bütçe geçerlidir. Bilgisi olan bitkiler tekrar araştırılmaz.",
+          "weather_alerts": "Bitkinin limitinin altındaki don, sıcaklık, fırtına, şiddetli yağmur veya bitki hastalıkları ve salyangozlar için hava durumu olduğunda ne yapılacağına dair bir bildirim. Yapay zeka yok, maliyet yok.",
+          "photo_compare": "Bir fotoğraf yüklendikten sonra yapay zeka bunu bitkinin daha önceki bir fotoğrafıyla (büyüme, renk değişimi, zararlılar) karşılaştırır ve bir sorun varsa problem açar. Her karşılaştırma maliyetli bir yapay zeka çağrısıdır; bütçe geçerlidir.",
+          "camera_check": "Kamerası olan bitkiler her gün öğlen fotoğraf alır (ücretsiz, yapay zeka yok). Bu seçenekle yapay zeka her Pazartesi en yeni kamera fotoğrafını daha önceki bir fotoğrafla karşılaştırır ve bir sorun varsa problem açar. Her kontrol maliyetli bir yapay zeka çağrısıdır; bütçe geçerlidir.",
+          "ai_image": "Rüya bahçenin fotoğraflarını oluşturur. Yalnızca OpenAI, Google Gemini ve OpenRouter yapabilir; bir seçim yapılmazsa ilki kullanılır. Bir fotoğraf birkaç sent maliyetlidir - panel her birinden önce tahmini gösterir.",
+          "ai_image_model": "Varsayılan için boş bırakın (gpt-image-2, gemini-nano-banana-2.1 veya OpenRouter'da openai/gpt-image-2). Tech sayfasında fiyatı olmayan bir model bilinmeyen bir maliyet gösterir."
+        }
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "water_total": {
+        "name": "Alınan su"
+      },
+      "water_today": {
+        "name": "Bugünkü su"
+      },
+      "last_watering": {
+        "name": "Son sulama"
+      },
+      "runtime_today": {
+        "name": "Bugünkü çalışma süresi"
+      },
+      "zone_water_today": {
+        "name": "Bugünkü sulama"
+      },
+      "deficit": {
+        "name": "Toprak su açığı"
+      },
+      "recommended_runtime": {
+        "name": "Önerilen çalışma süresi"
+      },
+      "et0_today": {
+        "name": "Bugünkü buharlaşma ET₀"
+      },
+      "rain_today": {
+        "name": "Bugünkü yağış"
+      },
+      "rain_forecast": {
+        "name": "Yarınki yağış"
+      },
+      "ai_cost_month": {
+        "name": "Bu ay AI maliyeti"
+      },
+      "ai_tokens_month": {
+        "name": "Bu ay AI token'ı"
+      },
+      "ai_requests_today": {
+        "name": "Bugünkü AI istekleri"
+      },
+      "open_tasks": {
+        "name": "Açık görevler"
+      },
+      "health": {
+        "name": "Sağlık",
+        "state": {
+          "healthy": "Sağlıklı",
+          "watch": "İzlenmeli",
+          "problem": "Sorun var",
+          "dead": "Ölü",
+          "removed": "Kaldırıldı"
+        }
+      }
+    },
+    "binary_sensor": {
+      "needs_water": {
+        "name": "Suya ihtiyacı var"
+      },
+      "irrigation_recommended": {
+        "name": "Sulama önerilir"
+      },
+      "problem": {
+        "name": "Sorun"
+      }
+    },
+    "todo": {
+      "tasks": {
+        "name": "Bahçe görevleri"
+      }
+    }
+  },
+  "issues": {
+    "long_run": {
+      "title": "Sulama bölgesi {zone} {hours} saatten beri çalışıyor",
+      "description": "{entity} {hours} saattir açık. Vananın sıkışıp sıkışmadığını kontrol edin. Autogarden hiçbir şeyi kendi kendine kapatmaz. Bölge tekrar kapandığında bu bildirim kaybolur."
+    },
+    "budget_warning": {
+      "title": "Aylık AI bütçesinin %80'i kullanıldı",
+      "description": "Autogarden bu ay AI için {budget} {currency}'nin {spent} kadarını harcadı."
+    },
+    "budget_exceeded": {
+      "title": "Aylık AI bütçesi doldu",
+      "description": "Autogarden bu ay AI için {budget} {currency}'nin {spent} kadarını harcadı. Durdurma seçeneği açıkken, gelecek aya kadar daha fazla AI çağrısı yapılmaz."
+    },
+    "ai_auth": {
+      "title": "AI sağlayıcısı {provider}: anahtar reddedildi",
+      "description": "Sağlayıcı anahtarı kabul etmedi. Ayarlar → Cihazlar ve hizmetler altından Autogarden'ı açın, sağlayıcıyı seçin ve \"Yeni anahtar veya model\" deyin. Bir sonraki başarılı çağrı veya bağlantı testi sonrasında bildirim kaybolur."
+    },
+    "missing_entity": {
+      "title": "Sulama bölgesi {zone}: varlık eksik",
+      "description": "Bölge {entities} ile bağlantılı, bu artık mevcut değil. Bu bölgenin çalıştırmaları kaydedilmiyor. Bahçe planını düzenleme modunda açın ve bölgeyi tekrar bağlayın (veya kaldırın)."
+    }
+  },
+  "exceptions": {
+    "not_loaded": {
+      "message": "Autogarden kurulmamış."
+    },
+    "not_plant_or_zone": {
+      "message": "{device_id} ne bir bitki ne de Autogarden'ın bir sulama bölgesidir."
+    },
+    "liters_needed": {
+      "message": "Lütfen bitkiler için litre miktarını girin."
+    },
+    "minutes_needed": {
+      "message": "Lütfen sulama bölgeleri için dakika miktarını girin."
+    },
+    "no_photos": {
+      "message": "Bu bitkinin henüz fotoğrafı yok."
+    },
+    "ai_failed": {
+      "message": "Yapay zeka çağrısı başarısız oldu: {error}"
+    },
+    "photo_source": {
+      "message": "Ya bir dosya yolu ya da bir kamera verin, ikisi birden değil."
+    },
+    "path_not_allowed": {
+      "message": "{path} Home Assistant'ın okuyabileceği bir klasörde değil (allowlist_external_dirs)."
+    }
+  },
+  "services": {
+    "log_watering": {
+      "name": "Sulamayı kaydet",
+      "description": "Autogarden'ın kendisinin görmediği suyu kaydeder: bitki başına litre (sulama kabı) veya bölge için dakika (örneğin hortumla).",
+      "fields": {
+        "device_id": {
+          "name": "Bitkiler veya bölgeler",
+          "description": "Autogarden cihazları: bitkiler ve/veya sulama bölgeleri."
+        },
+        "liters": {
+          "name": "Bitki başına litre",
+          "description": "Seçilen her bitki için."
+        },
+        "minutes": {
+          "name": "Dakika",
+          "description": "Seçilen her bölge için çalışma süresi; miktar bölgenin yağış hızından çıkar."
+        },
+        "note": {
+          "name": "Not",
+          "description": "İsteğe bağlı."
+        }
+      }
+    },
+    "refresh_weather": {
+      "name": "Hava durumunu yenile",
+      "description": "Şu anki (aksi takdirde saatlik) hava durumunu alır ve su dengesini yeniden hesaplar."
+    },
+    "identify_plant": {
+      "name": "Bitkiyi tanımla",
+      "description": "Yapılandırılmış yapay zeka ile en yeni fotoğraflarından bir bitkiyi tanımlar (token maliyeti vardır). Öneriler bitki sayfasında görünür.",
+      "fields": {
+        "device_id": {
+          "name": "Bitki",
+          "description": "Autogarden'a ait bir bitki."
+        },
+        "photos": {
+          "name": "Fotoğraflar",
+          "description": "En yeni fotoğraflardan kaç tanesi (1 ila 3)."
+        }
+      }
+    },
+    "ask_assistant": {
+      "name": "Bahçe asistanına sor",
+      "description": "AI'a bahçe veya bir bitki hakkında soru sorar. Cevap döndürülür ve sohbet geçmişinde tutulur. Para gerektirir; bütçe geçerlidir.",
+      "fields": {
+        "question": {
+          "name": "Soru",
+          "description": "Ne öğrenmek istediğiniz."
+        },
+        "device_id": {
+          "name": "Bitki",
+          "description": "Bu bitki hakkında sor (aksi takdirde tüm bahçe hakkında)."
+        }
+      }
+    },
+    "create_task": {
+      "name": "Görev oluştur",
+      "description": "Bir bahçe görevi ekler; ayrıca 'Bahçe görevleri' yapılacaklar listesinde görünür.",
+      "fields": {
+        "title": {
+          "name": "Başlık",
+          "description": "Yapılması gereken."
+        },
+        "kind": {
+          "name": "Tür",
+          "description": "İşin türü."
+        },
+        "device_id": {
+          "name": "Bitki",
+          "description": "İlgili bitki."
+        },
+        "due": {
+          "name": "Son Tarih",
+          "description": "Son teslim günü."
+        },
+        "repeat_every": {
+          "name": "Her",
+          "description": "Bu kadar gün veya hafta sonra tekrarla (yapıldığı zamandan itibaren sayılır)."
+        },
+        "repeat_unit": {
+          "name": "Birim",
+          "description": "Gün veya hafta."
+        },
+        "notes": {
+          "name": "Notlar",
+          "description": "Detaylar."
+        }
+      }
+    },
+    "add_photo": {
+      "name": "Fotoğraf ekle",
+      "description": "Bir dosyadan veya kamera anlık görüntüsünden bir bitkiye fotoğraf ekler. Bir sorun açmak için probleme etiketleyin.",
+      "fields": {
+        "device_id": {
+          "name": "Bitki",
+          "description": "Fotoğrafın gösterdiği bitki."
+        },
+        "file_path": {
+          "name": "Dosya",
+          "description": "Home Assistant'ın okuyabileceği bir klasördeki JPEG, PNG, WebP veya HEIC dosyasının yolu."
+        },
+        "camera_entity_id": {
+          "name": "Kamera",
+          "description": "Bunun yerine bu kameradan anlık görüntü alın."
+        },
+        "tags": {
+          "name": "Etiketler",
+          "description": "örn. sorun, çiçek."
+        },
+        "note": {
+          "name": "Not",
+          "description": "Kısa bir not."
+        }
+      }
+    }
+  },
+  "config_subentries": {
+    "weather": {
+      "entry_type": "Hava durumu kaynağı",
+      "initiate_flow": {
+        "user": "Hava durumu kaynağı ekle",
+        "reconfigure": "Sensörleri değiştir"
+      },
+      "step": {
+        "user": {
+          "title": "Hava durumu kaynağı",
+          "description": "Yağış ve buharlaşma, bitkilerinizin su dengesini belirler. Kendi sensörleriniz hava durumu servislerinden daha iyidir; servisler eksikleri tamamlar ve tahmini getirir.",
+          "data": {
+            "source": "Kaynak"
+          }
+        },
+        "service": {
+          "title": "{service}",
+          "description": "{service}, bahçenin yuvarlanmış konumunu ({latitude}, {longitude}, yaklaşık 1 km) her saat başı alır, başka hiçbir şey değil. Bağlantıyı test etmek için gönderin."
+        },
+        "sensors": {
+          "title": "Kendi sensörleriniz",
+          "description": "Geçmiş günler uzun vadeli istatistiklerden gelir, bu yüzden sensörlerin bir durum sınıfına ihtiyacı vardır. Yağış ve ET₀ sayaç veya günlük değerler olabilir. En az birini seçin.",
+          "data": {
+            "rain_entity": "Yağış (mm)",
+            "et0_entity": "Evapotranspirasyon ET₀ (mm)",
+            "temperature_entity": "Sıcaklık",
+            "humidity_entity": "Nem",
+            "wind_entity": "Rüzgar hızı (yaklaşık 2 m'de)",
+            "radiation_entity": "Güneş radyasyonu (W/m²)",
+            "weather_entity": "Tahmin için hava durumu varlığı"
+          }
+        }
+      },
+      "error": {
+        "cannot_connect": "Hizmet, bu yer için hava durumu verisiyle yanıt vermedi.",
+        "no_sensor": "Lütfen en az bir sensör veya bir hava durumu varlığı seçin."
+      },
+      "abort": {
+        "already_configured": "Bu hava durumu hizmeti zaten eklenmiş.",
+        "nothing_to_configure": "Hava durumu hizmetlerinin ayarı yok.",
+        "reconfigure_successful": "Sensörler güncellendi."
+      }
+    },
+    "ai": {
+      "entry_type": "Yapay zeka sağlayıcısı",
+      "initiate_flow": {
+        "user": "Yapay zeka sağlayıcısı ekle",
+        "reconfigure": "Yeni anahtar veya model"
+      },
+      "step": {
+        "user": {
+          "title": "Yapay zeka sağlayıcısı",
+          "description": "Yapay zeka fotoğraflardan bitkileri tanır ve bakım önerir. Sadece başlattığınızda çağrılır. Gönderilenler: seçtiğiniz fotoğraflar, bitkinin detayları (isim, kategori, notlarınız dahil değil) ve yarım küre ile mevsim. Asla tam konumunuz, kişi isimleri veya Home Assistant varlık kimlikleriniz. Her çağrı, teknik sayfada token ve maliyetlerle kaydedilir.",
+          "data": {
+            "kind": "Sağlayıcı"
+          }
+        },
+        "ai_task": {
+          "title": "Home Assistant Yapay Zeka Görevi",
+          "description": "Home Assistant'ta zaten ayarlanmış bir yapay zekayı kullanır (kendi anahtarı yoktur). Token raporlamadığı için maliyetler bilinmiyor görünür.",
+          "data": {
+            "entity_id": "Yapay zeka Görev varlığı"
+          }
+        },
+        "openai": {
+          "title": "OpenAI uyumlu hizmet",
+          "description": "OpenAI, OpenRouter (her çağrının maliyetini raporlar), ağınızdaki Ollama veya LM Studio veya başka herhangi bir OpenAI uyumlu sunucu.",
+          "data": {
+            "preset": "Hizmet",
+            "base_url": "Temel URL (sadece diğer sunucular için)",
+            "api_key": "API anahtarı (yerel sunucular için gerekli değil)"
+          }
+        },
+        "key": {
+          "title": "{provider}",
+          "description": "Anahtar Home Assistant'ta saklanır ve bir daha gösterilmez. Hiçbir maliyeti olmayan bir çağrıyla kontrol edilir.",
+          "data": {
+            "api_key": "API anahtarı"
+          }
+        },
+        "model": {
+          "title": "Model",
+          "description": "Fotoğrafları anlayabilen bir model seçin. Entegrasyon seçeneklerindeki özelliklere sağlayıcı atayabilirsiniz.",
+          "data": {
+            "model": "Model"
+          }
+        }
+      },
+      "error": {
+        "invalid_auth": "Anahtar reddedildi.",
+        "cannot_connect": "Hizmete ulaşılamadı veya hata ile yanıt verildi.",
+        "invalid_url": "Lütfen http:// veya https:// adresi girin."
+      },
+      "abort": {
+        "reconfigure_successful": "Sağlayıcı güncellendi."
+      }
+    }
+  },
+  "selector": {
+    "weather_source": {
+      "options": {
+        "open_meteo": "Open-Meteo (dünya çapında, anahtarsız)",
+        "bright_sky": "Bright Sky – Alman Hava Servisi DWD (Almanya, anahtarsız)",
+        "home_assistant": "Home Assistant'taki kendi sensörlerim"
+      }
+    },
+    "ai_kind": {
+      "options": {
+        "ha_ai_task": "Home Assistant Yapay Zeka Görevi (zaten sahip olduğunuz bir yapay zeka entegrasyonunu kullanır)",
+        "openai_compatible": "OpenAI uyumlu (OpenAI, OpenRouter, Ollama, LM Studio …)",
+        "anthropic": "Anthropic Claude",
+        "gemini": "Google Gemini",
+        "plantnet": "Pl@ntNet (sadece tür tanıma, günde 500 ücretsiz)"
+      }
+    },
+    "ai_preset": {
+      "options": {
+        "openai": "OpenAI",
+        "openrouter": "OpenRouter",
+        "ollama": "Ollama (yerel)",
+        "lmstudio": "LM Studio (yerel)",
+        "custom": "Başka bir sunucu"
+      }
+    },
+    "task_kind": {
+      "options": {
+        "water": "Sulama",
+        "fertilize": "Gübreleme",
+        "prune": "Budama",
+        "repot": "Saksı Değiştirme",
+        "pest_check": "Zararlı Kontrolü",
+        "harvest": "Hasat",
+        "photo": "Fotoğraf Çek",
+        "other": "Diğer"
+      }
+    },
+    "repeat_unit": {
+      "options": {
+        "days": "Gün",
+        "weeks": "Hafta"
+      }
+    },
+    "research_schedule": {
+      "options": {
+        "off": "Kapalı (sadece sorduğumda)",
+        "weekly": "Haftada bir bitki",
+        "daily": "Günde bir bitki",
+        "three_daily": "Günde üç bitki",
+        "hourly": "Saatte bir bitki"
+      }
+    }
+  }
+}

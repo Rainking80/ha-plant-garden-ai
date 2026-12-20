@@ -30,8 +30,7 @@ ANSWER = {
     "candidates": [
         {
             "scientific_name": "Rosa canina",
-            "common_name_de": "Hunds-Rose",
-            "common_name_en": "Dog rose",
+            "common_name": "Hunds-Rose",
             "variety": None,
             "family": "Rosaceae",
             "confidence": 0.86,

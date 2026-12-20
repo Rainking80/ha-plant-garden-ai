@@ -11,6 +11,8 @@ a user can always research one plant by hand. Every AI call goes through
 """
 
 from __future__ import annotations
+from ..languages import resolve_ai_language
+from ..languages import localized_system
 
 import asyncio
 from datetime import date, datetime, timedelta
@@ -290,7 +292,7 @@ class Researcher:
 
     # ------------------------------------------------------------ the research
     async def _async_pipeline(self, plant: Plant) -> dict[str, Any]:
-        language = assistant_prompts.lang(self.hass.config.language)
+        language = resolve_ai_language(self.hass.config.language)
         origin = self._manager.layout.origin
         latitude = origin.latitude if origin else self.hass.config.latitude
         season = season_text(latitude, dt_util.now().date(), language)
@@ -309,7 +311,7 @@ class Researcher:
                 Feature.RESEARCH,
                 AIRequest(
                     feature=Feature.RESEARCH,
-                    system=prompts.RESEARCH_SYSTEM[language],
+                    system=localized_system(prompts.RESEARCH_SYSTEM, language),
                     messages=[
                         Message(
                             role="user", text=prompts.research_text(language, described, season)

@@ -1,0 +1,454 @@
+{
+  "title": "Autogarden",
+  "config": {
+    "step": {
+      "user": {
+        "title": "정원 설정하기",
+        "description": "Autogarden이 사이드바에 정원 플래너를 추가합니다. AI 제공업체와 날씨 소스는 나중에 추가할 수 있습니다.",
+        "data": {
+          "garden_name": "정원 이름"
+        },
+        "data_description": {
+          "garden_name": "사이드바와 정원 기기에 표시됩니다."
+        }
+      }
+    },
+    "error": {
+      "name_required": "이름을 입력해 주세요."
+    },
+    "abort": {
+      "single_instance_allowed": "Autogarden이 이미 설정되어 있습니다."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "설정",
+        "data": {
+          "max_runtime_hours": "실행 시간 경고",
+          "ai_identify": "사진 AI 식별",
+          "ai_text": "텍스트 AI (팁, 채팅)",
+          "ai_budget": "월간 AI 예산 (0 = 없음)",
+          "ai_budget_stop": "예산 소진 시 AI 호출 중지",
+          "usd_eur": "미국 달러를 유로로 고정 환율 변환 (0 = 달러 표시)",
+          "ai_debug": "AI 로그에 프롬프트와 답변 저장",
+          "ai_retention_days": "단일 AI 호출 보관 기간",
+          "weekly_check": "AI를 통한 주간 정원 점검",
+          "context_tokens_diagnose": "진단용 컨텍스트 크기",
+          "context_tokens_tips": "팁용 컨텍스트 크기",
+          "context_tokens_chat": "채팅용 컨텍스트 크기",
+          "ai_auto_identify": "사진 업로드 후 새 식물 자동 식별",
+          "research_schedule": "스스로 식물 조사",
+          "weather_alerts": "날씨 경보",
+          "photo_compare": "새 사진과 이전 사진 비교",
+          "camera_check": "주간 카메라 사진 확인",
+          "ai_image": "사진 AI 제공업체 (드림 가든)",
+          "ai_image_model": "사진 모델"
+        },
+        "data_description": {
+          "max_runtime_hours": "관수 구역이 길게 작동하면 수리(예: 밸브 걸림) 섹션에 알림이 표시됩니다.",
+          "ai_budget": "요율이 설정된 경우 유로, 아니면 미국 달러로 표시됩니다. 80%에서 알림이 표시됩니다.",
+          "ai_debug": "문제 해결용이며, 프롬프트에 식물 세부 정보가 포함될 수 있습니다.",
+          "ai_retention_days": "이전 호출은 일별 합계로 보관됩니다.",
+          "weekly_check": "매주 월요일 8시에 AI가 정원을 확인하고 팁을 제공합니다. 비용이 발생하며 예산이 적용됩니다.",
+          "context_tokens_diagnose": "AI가 받을 수 있는 정원 데이터 토큰(날씨, 물 균형, 작업, 문제)의 대략적인 양입니다. 컨텍스트가 많을수록 비용이 더 많이 듭니다.",
+          "ai_auto_identify": "아직 학명 없는 식물에만 해당됩니다. 모든 식별은 비용이 드는 AI 호출이며 예산이 적용됩니다.",
+          "research_schedule": "비식이 식물에 대해 지식 없이 관리, 해충, 독성 등을 웹(Claude, Gemini 또는 OpenRouter) 또는 위키피디아에서 찾아 저장합니다. 모든 조사는 비용이 들며 예산이 적용됩니다. 지식이 있는 식물은 다시 조사하지 않습니다.",
+          "weather_alerts": "식물 한계 이하의 서리, 고온, 폭풍, 폭우 또는 식물 질병 및 달팽이 관련 날씨에 대한 조치 사항이 포함된 알림입니다. AI나 비용은 없습니다.",
+          "photo_compare": "사진 업로드 후 AI가 이전 식물 사진(성장, 변색, 해충)과 비교하고 문제가 있으면 문제를 생성합니다. 모든 비교는 비용이 드는 AI 호출이며 예산이 적용됩니다.",
+          "camera_check": "카메라가 있는 식물은 매일 정오에 사진을 받습니다(무료, AI 없음). 이 옵션을 사용하면 AI가 매주 월요일에 최신 카메라 사진과 이전 사진을 비교하고 문제가 있으면 문제를 생성합니다. 모든 확인은 비용이 드는 AI 호출이며 예산이 적용됩니다.",
+          "ai_image": "드림 가든 사진을 생성합니다. OpenAI, Google Gemini, OpenRouter만 가능하며, 선택이 없으면 첫 번째가 사용됩니다. 사진 한 장당 몇 센트가 들며, 패널에서 각 사진 전에 예상 비용을 보여줍니다.",
+          "ai_image_model": "기본값(gpt-image-2, gemini-nano-banana-2.1 또는 OpenRouter의 openai/gpt-image-2)을 사용하려면 비워 두세요. 기술 페이지에 가격이 없는 모델은 알 수 없는 비용을 표시합니다."
+        }
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "water_total": {
+        "name": "총 수분량"
+      },
+      "water_today": {
+        "name": "오늘 수분량"
+      },
+      "last_watering": {
+        "name": "최근 물 주기"
+      },
+      "runtime_today": {
+        "name": "오늘 작동 시간"
+      },
+      "zone_water_today": {
+        "name": "오늘 구역 수분량"
+      },
+      "deficit": {
+        "name": "토양 수분 부족분"
+      },
+      "recommended_runtime": {
+        "name": "권장 작동 시간"
+      },
+      "et0_today": {
+        "name": "오늘 증발산량 ET₀"
+      },
+      "rain_today": {
+        "name": "오늘 강수량"
+      },
+      "rain_forecast": {
+        "name": "내일 강수량"
+      },
+      "ai_cost_month": {
+        "name": "이번 달 AI 비용"
+      },
+      "ai_tokens_month": {
+        "name": "이번 달 AI 토큰"
+      },
+      "ai_requests_today": {
+        "name": "오늘 AI 요청 횟수"
+      },
+      "open_tasks": {
+        "name": "진행 중인 작업"
+      },
+      "health": {
+        "name": "상태",
+        "state": {
+          "healthy": "정상",
+          "watch": "주의",
+          "problem": "문제",
+          "dead": "오류",
+          "removed": "제거됨"
+        }
+      }
+    },
+    "binary_sensor": {
+      "needs_water": {
+        "name": "물 필요"
+      },
+      "irrigation_recommended": {
+        "name": "관수 권장"
+      },
+      "problem": {
+        "name": "문제 발생"
+      }
+    },
+    "todo": {
+      "tasks": {
+        "name": "정원 작업 목록"
+      }
+    }
+  },
+  "issues": {
+    "long_run": {
+      "title": "관수 구역 {zone}이 {hours}시간 동안 작동 중입니다",
+      "description": "{entity}가 {hours}시간 동안 켜져 있습니다. 밸브가 걸렸는지 확인하세요. Autogarden은 스스로 아무것도 전환하지 않습니다. 구역이 다시 꺼지면 이 알림은 사라집니다."
+    },
+    "budget_warning": {
+      "title": "월간 AI 예산의 80% 사용",
+      "description": "Autogarden이 이번 달 AI에 {budget} {currency} 중 {spent}를 사용했습니다."
+    },
+    "budget_exceeded": {
+      "title": "월간 AI 예산 소진",
+      "description": "Autogarden이 이번 달 AI에 {budget} {currency} 중 {spent}를 사용했습니다. 중지 옵션이 켜져 있으면 다음 달까지 더 이상 AI 호출이 이루어지지 않습니다."
+    },
+    "ai_auth": {
+      "title": "AI 제공업체 {provider}: 키 거부됨",
+      "description": "제공업체가 키를 수락하지 않았습니다. 설정 → 기기 및 서비스에서 Autogarden을 열고, 제공업체를 선택한 후 \"새 키 또는 모델\"을 선택하세요. 다음 성공적인 호출 또는 연결 테스트 후 알림이 사라집니다."
+    },
+    "missing_entity": {
+      "title": "관수 구역 {zone}: 엔티티 누락",
+      "description": "해당 구역은 {entities}에 연결되어 있으나 더 이상 존재하지 않습니다. 이 구역의 관수 기록이 남지 않습니다. 정원 계획을 편집 모드에서 열고 구역을 다시 연결하거나(또는 제거)하세요."
+    }
+  },
+  "exceptions": {
+    "not_loaded": {
+      "message": "Autogarden이 설정되지 않았습니다."
+    },
+    "not_plant_or_zone": {
+      "message": "{device_id}는 Autogarden의 식물도, 관수 구역도 아닙니다."
+    },
+    "liters_needed": {
+      "message": "식물에 필요한 리터 수를 입력해 주세요."
+    },
+    "minutes_needed": {
+      "message": "관수 구역에 필요한 분을 입력해 주세요."
+    },
+    "no_photos": {
+      "message": "이 식물에 사진이 아직 없습니다."
+    },
+    "ai_failed": {
+      "message": "AI 호출에 실패했습니다: {error}"
+    },
+    "photo_source": {
+      "message": "파일 경로 또는 카메라 중 하나만 지정해 주세요."
+    },
+    "path_not_allowed": {
+      "message": "{path}는 Home Assistant가 읽을 수 있는 폴더(allowlist_external_dirs)에 없습니다."
+    }
+  },
+  "services": {
+    "log_watering": {
+      "name": "물주기 기록",
+      "description": "Autogarden이 자체적으로 확인하지 못한 물 사용량 기록: 식물당 리터(물뿌리개) 또는 구역별 분(예: 호스 사용 시).",
+      "fields": {
+        "device_id": {
+          "name": "식물 또는 구역",
+          "description": "Autogarden 장치: 식물 및/또는 관수 구역."
+        },
+        "liters": {
+          "name": "식물당 리터",
+          "description": "선택된 각 식물에 대해."
+        },
+        "minutes": {
+          "name": "분",
+          "description": "선택된 각 구역의 작동 시간; 양은 구역의 강수율에 따라 결정됩니다."
+        },
+        "note": {
+          "name": "메모",
+          "description": "선택 사항입니다."
+        }
+      }
+    },
+    "refresh_weather": {
+      "name": "날씨 새로고침",
+      "description": "현재 날씨(또는 시간별)를 가져와 물 균형을 재계산합니다."
+    },
+    "identify_plant": {
+      "name": "식물 식별",
+      "description": "설정된 AI를 사용하여 최신 사진으로 식물을 식별합니다(토큰 비용 발생). 제안은 식물 페이지에 표시됩니다.",
+      "fields": {
+        "device_id": {
+          "name": "식물",
+          "description": "Autogarden의 식물입니다."
+        },
+        "photos": {
+          "name": "사진",
+          "description": "가장 최신 사진 중 몇 장을 볼까요 (1~3)."
+        }
+      }
+    },
+    "ask_assistant": {
+      "name": "정원 도우미에게 질문하기",
+      "description": "AI에게 정원이나 특정 식물에 대해 질문합니다. 답변은 채팅 기록에 저장됩니다. 비용이 발생하며 예산이 적용됩니다.",
+      "fields": {
+        "question": {
+          "name": "질문",
+          "description": "알고 싶은 내용입니다."
+        },
+        "device_id": {
+          "name": "식물",
+          "description": "이 식물에 대해 질문하거나 (그렇지 않으면 정원 전체에 대해 질문합니다)."
+        }
+      }
+    },
+    "create_task": {
+      "name": "할 일 추가",
+      "description": "정원 작업을 추가하며, '정원 작업' 할 일 목록에도 표시됩니다.",
+      "fields": {
+        "title": {
+          "name": "제목",
+          "description": "해야 할 일입니다."
+        },
+        "kind": {
+          "name": "작업 종류",
+          "description": "작업의 종류입니다."
+        },
+        "device_id": {
+          "name": "식물",
+          "description": "해당 식물입니다."
+        },
+        "due": {
+          "name": "마감일",
+          "description": "마감 날짜입니다."
+        },
+        "repeat_every": {
+          "name": "반복 주기",
+          "description": "이 횟수만큼 반복합니다 (완료된 시점부터 계산)."
+        },
+        "repeat_unit": {
+          "name": "단위",
+          "description": "일 또는 주입니다."
+        },
+        "notes": {
+          "name": "메모",
+          "description": "상세 내용."
+        }
+      }
+    },
+    "add_photo": {
+      "name": "사진 추가",
+      "description": "파일이나 카메라 스냅샷으로 식물에 사진을 추가합니다. 문제 발생 시 'problem' 태그를 붙이세요.",
+      "fields": {
+        "device_id": {
+          "name": "식물",
+          "description": "사진에 찍힌 식물입니다."
+        },
+        "file_path": {
+          "name": "파일",
+          "description": "Home Assistant가 읽을 수 있는 폴더 내 JPEG, PNG, WebP 또는 HEIC 파일의 경로입니다."
+        },
+        "camera_entity_id": {
+          "name": "카메라",
+          "description": "대신 이 카메라로 스냅샷을 찍습니다."
+        },
+        "tags": {
+          "name": "태그",
+          "description": "예: problem, flower."
+        },
+        "note": {
+          "name": "메모",
+          "description": "간단한 메모입니다."
+        }
+      }
+    }
+  },
+  "config_subentries": {
+    "weather": {
+      "entry_type": "날씨 정보 출처",
+      "initiate_flow": {
+        "user": "날씨 정보 출처 추가",
+        "reconfigure": "센서 변경"
+      },
+      "step": {
+        "user": {
+          "title": "날씨 정보 출처",
+          "description": "강수량과 증발량이 식물 수분 균형을 결정합니다. 자체 센서가 날씨 서비스보다 우선하며, 서비스는 부족한 부분을 채우고 예보를 가져옵니다.",
+          "data": {
+            "source": "출처"
+          }
+        },
+        "service": {
+          "title": "{service}",
+          "description": "{service}는 매시간 정원 근처의 반올림된 위치({latitude}, {longitude}, 약 1 km)만 받습니다. 연결 테스트를 위해 제출하세요."
+        },
+        "sensors": {
+          "title": "자체 센서",
+          "description": "과거 일수는 장기 통계에서 가져오므로 센서는 상태 클래스가 필요합니다. 강수량과 ET₀는 카운터 또는 일별 값이 될 수 있습니다. 최소 하나를 선택하세요.",
+          "data": {
+            "rain_entity": "강수량 (mm)",
+            "et0_entity": "증발산량 ET₀ (mm)",
+            "temperature_entity": "기온",
+            "humidity_entity": "습도",
+            "wind_entity": "풍속 (약 2m 기준)",
+            "radiation_entity": "일사량 (W/m²)",
+            "weather_entity": "예보용 날씨 엔티티"
+          }
+        }
+      },
+      "error": {
+        "cannot_connect": "해당 지역에 대한 날씨 데이터를 서비스가 응답하지 않았습니다.",
+        "no_sensor": "최소한 하나의 센서 또는 날씨 엔티티를 선택해 주세요."
+      },
+      "abort": {
+        "already_configured": "이 날씨 서비스는 이미 추가되었습니다.",
+        "nothing_to_configure": "날씨 서비스에 설정할 내용이 없습니다.",
+        "reconfigure_successful": "센서가 업데이트되었습니다."
+      }
+    },
+    "ai": {
+      "entry_type": "AI 제공업체",
+      "initiate_flow": {
+        "user": "AI 제공업체 추가",
+        "reconfigure": "새 키 또는 모델"
+      },
+      "step": {
+        "user": {
+          "title": "AI 제공업체",
+          "description": "AI가 사진으로 식물을 식별하고 관리 방법을 제안합니다. 시작할 때만 호출됩니다. 전송되는 정보: 선택한 사진, 식물 정보(이름, 카테고리, 사용자 메모 제외) 및 반구와 계절입니다. 정확한 위치, 사람 이름 또는 Home Assistant 엔티티 ID는 절대 보내지 않습니다. 모든 호출은 기술 페이지에서 토큰 및 비용과 함께 기록됩니다.",
+          "data": {
+            "kind": "제공업체"
+          }
+        },
+        "ai_task": {
+          "title": "Home Assistant AI 작업",
+          "description": "Home Assistant에 이미 설정된 AI를 사용합니다(별도 키 없음). 토큰 보고가 없으므로 비용은 알 수 없음으로 표시됩니다.",
+          "data": {
+            "entity_id": "AI 작업 엔티티"
+          }
+        },
+        "openai": {
+          "title": "OpenAI 호환 서비스",
+          "description": "OpenAI, OpenRouter(모든 호출 비용 보고), 네트워크 내 Ollama 또는 LM Studio, 또는 기타 OpenAI 호환 서버를 사용합니다.",
+          "data": {
+            "preset": "서비스",
+            "base_url": "기본 URL (다른 서버 전용)",
+            "api_key": "API 키 (로컬 서버에는 필요 없음)"
+          }
+        },
+        "key": {
+          "title": "{provider}",
+          "description": "키는 Home Assistant에 저장되며 다시 표시되지 않습니다. 비용이 들지 않는 호출로 확인됩니다.",
+          "data": {
+            "api_key": "API 키"
+          }
+        },
+        "model": {
+          "title": "모델",
+          "description": "사진을 이해하는 모델을 선택하세요. 통합 옵션에서 기능에 제공업체를 할당할 수 있습니다.",
+          "data": {
+            "model": "모델"
+          }
+        }
+      },
+      "error": {
+        "invalid_auth": "키가 거부되었습니다.",
+        "cannot_connect": "서비스에 연결할 수 없거나 오류 응답을 받았습니다.",
+        "invalid_url": "http:// 또는 https:// 주소를 입력해 주세요."
+      },
+      "abort": {
+        "reconfigure_successful": "제공업체 업데이트 완료."
+      }
+    }
+  },
+  "selector": {
+    "weather_source": {
+      "options": {
+        "open_meteo": "Open-Meteo (전 세계, 키 불필요)",
+        "bright_sky": "Bright Sky – 독일 기상청 DWD (독일, 키 불필요)",
+        "home_assistant": "Home Assistant 내 자체 센서"
+      }
+    },
+    "ai_kind": {
+      "options": {
+        "ha_ai_task": "Home Assistant AI 작업 (기존 AI 통합 사용)",
+        "openai_compatible": "OpenAI 호환 (OpenAI, OpenRouter, Ollama, LM Studio …)",
+        "anthropic": "Anthropic Claude",
+        "gemini": "Google Gemini",
+        "plantnet": "Pl@ntNet (종 식별만, 일 500회 무료)"
+      }
+    },
+    "ai_preset": {
+      "options": {
+        "openai": "OpenAI",
+        "openrouter": "OpenRouter",
+        "ollama": "Ollama (로컬)",
+        "lmstudio": "LM Studio (로컬)",
+        "custom": "다른 서버"
+      }
+    },
+    "task_kind": {
+      "options": {
+        "water": "물주기",
+        "fertilize": "비료 주기",
+        "prune": "가지치기",
+        "repot": "분갈이",
+        "pest_check": "해충 확인",
+        "harvest": "수확",
+        "photo": "사진 찍기",
+        "other": "기타"
+      }
+    },
+    "repeat_unit": {
+      "options": {
+        "days": "일",
+        "weeks": "주"
+      }
+    },
+    "research_schedule": {
+      "options": {
+        "off": "끔 (요청 시에만)",
+        "weekly": "주 1개 식물",
+        "daily": "매일 1개 식물",
+        "three_daily": "매일 3개 식물",
+        "hourly": "매시간 1개 식물"
+      }
+    }
+  }
+}

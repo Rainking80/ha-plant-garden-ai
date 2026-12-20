@@ -13,6 +13,9 @@ user takes plants of a concept over.
 """
 
 from __future__ import annotations
+from ..languages import resolve_ai_language
+from ..localized_text import plant_task_title
+from ..languages import localized_system
 
 from datetime import date, timedelta
 import io
@@ -118,7 +121,7 @@ class DreamGarden:
         await self._store.async_save({"designs": self._designs})
 
     def _language(self) -> str:
-        return assistant_prompts.lang(self.hass.config.language)
+        return resolve_ai_language(self.hass.config.language)
 
     # ------------------------------------------------------------ designs and files
     def designs(self) -> list[dict[str, Any]]:
@@ -192,7 +195,7 @@ class DreamGarden:
         photo = await self._async_read(design_id, PHOTO)
         request = AIRequest(
             feature=Feature.DREAM,
-            system=prompts.ANALYSIS_SYSTEM[language],
+            system=localized_system(prompts.ANALYSIS_SYSTEM, language),
             messages=[
                 Message(
                     role="user",
@@ -277,7 +280,7 @@ class DreamGarden:
         photo = await self._async_read(design_id, PHOTO)
         request = AIRequest(
             feature=Feature.DREAM,
-            system=prompts.CONCEPT_SYSTEM[language],
+            system=localized_system(prompts.CONCEPT_SYSTEM, language),
             messages=[
                 Message(
                     role="user",
@@ -366,7 +369,9 @@ class DreamGarden:
         design = self.get(design_id)
         concept = design.get("concept") or {}
         language = self._language()
-        planned = "geplant" if language == "de" else "planned"
+        from ..localized_text import planned_tag
+
+        planned = planned_tag(language)
         today = dt_util.now().date()
         created = []
         for chosen in concept.get("plants", []):
@@ -392,7 +397,7 @@ class DreamGarden:
                 plant.id, fields, confidence=None, model=concept.get("model") or ""
             )
             count = f"{chosen['quantity']} x " if chosen["quantity"] > 1 else ""
-            title = f"{count}{chosen['name']} " + ("pflanzen" if language == "de" else "to plant")
+            title = count + plant_task_title(language, chosen["name"], dream=True)
             await self._care.async_create_task(
                 {
                     "kind": "other",

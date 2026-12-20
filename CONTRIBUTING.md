@@ -43,8 +43,14 @@ things are the way they are: [docs/DECISIONS.md](docs/DECISIONS.md).
 
 ## Translations
 
-The interface exists in English and German. For another language, copy
-`frontend/src/i18n/en.ts` and
-`custom_components/plant_garden/translations/en.json`, translate them, add the
-new dictionary to `DICTIONARIES` in `frontend/src/i18n/index.ts` and open a pull
-request.
+The interface ships in 34 languages (see `custom_components/plant_garden/languages.py`
+and `frontend/src/i18n/languages.ts`). English is the source; the panel catalogs
+live in `frontend/src/i18n/<code>.ts` and the Home Assistant texts in
+`custom_components/plant_garden/translations/<code>.json`. AI prompts stay in
+English and receive an explicit language instruction, so a new language needs
+no prompt translation. Pl@ntNet common names follow the runtime language list.
+
+The catalogs were generated with a local model and are open to native-speaker
+corrections. To add or fix a language, edit the catalog (keeping every key and
+placeholder), run the frontend tests and `tests/test_languages.py`, rebuild the
+bundle and open a pull request.

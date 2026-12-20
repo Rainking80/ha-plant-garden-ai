@@ -705,8 +705,7 @@ export interface Suggestion {
 
 export interface SpeciesCandidate {
   scientific_name: string;
-  common_name_de: string | null;
-  common_name_en: string | null;
+  common_name: string | null;
   variety: string | null;
   family: string | null;
   confidence: number;

@@ -78,15 +78,20 @@ class PlantNetProvider:
     def __init__(self, session: aiohttp.ClientSession, api_key: str) -> None:
         self._session = session
         self._key = api_key
+        self._languages: set[str] | None = None
 
     async def async_validate(self) -> None:
-        await async_request(
+        payload, _ = await async_request(
             self._session,
             "GET",
             f"{BASE_URL}/languages",
             params={"api-key": self._key},
             timeout_s=20,
         )
+        if isinstance(payload, list):
+            self._languages = {
+                str(item.get("code")) for item in payload if isinstance(item, dict) and item.get("code")
+            }
 
     async def async_identify(self, images: list[Image], language: str) -> PlantNetResult:
         """Species candidates for 1 to 5 photos of one plant (JPEG or PNG)."""
@@ -109,7 +114,13 @@ class PlantNetProvider:
                 f"{BASE_URL}/identify/all",
                 params={
                     "api-key": self._key,
-                    "lang": language if language in ("de", "en") else "en",
+                    # Pass the language through; when the supported list is
+                    # known, fall back to English for codes Pl@ntNet lacks.
+                    "lang": (
+                        language
+                        if not self._languages or language in self._languages
+                        else "en"
+                    ),
                     "nb-results": str(RESULTS),
                 },
                 data=form,

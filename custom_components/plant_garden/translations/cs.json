@@ -1,0 +1,454 @@
+{
+  "title": "Autogarden",
+  "config": {
+    "step": {
+      "user": {
+        "title": "Nastavte svůj zahrada",
+        "description": "Autogarden přidá plánovač zahrady do bočního panelu. AI poskytovatelé a zdroje počasí lze přidat později.",
+        "data": {
+          "garden_name": "Název zahrady"
+        },
+        "data_description": {
+          "garden_name": "Zobrazeno v bočním panelu a na zařízení zahrady."
+        }
+      }
+    },
+    "error": {
+      "name_required": "Prosím, zadejte název."
+    },
+    "abort": {
+      "single_instance_allowed": "Autogarden je již nastaven."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Nastavení",
+        "data": {
+          "max_runtime_hours": "Upozornit po době běhu",
+          "ai_identify": "AI pro fotky (identifikace)",
+          "ai_text": "AI pro text (tipy, chat)",
+          "ai_budget": "Měsíční AI rozpočet (0 = žádný)",
+          "ai_budget_stop": "Zastavit AI volání po vyčerpání rozpočtu",
+          "usd_eur": "Fixní kurz USD do EUR (0 = zobrazit USD)",
+          "ai_debug": "Uložit dotazy a odpovědi do AI logu",
+          "ai_retention_days": "Udržet jednotlivé AI volání po",
+          "weekly_check": "Týdenní kontrola zahrady AI",
+          "context_tokens_diagnose": "Velikost kontextu pro diagnózy",
+          "context_tokens_tips": "Velikost kontextu pro tipy",
+          "context_tokens_chat": "Velikost kontextu pro chat",
+          "ai_auto_identify": "Identifikovat nové rostliny po nahrání fotky",
+          "research_schedule": "Samostatné vyhledávání informací o rostlinách",
+          "weather_alerts": "Varování před počasím",
+          "photo_compare": "Porovnat nové fotky se staršími",
+          "camera_check": "Týdenní kontrola fotek z kamery",
+          "ai_image": "AI poskytovatel pro fotky (snívající zahrada)",
+          "ai_image_model": "Model pro fotky"
+        },
+        "data_description": {
+          "max_runtime_hours": "Pokud zóna závlaha běží déle, objeví se upozornění pod Opravy (např. zaseklý ventil).",
+          "ai_budget": "V eurech, pokud je nastaveno, jinak v amerických dolarech. Upozornění se objeví při 80 %.",
+          "ai_debug": "Pouze pro řešení problémů; dotazy mohou obsahovat detaily o rostlinách.",
+          "ai_retention_days": "Starší dotazy jsou uchovány jako denní souhrny.",
+          "weekly_check": "Každý pondělí v 8:00 AI zkontroluje zahradu a dá tipy. To stojí peníze; platí rozpočet.",
+          "context_tokens_diagnose": "Přibližně kolik tokenů dat o zahradě AI obdrží (pogoda, vodní bilance, úkoly, problémy). Více kontextu znamená vyšší náklady.",
+          "ai_auto_identify": "Pouze pro rostliny bez botanického názvu. Každá identifikace je AI volání s náklady; platí rozpočet.",
+          "research_schedule": "Asistent hledá péči, škůdce, toxicitu a další pro jednu rostlinu bez znalostí najednou – na webu s Claude, Gemini nebo OpenRouter, jinak z Wikipedie – a uloží to. Každé vyhledání stojí peníze; platí rozpočet. Rostliny, které mají znalosti, se již nehledají.",
+          "weather_alerts": "Upozornění, co dělat při mrazu pod limitem rostliny, horku, bouři, silném dešti nebo před nástupem počasí pro choroby rostlin a slukov. Bez AI, bez nákladů.",
+          "photo_compare": "Po nahrání fotky AI porovná s předchozí fotkou rostliny (růst, zbarvení, škůdci) a otevře problém, pokud je něco špatně. Každé porovnání je AI volání s náklady; platí rozpočet.",
+          "camera_check": "Rostliny s kamerou dostanou denní fotku v oběd (zdarma, bez AI). S touto volbou AI porovná nejnovější fotku s předchozí každý pondělí a otevře problém, pokud je něco špatně. Každé zkoumání je AI volání s náklady; platí rozpočet.",
+          "ai_image": "Vytváří fotky snívající zahrady. Pouze OpenAI, Google Gemini a OpenRouter umí; bez výběru se použije první. Fotka stojí několik centů – panel ukáže odhad před každou.",
+          "ai_image_model": "Nechte prázdné pro výchozí (gpt-image-2, gemini-nano-banana-2.1 nebo openai/gpt-image-2 na OpenRouter). Model bez ceny na stránce Tech ukazuje neznámé náklady."
+        }
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "water_total": {
+        "name": "Celková voda"
+      },
+      "water_today": {
+        "name": "Voda dnes"
+      },
+      "last_watering": {
+        "name": "Poslední závlaha"
+      },
+      "runtime_today": {
+        "name": "Čas běhu dnes"
+      },
+      "zone_water_today": {
+        "name": "Voda dnes"
+      },
+      "deficit": {
+        "name": "Deficit vody v půdě"
+      },
+      "recommended_runtime": {
+        "name": "Doporučený čas běhu"
+      },
+      "et0_today": {
+        "name": "Odpařování ET₀ dnes"
+      },
+      "rain_today": {
+        "name": "Dnesní srážky"
+      },
+      "rain_forecast": {
+        "name": "Zítřejší srážky"
+      },
+      "ai_cost_month": {
+        "name": "AI náklady tento měsíc"
+      },
+      "ai_tokens_month": {
+        "name": "AI tokeny tento měsíc"
+      },
+      "ai_requests_today": {
+        "name": "AI požadavky dnes"
+      },
+      "open_tasks": {
+        "name": "Otevřené úkoly"
+      },
+      "health": {
+        "name": "Stav zdraví",
+        "state": {
+          "healthy": "Zdravý",
+          "watch": "Sledujte",
+          "problem": "Problém",
+          "dead": "Zhaslý",
+          "removed": "Odstraněn"
+        }
+      }
+    },
+    "binary_sensor": {
+      "needs_water": {
+        "name": "Potřebuje vodu"
+      },
+      "irrigation_recommended": {
+        "name": "Doporučuje se závlaha"
+      },
+      "problem": {
+        "name": "Problém"
+      }
+    },
+    "todo": {
+      "tasks": {
+        "name": "Zahradnické úkoly"
+      }
+    }
+  },
+  "issues": {
+    "long_run": {
+      "title": "Zóna závlahy {zone} běží již {hours} h",
+      "description": "{entity} běží již {hours} hodin. Zkontrolujte, zda není ventil zaseklý. Autogarden nic sám ne přepíná. Toto upozornění zmizí, jakmile je zóna opět vypnutá."
+    },
+    "budget_warning": {
+      "title": "Použito 80 % měsíčního AI rozpočtu",
+      "description": "Autogarden spotřeboval {spent} z {budget} {currency} na AI tento měsíc."
+    },
+    "budget_exceeded": {
+      "title": "Měsíční AI rozpočet vyčerpán",
+      "description": "Autogarden spotřeboval {spent} z {budget} {currency} na AI tento měsíc. S vypnutou možností se nebudou provádět další AI volání do příštího měsíce."
+    },
+    "ai_auth": {
+      "title": "AI poskytovatel {provider}: klíč zamítnut",
+      "description": "Poskytovatel klíč neakceptoval. Otevřete Autogarden v Nastavení → Zařízení a služby, vyberte poskytovatele a „Nový klíč nebo model“. Upozornění zmizí po dalším úspěšném volání nebo testu připojení."
+    },
+    "missing_entity": {
+      "title": "Zóna závlawy {zone}: entita chybí",
+      "description": "Zóna je propojena s {entities}, která již neexistuje. Projezdy této zóny nejsou zaznamenány. Otevřete plán zahrady v režimu úprav a znovu propojte zónu (nebo ji odstraňte)."
+    }
+  },
+  "exceptions": {
+    "not_loaded": {
+      "message": "Autogarden není nastaven."
+    },
+    "not_plant_or_zone": {
+      "message": "{device_id} není rostlina ani zóna závlawy Autogarden."
+    },
+    "liters_needed": {
+      "message": "Uveďte litry pro rostliny."
+    },
+    "minutes_needed": {
+      "message": "Uveďte minuty pro zóny závlawy."
+    },
+    "no_photos": {
+      "message": "Tato rostlina nemá zatím žádné fotky."
+    },
+    "ai_failed": {
+      "message": "Volání AI selhalo: {error}"
+    },
+    "photo_source": {
+      "message": "Uveďte buď cestu souboru, nebo kameru, ne obojí."
+    },
+    "path_not_allowed": {
+      "message": "{path} není v složce, kterou Home Assistant může číst (allowlist_external_dirs)."
+    }
+  },
+  "services": {
+    "log_watering": {
+      "name": "Zaznamenat závlavu",
+      "description": "Zaznamenává vodu, kterou Autogarden sám neviděl: litry na rostlinu (zahradní hadice) nebo minuty pro zónu (např. hadicí).",
+      "fields": {
+        "device_id": {
+          "name": "Rostliny nebo zóny",
+          "description": "Zařízení Autogarden: rostliny a/nebo zóny závlawy."
+        },
+        "liters": {
+          "name": "Litry na rostlinu",
+          "description": "Pro každou vybranou rostlinu."
+        },
+        "minutes": {
+          "name": "Minuty",
+          "description": "Čas běhu pro každou vybranou zónu; množství vyplývá z rychlosti zálivky zóny."
+        },
+        "note": {
+          "name": "Poznámka",
+          "description": "Volitelné."
+        }
+      }
+    },
+    "refresh_weather": {
+      "name": "Aktualizovat počasí",
+      "description": "Získává aktuální počasí (jinak hodinově) a přepočítává vodní bilanci."
+    },
+    "identify_plant": {
+      "name": "Identifikovat rostlinu",
+      "description": "Identifikuje rostlinu z nejnovějších fotek pomocí nakonfigurované AI (vyžaduje tokeny). Návrhy se zobrazí na stránce rostliny.",
+      "fields": {
+        "device_id": {
+          "name": "Rostlina",
+          "description": "Rostlina z Autogarden."
+        },
+        "photos": {
+          "name": "Fotografie",
+          "description": "Kolik nejnovějších fotek (1 až 3)."
+        }
+      }
+    },
+    "ask_assistant": {
+      "name": "Zeptejte se zahradního asistenta",
+      "description": "Zeptejte AI na zahradu nebo na jednu rostlinu. Odpověď je vrácena a uložena do historii chatu. Vyžaduje platbu; platí rozpočet.",
+      "fields": {
+        "question": {
+          "name": "Otázka",
+          "description": "Co chcete vědět."
+        },
+        "device_id": {
+          "name": "Rostlina",
+          "description": "Zeptejte se na tuto rostlinu (jinak na celou zahradu)."
+        }
+      }
+    },
+    "create_task": {
+      "name": "Vytvořit úkol",
+      "description": "Přidá zahradní úkol; objeví se také v seznamu úkolů Zahradní úkoly.",
+      "fields": {
+        "title": {
+          "name": "Název",
+          "description": "Co musí být provedeno."
+        },
+        "kind": {
+          "name": "Typ",
+          "description": "Typ práce."
+        },
+        "device_id": {
+          "name": "Rostlina",
+          "description": "Rostlina, pro kterou je úkol."
+        },
+        "due": {
+          "name": "Dát",
+          "description": "Den, kdy je úkol splněn."
+        },
+        "repeat_every": {
+          "name": "Opakovat každých",
+          "description": "Opakovat po tomto počtu dnů nebo týdnů (počítáno od provedení)."
+        },
+        "repeat_unit": {
+          "name": "Jednotka",
+          "description": "Dny nebo týdny."
+        },
+        "notes": {
+          "name": "Poznámky",
+          "description": "Detaily."
+        }
+      }
+    },
+    "add_photo": {
+      "name": "Přidat fotku",
+      "description": "Přidá fotku k rostlině z souboru nebo snímku z kamery. Označte ji problémem, abyste otevřeli problém.",
+      "fields": {
+        "device_id": {
+          "name": "Rostlina",
+          "description": "Rostlina, kterou fotka zobrazuje."
+        },
+        "file_path": {
+          "name": "Soubor",
+          "description": "Cesta k souboru JPEG, PNG, WebP nebo HEIC v složce, kterou Home Assistant může číst."
+        },
+        "camera_entity_id": {
+          "name": "Kamera",
+          "description": "Místo toho udělejte snímek z této kamery."
+        },
+        "tags": {
+          "name": "Tagy",
+          "description": "např. problém, květina."
+        },
+        "note": {
+          "name": "Poznámka",
+          "description": "Krátká poznámka."
+        }
+      }
+    }
+  },
+  "config_subentries": {
+    "weather": {
+      "entry_type": "Zdroj počasí",
+      "initiate_flow": {
+        "user": "Přidat zdroj počasí",
+        "reconfigure": "Změnit senzory"
+      },
+      "step": {
+        "user": {
+          "title": "Zdroj počasí",
+          "description": "Dážď a odpařování ovlivňují vodní bilanci vašich rostlin. Vaši vlastní senzory vítězí nad weather službami; služby vyplní mezery a přinesou předpověď.",
+          "data": {
+            "source": "Zdroj"
+          }
+        },
+        "service": {
+          "title": "{service}",
+          "description": "{service} obdrží zaokrouhlené umístění zahrady ({latitude}, {longitude}, asi 1 km) každou hodinu, nic víc. Odeslání slouží k ověření spojení."
+        },
+        "sensors": {
+          "title": "Vaši vlastní senzory",
+          "description": "Počiny minulých dnů pocházejí z dlouhodobé statistiky, takže senzory potřebují třídu stavu. Dážď a ET₀ mohou být počítadla nebo denní hodnoty. Vyberte alespoň jednu.",
+          "data": {
+            "rain_entity": "Srážky (mm)",
+            "et0_entity": "Odpařování ET₀ (mm)",
+            "temperature_entity": "Teplota",
+            "humidity_entity": "Vlhkost",
+            "wind_entity": "Rychlost větru (přibližně 2 m)",
+            "radiation_entity": "Solární záření (W/m²)",
+            "weather_entity": "Entity počasí pro předpověď"
+          }
+        }
+      },
+      "error": {
+        "cannot_connect": "Služba neodpověděla s daty o počasí pro toto místo.",
+        "no_sensor": "Vyberte alespoň jeden senzor nebo entity počasí."
+      },
+      "abort": {
+        "already_configured": "Tato služba počasí je již přidána.",
+        "nothing_to_configure": "Služby počasí nemají nastavení.",
+        "reconfigure_successful": "Senzory aktualizovány."
+      }
+    },
+    "ai": {
+      "entry_type": "AI poskytovatel",
+      "initiate_flow": {
+        "user": "Přidat AI poskytovatele",
+        "reconfigure": "Nový klíč nebo model"
+      },
+      "step": {
+        "user": {
+          "title": "AI poskytovatel",
+          "description": "AI identifikuje rostliny z fotografií a navrhuje péči. Spouští se pouze, když to iniciujete. Co je odesláno: vybrané fotografie, detaily rostliny (jméno, kategorie, vaše poznámky nejsou zahrnuty) a období s polokoulím. Nikdy přesná poloha, jména lidí ani ID entit Home Assistant. Každý volání je zaznamenáno s tokeny a náklady na technické stránce.",
+          "data": {
+            "kind": "Poskytovatel"
+          }
+        },
+        "ai_task": {
+          "title": "Úkol AI Home Assistant",
+          "description": "Používá AI již nastavenou v Home Assistant (nemá vlastní klíč). Nehlásí tokeny, takže náklady jsou neznámé.",
+          "data": {
+            "entity_id": "Entity úkolu AI"
+          }
+        },
+        "openai": {
+          "title": "Služba kompatibilní s OpenAI",
+          "description": "OpenAI, OpenRouter (hlásí náklady na každé volání), Ollama nebo LM Studio na vaší síti, nebo jakýkoli jiný server kompatibilní s OpenAI.",
+          "data": {
+            "preset": "Služba",
+            "base_url": "Základní URL (pouze pro jiné servery)",
+            "api_key": "API klíč (pro lokální servery není potřeba)"
+          }
+        },
+        "key": {
+          "title": "{provider}",
+          "description": "Klíč je uložen v Home Assistant a nikdy se znovu nezobrazí. Ověření probíhá bezplatným dotazem.",
+          "data": {
+            "api_key": "API klíč"
+          }
+        },
+        "model": {
+          "title": "Model",
+          "description": "Vyberte model, který rozumí fotografiím. Poskytovatele můžete přiřadit k funkcím v možnostech integrace.",
+          "data": {
+            "model": "Model"
+          }
+        }
+      },
+      "error": {
+        "invalid_auth": "Klíč byl zamítnut.",
+        "cannot_connect": "Službě nelze dosáhnout nebo byla vyzváno chybou.",
+        "invalid_url": "Zadejte adresu http:// nebo https://."
+      },
+      "abort": {
+        "reconfigure_successful": "Poskytovatel aktualizován."
+      }
+    }
+  },
+  "selector": {
+    "weather_source": {
+      "options": {
+        "open_meteo": "Open-Meteo (po celém světě, bez klíče)",
+        "bright_sky": "Bright Sky – německá meteorologická služba DWD (Německo, bez klíče)",
+        "home_assistant": "Moje vlastní senzory v Home Assistant"
+      }
+    },
+    "ai_kind": {
+      "options": {
+        "ha_ai_task": "AI úkol Home Assistant (používá již existující AI integraci)",
+        "openai_compatible": "Kompatibilní s OpenAI (OpenAI, OpenRouter, Ollama, LM Studio …)",
+        "anthropic": "Anthropic Claude",
+        "gemini": "Google Gemini",
+        "plantnet": "Pl@ntNet (pouze identifikace druhů, 500 zdarma denně)"
+      }
+    },
+    "ai_preset": {
+      "options": {
+        "openai": "OpenAI",
+        "openrouter": "OpenRouter",
+        "ollama": "Ollama (lokálně)",
+        "lmstudio": "LM Studio (lokálně)",
+        "custom": "Jiný server"
+      }
+    },
+    "task_kind": {
+      "options": {
+        "water": "Zalévat",
+        "fertilize": "Hnojit",
+        "prune": "Ořezávat",
+        "repot": "Přesazovat",
+        "pest_check": "Kontrolovat škůdce",
+        "harvest": "Sklízet",
+        "photo": "Fotografovat",
+        "other": "Jiné"
+      }
+    },
+    "repeat_unit": {
+      "options": {
+        "days": "Dny",
+        "weeks": "Týdny"
+      }
+    },
+    "research_schedule": {
+      "options": {
+        "off": "Vypnuto (pouze na vyžádání)",
+        "weekly": "Jedna rostlina týdně",
+        "daily": "Jedna rostlina denně",
+        "three_daily": "Tři rostliny denně",
+        "hourly": "Jedna rostlina za hodinu"
+      }
+    }
+  }
+}

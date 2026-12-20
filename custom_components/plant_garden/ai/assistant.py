@@ -6,6 +6,9 @@ weekly check, which is opt-in (option `weekly_check`, default off).
 """
 
 from __future__ import annotations
+from ..languages import resolve_ai_language
+from ..localized_text import plant_task_title
+from ..languages import localized_system
 
 from collections.abc import Callable
 from datetime import datetime, timedelta
@@ -130,7 +133,7 @@ class Assistant:
 
     # ------------------------------------------------------------ helpers
     def _language(self) -> str:
-        return prompts.lang(self.hass.config.language)
+        return resolve_ai_language(self.hass.config.language)
 
     def _budget(self, feature: str) -> int:
         value = self._entry.options.get(CONF_CONTEXT_TOKENS + feature)
@@ -189,7 +192,7 @@ class Assistant:
         context, _refs = await self._context(plant.id, "diagnose")
         request = AIRequest(
             feature=Feature.DIAGNOSE,
-            system=prompts.DIAGNOSE_SYSTEM[language],
+            system=localized_system(prompts.DIAGNOSE_SYSTEM, language),
             messages=[
                 Message(
                     role="user",
@@ -292,7 +295,7 @@ class Assistant:
             Feature.COMPARE,
             AIRequest(
                 feature=Feature.COMPARE,
-                system=prompts.COMPARE_SYSTEM[language],
+                system=localized_system(prompts.COMPARE_SYSTEM, language),
                 messages=[
                     Message(
                         role="user",
@@ -347,7 +350,7 @@ class Assistant:
         context, refs = await self._context(plant_id, "tips")
         request = AIRequest(
             feature=feature,
-            system=prompts.TIPS_SYSTEM[language],
+            system=localized_system(prompts.TIPS_SYSTEM, language),
             messages=[
                 Message(
                     role="user",
@@ -439,7 +442,7 @@ class Assistant:
         wish = (wish or "").strip()[:WISH_LENGTH] or None
         request = AIRequest(
             feature=Feature.PLAN,
-            system=prompts.PLAN_SYSTEM[language],
+            system=localized_system(prompts.PLAN_SYSTEM, language),
             messages=[Message(role="user", text=prompts.plan_text(language, site, wish))],
             json_schema=PLAN_SCHEMA,
             max_output_tokens=3000,
@@ -470,7 +473,9 @@ class Assistant:
         )
         if record is None or chosen is None:
             raise NotFoundError(suggestion_id)
-        planned = "geplant" if self._language() == "de" else "planned"
+        from ..localized_text import planned_tag
+
+        planned = planned_tag(self._language())
         plant = await self._manager.async_create_plant(
             {
                 "name": chosen["name"],
@@ -492,9 +497,7 @@ class Assistant:
         task = await self._care.async_create_task(
             {
                 "kind": "other",
-                "title": ("{} pflanzen" if self._language() == "de" else "Plant {}").format(
-                    chosen["name"]
-                ),
+                "title": plant_task_title(self._language(), chosen["name"]),
                 "plant_id": plant.id,
                 "due": planner.planting_day(chosen["planting_months"], today),
             },
@@ -523,7 +526,7 @@ class Assistant:
         height = width * background["height_px"] / background["width_px"]
         request = AIRequest(
             feature=Feature.SKETCH,
-            system=prompts.SKETCH_SYSTEM[language],
+            system=localized_system(prompts.SKETCH_SYSTEM, language),
             messages=[
                 Message(
                     role="user",
@@ -567,7 +570,7 @@ class Assistant:
         )
         request = AIRequest(
             feature=Feature.CHAT,
-            system=prompts.CHAT_SYSTEM[language],
+            system=localized_system(prompts.CHAT_SYSTEM, language),
             messages=messages,
             max_output_tokens=1500,
             plant_id=plant_id,

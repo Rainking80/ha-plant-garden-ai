@@ -236,13 +236,7 @@ export class PgAIPanel extends PgElement {
         top
           ? html`<div class="species">
               <strong>${top.scientific_name}</strong>
-              ${
-                (language === "de" ? top.common_name_de : top.common_name_en)
-                  ? html`<span>
-                      · ${language === "de" ? top.common_name_de : top.common_name_en}</span
-                    >`
-                  : nothing
-              }
+              ${top.common_name ? html`<span> · ${top.common_name}</span>` : nothing}
               ${this._bar(top.confidence)}
               <p class="small">${top.reason}</p>
             </div>`

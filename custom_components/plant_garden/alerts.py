@@ -57,55 +57,6 @@ SLUG_NAMES = (
     "delphinium", "lupine", "basilikum", "basil", "kohl", "cabbage",
 )  # fmt: skip
 
-TITLES = {
-    "de": {
-        "frost": "Frost",
-        "heat": "Hitze",
-        "storm": "Sturm",
-        "heavy_rain": "Starkregen",
-        "fungal": "Pilzwetter",
-        "slugs": "Schneckenwetter",
-    },
-    "en": {
-        "frost": "Frost",
-        "heat": "Heat",
-        "storm": "Storm",
-        "heavy_rain": "Heavy rain",
-        "fungal": "Weather for fungal diseases",
-        "slugs": "Slug weather",
-    },
-}
-MESSAGES = {
-    "de": {
-        "frost": "Bis {value} °C ab {day} - Kübel ins Haus oder an die Hauswand stellen, "
-        "Empfindliches mit Vlies abdecken, abends nicht mehr gießen.",
-        "heat": "Bis {value} °C ab {day} - morgens durchdringend gießen - vor allem Kübel und "
-        "frisch Gepflanztes -, mittags schattieren, nicht düngen.",
-        "storm": "Böen bis {value} km/h ab {day} - Kübel und Töpfe sichern oder hinlegen, "
-        "junge Bäume anbinden, Rankhilfen prüfen.",
-        "heavy_rain": "{value} mm Regen am {day} - Bewässerung aussetzen, Untersetzer der "
-        "Kübel leeren, Abflüsse freihalten.",
-        "fungal": "Mehrere feucht-warme Tage bis {day} - morgens und nur an den Boden "
-        "gießen, Blätter trocken halten, befallene Blätter entfernen, nicht über Nacht "
-        "nass lassen.",
-        "slugs": "Mild und nass bis {day} - abends Schnecken absammeln, Jungpflanzen "
-        "schützen (Kragen, Barrieren), morgens statt abends gießen.",
-    },
-    "en": {
-        "frost": "Down to {value} °C from {day}. Bring pots inside or against the house "
-        "wall, cover tender plants with fleece, no watering in the evening.",
-        "heat": "Up to {value} °C from {day}. Water deeply in the morning - pots and new "
-        "plants first -, shade at midday, do not fertilise.",
-        "storm": "Gusts up to {value} km/h from {day}. Secure or lay down pots, tie young "
-        "trees, check trellises.",
-        "heavy_rain": "{value} mm of rain on {day}. Pause the irrigation, empty the saucers "
-        "of pots, keep drains clear.",
-        "fungal": "Several humid, warm days until {day}. Water in the morning and only at "
-        "the soil, keep leaves dry, remove infected leaves.",
-        "slugs": "Mild and wet until {day}. Collect slugs in the evening, protect young "
-        "plants (collars, barriers), water in the morning, not in the evening.",
-    },
-}
 
 
 @dataclass(slots=True, frozen=True)
@@ -295,14 +246,17 @@ def garden_alerts(
 
 def alert_text(alert: Alert, language: str, names: list[str]) -> tuple[str, str]:
     """Title and message of a notification in the garden's language."""
-    lang = "de" if language == "de" else "en"
+    from .languages import resolve_ai_language
+    from .localized_text import alert_message, alert_title
+
+    lang = resolve_ai_language(language)
     day = alert.day.strftime("%d.%m.") if lang == "de" else alert.day.strftime("%b %d")
     value = "" if alert.value is None else f"{alert.value:.0f}"
-    message = MESSAGES[lang][alert.kind].format(day=day, value=value)
+    message = alert_message(lang, alert.kind).format(day=day, value=value)
     if names:
         shown = ", ".join(names[:8]) + (" …" if len(names) > 8 else "")
         message += ("\n\nBetrifft: " if lang == "de" else "\n\nPlants: ") + shown
-    return f"{brand_name(lang)}: {TITLES[lang][alert.kind]}", message
+    return f"{brand_name(lang)}: {alert_title(lang, alert.kind)}", message
 
 
 class AlertNotifier:

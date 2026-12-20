@@ -6,6 +6,7 @@ failed calls. Nothing calls an AI without a user action.
 """
 
 from __future__ import annotations
+from ..languages import localized_system, resolve_ai_language
 
 from collections.abc import Callable, Mapping
 from datetime import date, datetime, timedelta
@@ -698,6 +699,7 @@ class AIService:
         self, plant_id: str, photos: list[tuple[str, str]], language: str
     ) -> dict[str, Any]:
         """Pl@ntNet candidates (if set up), then the language model as arbiter (spec 4.3)."""
+        language = resolve_ai_language(language)
         plant = self._manager.get_plant(plant_id)
         if not 1 <= len(photos) <= MAX_PHOTOS:
             raise AIError(f"1 to {MAX_PHOTOS} photos")
@@ -759,7 +761,7 @@ class AIService:
             }  # fmt: skip
             request = AIRequest(
                 feature=Feature.IDENTIFY,
-                system=identify_prompt.SYSTEM["de" if language == "de" else "en"],
+                system=localized_system(identify_prompt.SYSTEM, language),
                 messages=[
                     Message(
                         role="user",
@@ -906,7 +908,7 @@ class AIService:
         result = record.get("result")
         if result and result["candidates"]:
             top = result["candidates"][0]
-            common = top.get("common_name_de" if language == "de" else "common_name_en")
+            common = top.get("common_name")
             return common or top["scientific_name"], top["confidence"]
         net = record.get("plantnet")
         if net and net["candidates"]:

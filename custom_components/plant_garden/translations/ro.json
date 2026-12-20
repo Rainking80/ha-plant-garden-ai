@@ -1,0 +1,454 @@
+{
+  "title": "Autogarden",
+  "config": {
+    "step": {
+      "user": {
+        "title": "Setează-ți grădina",
+        "description": "Autogarden adaugă un planificator de grădină în bara laterală. Furnizorii AI și sursele meteo pot fi adăugați mai târziu.",
+        "data": {
+          "garden_name": "Nume grădină"
+        },
+        "data_description": {
+          "garden_name": "Afișat în bara laterală și pe dispozitivul grădinii."
+        }
+      }
+    },
+    "error": {
+      "name_required": "Te rog să introduci un nume."
+    },
+    "abort": {
+      "single_instance_allowed": "Autogarden este deja configurat."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Setări",
+        "data": {
+          "max_runtime_hours": "Avertizează după timpul de rulare",
+          "ai_identify": "AI pentru fotografii (identificare)",
+          "ai_text": "AI pentru text (sfaturi, chat)",
+          "ai_budget": "Buget lunar AI (0 = niciunul)",
+          "ai_budget_stop": "Oprește apelurile AI când bugetul este epuizat",
+          "usd_eur": "Curs fix dolar american la euro (0 = arată dolari)",
+          "ai_debug": "Stochează prompturi și răspunsuri în jurnalul AI",
+          "ai_retention_days": "Păstrează apelurile AI individuale pentru",
+          "weekly_check": "Verificare săptămânală a grădinii de către AI",
+          "context_tokens_diagnose": "Dimensiunea contextului pentru diagnostice",
+          "context_tokens_tips": "Dimensiunea contextului pentru sfaturi",
+          "context_tokens_chat": "Dimensiunea contextului pentru chat",
+          "ai_auto_identify": "Identifică plante noi după încărcarea unei fotografii",
+          "research_schedule": "Cercetează plantele singur",
+          "weather_alerts": "Avertismente meteo",
+          "photo_compare": "Compară fotografii noi cu cele anterioare",
+          "camera_check": "Verificare săptămânală a imaginilor de la cameră",
+          "ai_image": "Furnizor AI pentru imagini (grădină de vis)",
+          "ai_image_model": "Model de imagine"
+        },
+        "data_description": {
+          "max_runtime_hours": "Dacă o zonă de irigare rulează mai mult, apare o notificare sub Reparații (ex. o supapă blocată).",
+          "ai_budget": "În euro dacă este setată o rată, altfel în dolari americani. Apare o notificare la 80 %.",
+          "ai_debug": "Doar pentru depanare; prompturile pot conține detalii despre plante.",
+          "ai_retention_days": "Apelurile mai vechi sunt păstrate ca sume zilnice.",
+          "weekly_check": "În fiecare luni la ora 8:00, AI-ul analizează grădina și oferă sfaturi. Costă bani; se aplică bugetul.",
+          "context_tokens_diagnose": "Aproximativ câte tokenuri de date despre grădină poate primi AI-ul (vreme, echilibru apă, sarcini, probleme). Mai mult context înseamnă mai mult cost.",
+          "ai_auto_identify": "Doar pentru plante fără nume botanic încă. Fiecare identificare este un apel AI cu costuri; se aplică bugetul.",
+          "research_schedule": "Asistentul caută îngrijire, dăunători, toxicitate și altele pentru o plantă fără cunoștințe la un moment dat - pe web cu Claude, Gemini sau OpenRouter, altfel din Wikipedia - și le stochează. Fiecare cercetare costă; se aplică bugetul. Plantele cu cunoștințe nu sunt cercetate din nou.",
+          "weather_alerts": "O notificare cu ce să faci când apare îngheț sub limita plantei, căldură, furtună, ploaie torențială sau vreme pentru boli ale plantelor și scoici. Fără AI, fără costuri.",
+          "photo_compare": "După încărcarea unei fotografii, AI-ul o compară cu o fotografie anterioară a plantei (creștere, decolorare, dăunători) și deschide o problemă dacă ceva este greșit. Fiecare comparație este un apel AI cu costuri; se aplică bugetul.",
+          "camera_check": "Plantele cu cameră primesc o poză zilnic la prânz (gratuit, fără AI). Cu această opțiune, AI-ul compară cea mai nouă poză de la cameră cu una anterioară în fiecare luni și deschide o problemă dacă ceva este greșit. Fiecare verificare este un apel AI cu costuri; se aplică bugetul.",
+          "ai_image": "Creează imaginile grădinii de vis. Doar OpenAI, Google Gemini și OpenRouter pot; fără alegere, se folosește primul. O imagine costă câteva cenți - panoul arată estimarea înainte de fiecare.",
+          "ai_image_model": "Lăsați gol pentru implicit (gpt-image-2, gemini-nano-banana-2.1 sau openai/gpt-image-2 pe OpenRouter). Un model fără preț pe pagina Tech arată un cost necunoscut."
+        }
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "water_total": {
+        "name": "Apă primită"
+      },
+      "water_today": {
+        "name": "Apă azi"
+      },
+      "last_watering": {
+        "name": "Ultima udare"
+      },
+      "runtime_today": {
+        "name": "Timp de funcționare azi"
+      },
+      "zone_water_today": {
+        "name": "Apă azi"
+      },
+      "deficit": {
+        "name": "Deficit de apă în sol"
+      },
+      "recommended_runtime": {
+        "name": "Timp de funcționare recomandat"
+      },
+      "et0_today": {
+        "name": "Evaporare ET₀ azi"
+      },
+      "rain_today": {
+        "name": "Ploaie azi"
+      },
+      "rain_forecast": {
+        "name": "Ploaie mâine"
+      },
+      "ai_cost_month": {
+        "name": "Costuri AI luna aceasta"
+      },
+      "ai_tokens_month": {
+        "name": "Tokenuri AI luna aceasta"
+      },
+      "ai_requests_today": {
+        "name": "Solicitări AI azi"
+      },
+      "open_tasks": {
+        "name": "Sarcini deschise"
+      },
+      "health": {
+        "name": "Stare de sănătate",
+        "state": {
+          "healthy": "Sănătos",
+          "watch": "Monitorizare",
+          "problem": "Problemă",
+          "dead": "Eșuat",
+          "removed": "Eliminat"
+        }
+      }
+    },
+    "binary_sensor": {
+      "needs_water": {
+        "name": "Are nevoie de apă"
+      },
+      "irrigation_recommended": {
+        "name": "Se recomandă irigare"
+      },
+      "problem": {
+        "name": "Problemă"
+      }
+    },
+    "todo": {
+      "tasks": {
+        "name": "Sarcini grădină"
+      }
+    }
+  },
+  "issues": {
+    "long_run": {
+      "title": "Zona de irigare {zone} rulează de {hours} h",
+      "description": "{entity} rulează de {hours} ore. Verificați dacă electrovanul este blocat. Autogarden nu schimbă nimic singur. Notificarea dispare când zona se oprește din nou."
+    },
+    "budget_warning": {
+      "title": "80 % din bugetul lunar AI utilizat",
+      "description": "Autogarden a cheltuit {spent} din {budget} {currency} pentru AI luna aceasta."
+    },
+    "budget_exceeded": {
+      "title": "Bugetul lunar AI epuizat",
+      "description": "Autogarden a cheltuit {spent} din {budget} {currency} pentru AI luna aceasta. Cu opțiunea de oprire activată, nu se fac mai multe apeluri AI până luna viitoare."
+    },
+    "ai_auth": {
+      "title": "Furnizor AI {provider}: cheie respinsă",
+      "description": "Furnizorul nu a acceptat cheia. Deschideți Autogarden în Setări → Dispozitive & servicii, alegeți furnizorul și „Cheie sau model nou”. Notificarea dispare după următorul apel reușit sau test de conexiune."
+    },
+    "missing_entity": {
+      "title": "Zona de irigare {zone}: entitate lipsă",
+      "description": "Zona este legată de {entities}, care nu mai există. Rulările acestei zone nu sunt înregistrate. Deschideți planul grădinii în modul de editare și relinchați zona (sau eliminați-o)."
+    }
+  },
+  "exceptions": {
+    "not_loaded": {
+      "message": "Autogarden nu este configurat."
+    },
+    "not_plant_or_zone": {
+      "message": "{device_id} nu este nici o plantă, nici o zonă de irigare din Autogarden."
+    },
+    "liters_needed": {
+      "message": "Vă rugăm să specificați litrii pentru plante."
+    },
+    "minutes_needed": {
+      "message": "Vă rugăm să specificați minutele pentru zonele de irigare."
+    },
+    "no_photos": {
+      "message": "Această plantă nu are încă fotografii."
+    },
+    "ai_failed": {
+      "message": "A apelat AI-ul a eșuat: {error}"
+    },
+    "photo_source": {
+      "message": "Specificați fie o cale de fișier, fie o cameră, nu ambele."
+    },
+    "path_not_allowed": {
+      "message": "{path} nu se află într-un director pe care Home Assistant îl poate citi (allowlist_external_dirs)."
+    }
+  },
+  "services": {
+    "log_watering": {
+      "name": "Înregistrează irigarea",
+      "description": "Înregistrează apa pe care Autogarden nu a detectat-o singur: litri pe plantă (apătoare) sau minute pentru o zonă (ex. cu furtunul).",
+      "fields": {
+        "device_id": {
+          "name": "Plante sau zone",
+          "description": "Dispozitive Autogarden: plante și/sau zone de irigare."
+        },
+        "liters": {
+          "name": "Litri pe plantă",
+          "description": "Pentru fiecare plantă selectată."
+        },
+        "minutes": {
+          "name": "Minute",
+          "description": "Timp de funcționare pentru fiecare zonă selectată; cantitatea depinde de rata de precipitație a zonei."
+        },
+        "note": {
+          "name": "Notă",
+          "description": "Opțional."
+        }
+      }
+    },
+    "refresh_weather": {
+      "name": "Actualizează vremea",
+      "description": "Află vremea curentă (sau orară) și recalculează echilibrul apei."
+    },
+    "identify_plant": {
+      "name": "Identifică plantă",
+      "description": "Identifică o plantă din cele mai noi fotografii, folosind AI-ul configurat (costă token-uri). Sugestii apar pe pagina plantei.",
+      "fields": {
+        "device_id": {
+          "name": "Plantă",
+          "description": "O plantă din Autogarden."
+        },
+        "photos": {
+          "name": "Fotografii",
+          "description": "Câte dintre cele mai noi fotografii (1 la 3)."
+        }
+      }
+    },
+    "ask_assistant": {
+      "name": "Întreabă asistentul de grădină",
+      "description": "Întreabă AI-ul ceva despre grădină sau o plantă. Răspunsul este returnat și păstrat în istoricul conversației. Costă bani; se aplică bugetul.",
+      "fields": {
+        "question": {
+          "name": "Întrebare",
+          "description": "Ce vrei să știi."
+        },
+        "device_id": {
+          "name": "Plantă",
+          "description": "Întreabă despre această plantă (altfel despre întreaga grădină)."
+        }
+      }
+    },
+    "create_task": {
+      "name": "Creează sarcină",
+      "description": "Adaugă o sarcină de grădină; apare și în lista de sarcini Grădină.",
+      "fields": {
+        "title": {
+          "name": "Titlu",
+          "description": "Ce trebuie făcut."
+        },
+        "kind": {
+          "name": "Tip",
+          "description": "Tipul de muncă."
+        },
+        "device_id": {
+          "name": "Plantă",
+          "description": "Planta pentru care este."
+        },
+        "due": {
+          "name": "Scadent",
+          "description": "Ziua de scadență."
+        },
+        "repeat_every": {
+          "name": "Repetă la",
+          "description": "Repetă după acest număr de zile sau săptămâni (calculat de la momentul finalizării)."
+        },
+        "repeat_unit": {
+          "name": "Unitate",
+          "description": "Zile sau săptămâni."
+        },
+        "notes": {
+          "name": "Note",
+          "description": "Detalii."
+        }
+      }
+    },
+    "add_photo": {
+      "name": "Adaugă foto",
+      "description": "Adaugă o foto unei plante dintr-un fișier sau din instantánea de cameră. Etichetează cu problemă pentru a deschide o problemă.",
+      "fields": {
+        "device_id": {
+          "name": "Planta",
+          "description": "Planta pe care o arată fotografia."
+        },
+        "file_path": {
+          "name": "Fișier",
+          "description": "Calea unui fișier JPEG, PNG, WebP sau HEIC într-un folder pe care Home Assistant îl poate citi."
+        },
+        "camera_entity_id": {
+          "name": "Cameră",
+          "description": "Fă o instantană din această cameră în schimb."
+        },
+        "tags": {
+          "name": "Etichete",
+          "description": "ex. problemă, floare."
+        },
+        "note": {
+          "name": "Notă",
+          "description": "O notă scurtă."
+        }
+      }
+    }
+  },
+  "config_subentries": {
+    "weather": {
+      "entry_type": "Sursă meteo",
+      "initiate_flow": {
+        "user": "Adaugă sursă meteo",
+        "reconfigure": "Schimbă senzori"
+      },
+      "step": {
+        "user": {
+          "title": "Sursă meteo",
+          "description": "Ploaia și evaporația determină echilibrul de apă al plantelor tale. Senzoriile tale înving meteo serviciile; serviciile completează golurile și aduc prognoza.",
+          "data": {
+            "source": "Sursă"
+          }
+        },
+        "service": {
+          "title": "{service}",
+          "description": "{service} primește locația rotunjită a grădinii ({latitude}, {longitude}, aproximativ 1 km) o dată pe oră, nimic altceva. Trimite pentru a testa conexiunea."
+        },
+        "sensors": {
+          "title": "Senzorii proprii",
+          "description": "Zilele trecute provin din statistici pe termen lung, deci senzoriile au nevoie de o clasă de stare. Ploaia și ET₀ pot fi contoare sau valori zilnice. Alege cel puțin unul.",
+          "data": {
+            "rain_entity": "Ploaie (mm)",
+            "et0_entity": "Evaporare ET₀ (mm)",
+            "temperature_entity": "Temperatură",
+            "humidity_entity": "Umiditate",
+            "wind_entity": "Viteză vânt (la aprox. 2 m)",
+            "radiation_entity": "Radiație solară (W/m²)",
+            "weather_entity": "Entitate meteo pentru prognoză"
+          }
+        }
+      },
+      "error": {
+        "cannot_connect": "Serviciul nu a răspuns cu date meteo pentru acest loc.",
+        "no_sensor": "Vă rugăm să alegeți cel puțin un senzor sau o entitate meteo."
+      },
+      "abort": {
+        "already_configured": "Acest serviciu meteo este deja adăugat.",
+        "nothing_to_configure": "Serviciile meteo nu au setări.",
+        "reconfigure_successful": "Senzorii actualizați."
+      }
+    },
+    "ai": {
+      "entry_type": "Furnizor AI",
+      "initiate_flow": {
+        "user": "Adaugă furnizor AI",
+        "reconfigure": "Cheie sau model nou"
+      },
+      "step": {
+        "user": {
+          "title": "Furnizor AI",
+          "description": "AI-ul identifică plantele din fotografii și sugerează îngrijirea. Este apelat doar când îl porniți. Ce este trimis: fotografiile alese, detaliile plantei (nume, categorie, notițele dvs. nu sunt incluse) și sezonul cu emisfera. Nu niciodată locația exactă, numele persoanelor sau ID-urile de entitate Home Assistant. Fiecare apel este înregistrat cu token-uri și costuri pe pagina tehnică.",
+          "data": {
+            "kind": "Furnizor"
+          }
+        },
+        "ai_task": {
+          "title": "Sarcina AI Home Assistant",
+          "description": "Folosește un AI deja configurat în Home Assistant (fără cheie proprie). Nu raportează token-uri, deci costurile sunt necunoscute.",
+          "data": {
+            "entity_id": "Entitatea Sarcina AI"
+          }
+        },
+        "openai": {
+          "title": "Serviciu compatibil OpenAI",
+          "description": "OpenAI, OpenRouter (raportează costul fiecărui apel), Ollama sau LM Studio pe rețeaua dvs., sau orice alt server compatibil OpenAI.",
+          "data": {
+            "preset": "Serviciu",
+            "base_url": "URL de bază (doar pentru alte servere)",
+            "api_key": "Cheie API (nu este necesară pentru servere locale)"
+          }
+        },
+        "key": {
+          "title": "{provider}",
+          "description": "Cheia este stocată în Home Assistant și nu va fi afișată din nou. Este verificată printr-o solicitare care nu costă nimic.",
+          "data": {
+            "api_key": "Cheie API"
+          }
+        },
+        "model": {
+          "title": "Model",
+          "description": "Alege un model care înțelege fotografiile. Poți atribui furnizori funcțiilor în opțiunile integrare.",
+          "data": {
+            "model": "Model"
+          }
+        }
+      },
+      "error": {
+        "invalid_auth": "Cheia a fost respinsă.",
+        "cannot_connect": "Serviciul nu a putut fi atins sau a răspuns cu o eroare.",
+        "invalid_url": "Te rog introdu o adresă http:// sau https://."
+      },
+      "abort": {
+        "reconfigure_successful": "Furnizorul actualizat."
+      }
+    }
+  },
+  "selector": {
+    "weather_source": {
+      "options": {
+        "open_meteo": "Open-Meteo (global, fără cheie)",
+        "bright_sky": "Bright Sky – Serviciu Meteo German DWD (Germania, fără cheie)",
+        "home_assistant": "Senzorii mei din Home Assistant"
+      }
+    },
+    "ai_kind": {
+      "options": {
+        "ha_ai_task": "Sarcina AI Home Assistant (folosește o integrare AI pe care o ai deja)",
+        "openai_compatible": "Compatibil OpenAI (OpenAI, OpenRouter, Ollama, LM Studio …)",
+        "anthropic": "Anthropic Claude",
+        "gemini": "Google Gemini",
+        "plantnet": "Pl@ntNet (doar identificare specii, 500 gratuite pe zi)"
+      }
+    },
+    "ai_preset": {
+      "options": {
+        "openai": "OpenAI",
+        "openrouter": "OpenRouter",
+        "ollama": "Ollama (local)",
+        "lmstudio": "LM Studio (local)",
+        "custom": "Alt server"
+      }
+    },
+    "task_kind": {
+      "options": {
+        "water": "Udare",
+        "fertilize": "Fertilizare",
+        "prune": "Tăiere",
+        "repot": "Repotare",
+        "pest_check": "Verificare dăunători",
+        "harvest": "Recoltare",
+        "photo": "Fă o fotografie",
+        "other": "Alte"
+      }
+    },
+    "repeat_unit": {
+      "options": {
+        "days": "Zile",
+        "weeks": "Săptămâni"
+      }
+    },
+    "research_schedule": {
+      "options": {
+        "off": "Oprit (doar când întreb)",
+        "weekly": "O plantă pe săptămână",
+        "daily": "O plantă pe zi",
+        "three_daily": "Trei plante pe zi",
+        "hourly": "O plantă pe oră"
+      }
+    }
+  }
+}
