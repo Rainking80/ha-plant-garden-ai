@@ -247,7 +247,7 @@ class DreamUploadView(HomeAssistantView):
                     fields[part.name] = (await _read_part(part, 64)).decode()
         except UploadTooLargeError:
             return self.json_message("File too large", HTTPStatus.REQUEST_ENTITY_TOO_LARGE)
-        except ValueError, UnicodeDecodeError, AssertionError:
+        except (ValueError, UnicodeDecodeError, AssertionError):
             return self.json_message("Malformed upload", HTTPStatus.BAD_REQUEST)
         if image is None:
             return self.json_message("file is required", HTTPStatus.BAD_REQUEST)
